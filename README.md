@@ -88,7 +88,6 @@ except search, which is in `assets/js/core.js`.
   readable screens, no other people, no addresses.
 - The home page block "Ten seconds with Praise" cycles through her own fun facts
   and mottos. Do not add lines she has not said.
-- Sheets tuck under the next one on scroll, on every screen size. Browsers with
   CSS scroll-driven animation run it natively; the rest get the same motion
   from `site.js`. It is off for reduced motion. The numbers sections sit on the dark olive and
   testimonials on the highlight colour.

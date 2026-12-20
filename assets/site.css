@@ -1535,18 +1535,9 @@ main>section,article.cs,.nb,.ldoc,.rdoc{scroll-margin-top:84px}
    Depth, life and personality
    ============================================================ */
 
-/* sheets tuck under the next one as you scroll.
-   Browsers with scroll-driven animation run it natively; the rest get the same motion from site.js. */
-main>section{position:relative;transform-origin:50% 100%;box-shadow:var(--sheet),0 -28px 54px -38px rgba(27,30,25,.5),inset 0 1px 0 rgba(255,255,255,.65)}
+/* each section is a flat sheet. The scroll "tuck" (sheets sliding under each other) was removed at Praise's request. */
+main>section{position:relative;box-shadow:var(--sheet),inset 0 1px 0 rgba(255,255,255,.65)}
 .foot{position:relative;z-index:1}
-@keyframes tuck{to{transform:translateY(9vh) scale(.97)}}
-@media (min-width:761px){@keyframes tuck{to{transform:translateY(14vh) scale(.955);filter:brightness(.9)}}}
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    main>section{animation:tuck linear both;animation-timeline:view();animation-range:exit calc(100% - 78vh) exit 100%}
-    main>section.hero7{animation-range:exit 30% exit 100%}
-  }
-}
 
 /* two sections leave the cream: numbers on dark olive, voices on the highlight colour */
 main>section.sec,main>section.ov{background-image:var(--grain)!important;background-size:220px 220px!important}

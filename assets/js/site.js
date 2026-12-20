@@ -263,15 +263,6 @@
   var d=document,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,IO='IntersectionObserver' in window;
   function $$(q,r){return [].slice.call((r||d).querySelectorAll(q))}
 
-  // sheets tuck under the next one: fallback for browsers without scroll-driven animation
-  var native=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()');
-  if(!reduce&&!native){var secs=$$('main>section'),tk=false,wide=innerWidth>760,last=[];
-    var tuck=function(){tk=false;var vh=innerHeight,span=vh*.78;secs.forEach(function(s,i){var b=s.getBoundingClientRect().bottom,p=b>span+40||b<-vh*.4?0:Math.max(0,Math.min(1,1-b/span));
-        if(s.classList.contains('hero7'))p=Math.max(0,Math.min(1,(p-.3)/.7));p=Math.round(p*1000)/1000;if(last[i]===p)return;last[i]=p;
-        if(!p){s.style.transform='';s.style.filter='';return}
-        s.style.transform='translateY('+(p*(wide?14:9)).toFixed(2)+'vh) scale('+(1-p*(wide?.045:.03)).toFixed(4)+')';if(wide)s.style.filter='brightness('+(1-p*.1).toFixed(3)+')'})};
-    addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(tuck)}},{passive:true});addEventListener('resize',function(){wide=innerWidth>760;last=[];tuck()});tuck()}
-
   // cards rise into place, a beat apart
   if(!reduce&&IO){var groups={},rio=new IntersectionObserver(function(en){var n=0;en.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;e.style.setProperty('--i',n++);e.classList.add('risen');rio.unobserve(e);
         setTimeout(function(){e.classList.remove('rise','risen');e.style.removeProperty('--i')},1300+n*70)})},{rootMargin:'0px 0px -6% 0px'});
