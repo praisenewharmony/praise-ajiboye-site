@@ -1,0 +1,120 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/page?p=index"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/api/page?p=index"
+    },
+    {
+      "source": "/about",
+      "destination": "/api/page?p=about"
+    },
+    {
+      "source": "/work",
+      "destination": "/api/page?p=work"
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/api/page?p=case-studies"
+    },
+    {
+      "source": "/approach",
+      "destination": "/api/page?p=approach"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/page?p=blog"
+    },
+    {
+      "source": "/presentations",
+      "destination": "/api/page?p=presentations"
+    },
+    {
+      "source": "/resume",
+      "destination": "/api/page?p=resume"
+    },
+    {
+      "source": "/contact",
+      "destination": "/api/page?p=contact"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/api/feed"
+    },
+    {
+      "source": "/for/cms.js",
+      "destination": "/cms.js"
+    },
+    {
+      "source": "/for/img/:file",
+      "destination": "/img/:file"
+    },
+    {
+      "source": "/for/samples/:file",
+      "destination": "/samples/:file"
+    },
+    {
+      "source": "/for/lab/:file",
+      "destination": "/lab/:file"
+    },
+    {
+      "source": "/for/research/:file",
+      "destination": "/research/:file"
+    },
+    {
+      "source": "/for/resume.pdf",
+      "destination": "/resume.pdf"
+    },
+    {
+      "source": "/for/:company",
+      "destination": "/api/page?p=index"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/cms.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "pages/*.html",
+      "maxDuration": 10
+    },
+    "api/feed.js": {
+      "maxDuration": 10
+    }
+  },
+  "redirects": [
+    {
+      "source": "/insights",
+      "destination": "/blog",
+      "permanent": true
+    }
+  ]
+}

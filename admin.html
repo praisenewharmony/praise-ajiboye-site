@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Site admin | Praise Ajiboye</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&family=Playfair+Display:ital@1&display=swap">
+<style>
+:root{--bg:#F8F7F4;--card:#fff;--ink:#191C20;--muted:#5C6166;--line:#E4E6E8;--soft:#F0EFEB;--forest:#253D35;--champ:#C5AA7D;--champ-ink:#7A6238;--bad:#9B2C1F;--ok:#1E6B3A}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+.pa{width:36px;height:36px;border-radius:10px;background:var(--champ);color:var(--ink);display:grid;place-items:center;font:italic 400 17px "Playfair Display",Georgia,serif;flex:none}
+/* shell */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.side{background:var(--forest);color:#F8F7F4;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;font:700 17px Manrope,sans-serif;text-decoration:none;padding:4px 10px 20px}
+.brand small{display:block;font:400 12.5px Inter,sans-serif;color:#B9C4BE;letter-spacing:0}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;color:#D5DCD8;font:500 15px Inter,sans-serif;padding:10px 12px;border-radius:10px;cursor:pointer}
+.side nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.side nav button[aria-selected=true]{background:rgba(255,255,255,.12);color:#fff}
+.side svg{width:19px;height:19px;flex:none}
+.side .end{margin-top:auto;display:grid;gap:8px;padding:0 4px}
+.side .end a,.side .end button{display:block;text-align:center;font:500 14.5px Inter,sans-serif;border-radius:10px;padding:10px;text-decoration:none;cursor:pointer}
+.side .end a{background:var(--champ);color:var(--ink);border:0}
+.side .end button{background:transparent;color:#D5DCD8;border:1px solid rgba(255,255,255,.25)}
+.main{padding:40px clamp(20px,4vw,56px) 80px;min-width:0}
+.inner{max-width:880px}
+.head{margin-bottom:26px}
+.head .k{font:italic 400 17px "Playfair Display",Georgia,serif;color:var(--champ-ink);margin:0 0 4px}
+.head h1{font-size:clamp(28px,3.4vw,38px);line-height:1.1}
+.head p{color:var(--muted);margin:8px 0 0;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:14px}
+.card h2{font-size:19px;margin-bottom:4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .card{margin:0}
+/* forms */
+label{display:grid;gap:6px;font-size:14px;font-weight:500;margin-bottom:14px}
+label small{font-weight:400;color:var(--muted)}
+input,textarea,select{font:400 15.5px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid #C9CDD1;border-radius:10px;padding:10px 12px;width:100%}
+input[type=color]{padding:3px;height:42px;width:64px}
+textarea{resize:vertical;min-height:150px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--champ-ink);outline-offset:2px}
+.b{font:500 14.5px Inter,system-ui,sans-serif;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.b.line{background:transparent;color:var(--ink);border-color:#C9CDD1}
+.b.champ{background:var(--champ);border-color:var(--champ);color:var(--ink)}
+.b.danger{background:transparent;color:var(--bad);border-color:#E3B9B3}
+.b.sm{padding:6px 10px;font-size:13.5px}
+.b[disabled]{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--champ-ink);padding:0;text-decoration:underline;font:inherit;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.msg{margin:12px 0 0;font-size:14.5px;min-height:22px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item>.row{flex:none;flex-wrap:nowrap;gap:6px}
+.item h3{font-size:16px}.item p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.kk{font:italic 400 14.5px "Playfair Display",Georgia,serif;color:var(--champ-ink);margin:0}
+.editor{margin-top:16px;border-top:1px solid var(--line);padding-top:20px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;color:var(--muted)}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;font:600 13px Inter,sans-serif}
+.off{opacity:.5}
+.cnt{margin-left:auto;background:var(--champ);color:var(--ink);border-radius:999px;font:600 12px Inter,sans-serif;padding:2px 8px}
+.mg{padding:18px 0;border-top:1px solid var(--line)}.mg:first-child{border-top:0;padding-top:0}
+.mg.new h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--champ-ink);margin-right:8px;vertical-align:middle}
+.mg h3{font-size:16.5px}.mg .meta{margin:2px 0 10px;color:var(--muted);font-size:14px}
+.mg .body{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pill{font-size:12.5px;background:var(--soft);border-radius:6px;padding:2px 8px;color:var(--muted);margin-left:8px}
+/* login */
+.login{max-width:430px;margin:9vh auto 0;padding:0 20px}
+.login .card{padding:30px}
+.login h1{font-size:28px;margin:18px 0 6px}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;padding:14px;min-width:0}
+  .brand{padding-bottom:10px}
+  .side nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .side nav button{width:auto;white-space:nowrap}
+  .side .end{margin-top:10px;grid-template-columns:1fr 1fr}
+  .two,.grid2{grid-template-columns:1fr}
+  .item{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="v-login" hidden>
+  <div class="card">
+    <span class="pa" aria-hidden="true" style="background:var(--forest);color:#F8F7F4">PA</span>
+    <h1>Sign in</h1>
+    <p class="sub">Only the site owner can edit praiseajiboye.com.</p>
+    <form id="f-login">
+      <label>Email<input type="email" id="em" autocomplete="username" required></label>
+      <label>Password<input type="password" id="pw" autocomplete="current-password" minlength="10" required></label>
+      <div class="row"><button type="submit" class="b">Sign in</button><button type="button" class="b line" id="b-up">First time? Create my account</button></div>
+      <p style="margin:14px 0 0"><button type="button" class="link" id="b-forgot">Forgot password</button></p>
+      <p class="msg" id="m-login" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<div class="login" id="v-newpw" hidden><div class="card"><h1 style="margin-top:0">Choose a new password</h1>
+  <form id="f-newpw"><label>New password<input type="password" id="npw" autocomplete="new-password" minlength="10" required></label><button type="submit" class="b">Save password</button><p class="msg" id="m-newpw" role="status"></p></form></div></div>
+
+<div class="login" id="v-denied" hidden><div class="card"><h1 style="margin-top:0">No edit access</h1><p class="sub">This account is signed in but is not the owner of this site.</p><button type="button" class="b line" id="out2">Sign out</button></div></div>
+
+<div class="shell" id="v-dash" hidden>
+  <aside class="side">
+    <a class="brand" href="/"><span class="pa" aria-hidden="true">PA</span><span>Site admin<small>praiseajiboye.com</small></span></a>
+    <nav aria-label="Admin"><button type="button" data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Overview</span></button><button type="button" data-tab="messages" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Messages</span><b class="cnt" id="msg-cnt" hidden></b></button><button type="button" data-tab="sections" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sections</span></button><button type="button" data-tab="notebook" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Blog</span></button><button type="button" data-tab="testimonials" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H10l-5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Testimonials</span></button><button type="button" data-tab="resume" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Résumé</span></button><button type="button" data-tab="settings" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM4 12h2M18 12h2M12 4v2M12 18v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Site details</span></button><button type="button" data-tab="look" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15.5 15H18a3 3 0 003-3c0-5-4-9-9-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look</span></button><button type="button" data-tab="account" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM5 20c1-3.5 4-5 7-5s6 1.5 7 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Account</span></button></nav>
+    <div class="end"><a href="/?edit=1">Edit the home page</a><button type="button" id="out">Sign out</button></div>
+  </aside>
+
+  <main class="main"><div class="inner">
+
+    <section data-panel="home">
+      <div class="head"><p class="k">Welcome back</p><h1>Your site, your controls</h1><p>Everything on praiseajiboye.com can be changed from here. Nothing reaches visitors until you press Save, and then it is live right away.</p></div>
+      <div class="two">
+        <div class="card"><h2>Edit the pages</h2><p class="sub">Choose a page below and press Edit. It opens in edit mode.</p>
+          <ol class="steps"><li>Click any text and type.</li><li>Click any image to replace it.</li><li>Click any link or button to change where it goes, or attach a file.</li><li>Hover a card (a project, case study, role, certificate, statistic) to move, duplicate or delete it. Duplicate one to add a new one.</li><li>Press Save changes.</li></ol>
+          </div>
+        <div class="card"><h2>Managed here</h2><p class="sub">These have their own screens in the menu.</p>
+          <ol class="steps"><li>Messages: read and reply to contact form messages.</li><li>Sections: reorder or hide whole sections.</li><li>Blog: write posts. They also go to your RSS feed.</li><li>Testimonials: add and edit quotes.</li><li>Résumé: upload a new PDF.</li><li>Site details: page title, email, phone, LinkedIn.</li><li>Look: the highlight and background colours.</li></ol></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h2>Your pages</h2><p class="sub">Pick a page to edit. Text or cards that appear on more than one page update everywhere.</p><div class="item"><div><h3>Home</h3><p>praiseajiboye.com</p></div><div class="row"><a class="b line sm" href="/" target="_blank" rel="noopener">View</a><a class="b champ sm" href="/?edit=1">Edit</a></div></div><div class="item"><div><h3>About</h3><p>praiseajiboye.com/about</p></div><div class="row"><a class="b line sm" href="/about" target="_blank" rel="noopener">View</a><a class="b champ sm" href="/about?edit=1">Edit</a></div></div><div class="item"><div><h3>Work</h3><p>praiseajiboye.com/work</p></div><div class="row"><a class="b line sm" href="/work" target="_blank" rel="noopener">View</a><a class="b champ sm" href="/work?edit=1">Edit</a></div></div><div class="item"><div><h3>Case studies</h3><p>praiseajiboye.com/case-studies</p></div><div class="row"><a class="b line sm" href="/case-studies" target="_blank" rel="noopener">View</a><a class="b champ sm" href="/case-studies?edit=1">Edit</a></div></div><div class="item"><div><h3>Approach</h3><p>praiseajiboye.com/approach</p></div><div class="row"><a class="b line sm" href="/approach" target="_blank" rel="noopener">View</a><a class="b champ sm" href="/approach?edit=1">Edit</a></div></div><div class="item"><div><h3>Blog</h3><p>praiseajiboye.com/blog</p></div><div class="row"><a class="b line sm" href="/blog" target="_blank" rel="noopener">View</a><a class="b champ sm" href="/blog?edit=1">Edit</a></div></div><div class="item"><div><h3>Presentations</h3><p>praiseajiboye.com/presentations</p></div><div class="row"><a class="b line sm" href="/presentations" target="_blank" rel="noopener">View</a><a class="b champ sm" href="/presentations?edit=1">Edit</a></div></div><div class="item"><div><h3>Résumé</h3><p>praiseajiboye.com/resume</p></div><div class="row"><a class="b line sm" href="/resume" target="_blank" rel="noopener">View</a><a class="b champ sm" href="/resume?edit=1">Edit</a></div></div><div class="item"><div><h3>Contact</h3><p>praiseajiboye.com/contact</p></div><div class="row"><a class="b line sm" href="/contact" target="_blank" rel="noopener">View</a><a class="b champ sm" href="/contact?edit=1">Edit</a></div></div></div>
+      <div class="card"><h2>Start over</h2><p class="sub">Puts parts of the site back to how they were originally. Blog posts, testimonials and your résumé are not affected.</p>
+        <div class="row"><button type="button" class="b danger" data-reset="text">Restore original text</button><button type="button" class="b danger" data-reset="regions">Restore original cards and lists</button><button type="button" class="b danger" data-reset="images">Restore original images</button></div>
+        <p class="msg" id="m-home" role="status"></p></div>
+    </section>
+
+    <section data-panel="messages" hidden>
+      <div class="head"><p class="k">Inbox</p><h1>Messages</h1><p>Everything sent through the contact form on your site lands here. Reply opens your email with their address filled in.</p></div>
+      <div class="card"><div id="mg-list"><p class="sub">Loading…</p></div><p class="msg" id="m-messages" role="status"></p></div>
+    </section>
+
+    <section data-panel="sections" hidden>
+      <div class="head"><p class="k">Layout</p><h1>Sections</h1><p>Hide a section, or change the order of sections that share a page.</p></div>
+      <div class="card"><div id="s-list"></div><div class="row" style="margin-top:16px"><button type="button" class="b" id="s-save">Save order</button><button type="button" class="b line" id="s-reset">Back to original order</button></div><p class="msg" id="m-sections" role="status"></p></div>
+    </section>
+
+    <section data-panel="notebook" hidden>
+      <div class="head"><p class="k">Writing</p><h1>Blog</h1><p>Posts that appear on your Blog page and on your RSS feed. Use the category for the topic, for example Tech news, Hot takes, IT or Cybersecurity. Readers can filter by it.</p></div>
+      <div class="card">
+        <div class="row between"><h2>Posts</h2><button type="button" class="b" id="n-new">New post</button></div>
+        <div id="n-list"></div>
+        <form class="editor" id="n-form" hidden>
+          <div class="grid2"><label>Title<input id="n-title" required maxlength="140"></label><label>Category<input id="n-cat" required maxlength="40" placeholder="Security, Decisions, Operations"></label></div>
+          <label>Date<input type="date" id="n-date" required style="max-width:220px"></label>
+          <label>Post <small>Leave a blank line between paragraphs.</small><textarea id="n-body" required></textarea></label>
+          <div class="row"><button type="submit" class="b">Save post</button><button type="button" class="b line" id="n-cancel">Cancel</button></div>
+        </form>
+        <p class="msg" id="m-notebook" role="status"></p>
+      </div>
+    </section>
+
+    <section data-panel="testimonials" hidden>
+      <div class="head"><p class="k">Social proof</p><h1>Testimonials</h1><p>Quotes shown in "What colleagues say". Only publish words the person has approved.</p></div>
+      <div class="card">
+        <div class="row between"><h2>Quotes</h2><button type="button" class="b" id="t-new">New testimonial</button></div>
+        <div id="t-list"></div>
+        <form class="editor" id="t-form" hidden>
+          <label>Quote<textarea id="t-quote" required style="min-height:110px"></textarea></label>
+          <div class="grid2"><label>Name<input id="t-name" required maxlength="80"></label><label>Title and company <small>Optional</small><input id="t-title" maxlength="120"></label></div>
+          <div class="row"><button type="submit" class="b">Save testimonial</button><button type="button" class="b line" id="t-cancel">Cancel</button></div>
+        </form>
+        <p class="msg" id="m-testimonials" role="status"></p>
+      </div>
+    </section>
+
+    <section data-panel="resume" hidden>
+      <div class="head"><p class="k">Documents</p><h1>Résumé</h1><p>Upload a PDF and every résumé button on the site opens it.</p></div>
+      <div class="card"><p id="r-cur" class="sub"></p>
+        <div class="row"><input type="file" id="r-file" accept="application/pdf" style="max-width:340px"><button type="button" class="b" id="r-up">Upload and publish</button><button type="button" class="b line" id="r-clear">Use the original résumé</button></div>
+        <p class="msg" id="m-resume" role="status"></p></div>
+    </section>
+
+    <section data-panel="settings" hidden>
+      <div class="head"><p class="k">Basics</p><h1>Site details</h1><p>These update everywhere they appear: buttons, the contact section, the footer and search results.</p></div>
+      <form class="card" id="f-settings">
+        <label>Page title <small>Shown in the browser tab and in Google.</small><input id="g-title" maxlength="70" placeholder="Praise Ajiboye, IT Manager"></label>
+        <label>Description <small>The line under your name in Google and link previews.</small><textarea id="g-desc" maxlength="200" style="min-height:80px"></textarea></label>
+        <div class="grid2"><label>Contact email<input type="email" id="g-email" placeholder="praisepajiboye@gmail.com"></label><label>Phone<input id="g-phone" placeholder="(646) 409-1589"></label></div>
+        <label>LinkedIn address<input type="url" id="g-li" placeholder="https://www.linkedin.com/in/praiseajiboye"></label>
+        <div class="row"><button type="submit" class="b">Save details</button></div>
+        <p class="sub" style="margin:12px 0 0">Leave a box empty to keep the original.</p>
+        <p class="msg" id="m-settings" role="status"></p>
+      </form>
+    </section>
+
+    <section data-panel="look" hidden>
+      <div class="head"><p class="k">Design</p><h1>Look</h1><p>Small, safe design controls. Layout stays the same.</p></div>
+      <form class="card" id="f-look">
+        <div class="grid2">
+          <label>Highlight colour <small>Behind italic headline words and on accents.</small><span class="row"><input type="color" id="l-accent" value="#E7DFB4"><button type="button" class="b line sm" data-clear="l-accent" data-def="#E7DFB4">Original</button></span></label>
+          <label>Sheet colour <small>The cream panels the content sits on.</small><span class="row"><input type="color" id="l-sheet" value="#EFECDF"><button type="button" class="b line sm" data-clear="l-sheet" data-def="#EFECDF">Original</button></span></label>
+          <label>Background colour <small>The stone colour behind the sheets.</small><span class="row"><input type="color" id="l-stone" value="#C9C8B5"><button type="button" class="b line sm" data-clear="l-stone" data-def="#C9C8B5">Original</button></span></label>
+        </div>
+        <div class="row"><button type="submit" class="b">Save look</button></div>
+        <p class="msg" id="m-look" role="status"></p>
+      </form>
+    </section>
+
+    <section data-panel="account" hidden>
+      <div class="head"><p class="k">Security</p><h1>Account</h1><p id="a-who"></p></div>
+      <form class="card" id="f-pw"><h2>Change password</h2><p class="sub">At least 10 characters.</p>
+        <label style="max-width:340px">New password<input type="password" id="a-pw" autocomplete="new-password" minlength="10" required></label>
+        <button type="submit" class="b">Update password</button><p class="msg" id="m-account" role="status"></p></form>
+    </section>
+
+  </div></main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var SB_URL='https://hpmpnpbgtdcrtqatjrci.supabase.co',SB_KEY='sb_publishable_xfdnWLqb0QaBBbNm8BTFNQ_99TcAWU1';
+  var DEF_NOTES=[{"id": "1", "title": "Build or buy? How I decide", "category": "Decisions", "date": "2026-12-13", "body": "Every tool request lands on my desk as the same question: do we buy it or build it? My rule is simple. If a product on the market fits and the price is fair, buy it. Building is for the gaps.\n\nOur ticketing is a good example. A commercial help desk would have handled IT requests alone, for a monthly fee per person. What we actually needed was one front door for IT, training and staff resources, on the Microsoft sign-in we already paid for. So I built it.\n\nThe badge time clock was the same call. The payroll provider's clock cost more than the budget allowed, so I built one with a Raspberry Pi and an NFC reader. Building is only worth it when you are ready to own the thing afterward."}, {"id": "2", "title": "Rolling out MFA without locking anyone out", "category": "Security", "date": "2026-12-13", "body": "The fastest way to make people hate security is to lock a clinician out in the middle of a shift. So when I rolled out multi-factor authentication, the order of the work mattered more than the tools.\n\nFirst I built a full device inventory. Then I enrolled devices before enforcing anything, because turning on MFA for devices you do not manage creates problems you cannot see. I tested every policy on my own account before anyone else felt it, and I standardized on one authenticator app so there was one set of instructions.\n\nThe lesson: security that respects people's time gets adopted. Security that surprises them gets worked around."}, {"id": "3", "title": "What a missed call costs in healthcare", "category": "Operations", "date": "2026-12-13", "body": "In most businesses a missed call is a missed sale. In a treatment setting, it can be a person in crisis who does not call back.\n\nWhen I redesigned our phone routing, I started from the caller, not the phone system. What does each caller need, and who is accountable for answering? Every menu option became a call queue with backups, so no single person is a point of failure. The greeting points callers in crisis to 988 right away.\n\nTechnology decisions in healthcare are never just technical. I ask who is on the other end before I touch a setting."}, {"id": "4", "title": "Free tools that show how exposed you are", "category": "Security", "date": "2026-12-13", "body": "Small and mid-size organizations often assume real security assessment is out of reach. It is not. Two free tools gave me a clear picture of our exposure.\n\nCISA's Cyber Hygiene service scans your internet-facing systems and sends a regular report of what it finds. OpenVAS does the same job from inside the network. Together they show what an attacker would see, and what to fix first.\n\nThe scan is the easy part. The value comes from treating the report as a to-do list with owners and dates, and running it again to prove the fixes held."}],DEF_T=[{"quote": "Praise has an exceptional ability to understand what a business needs and translate that into practical technology solutions. She takes ownership, thinks ahead, and consistently finds ways to improve how an organization operates. What stands out most is her ability to lead strategically while remaining hands-on. She's someone you can trust to get things done.", "name": "Racheal Vanlieshout", "title": ""}, {"quote": "One thing I've always appreciated about Praise is that she doesn't wait for someone to tell her what needs to be fixed. She identifies opportunities, takes initiative, and follows through. She's resourceful, dependable, and genuinely invested in the success of the people and organizations she works with.", "name": "Connor Barrett", "title": ""}, {"quote": "Working with Praise means knowing there's always someone willing to figure things out. She's approachable, knowledgeable, and incredibly resourceful. Even when faced with something unfamiliar, she'll take the time to learn it and find a solution. Her creativity and willingness to help make her a great person to work alongside.", "name": "Tiana Gordon", "title": ""}],SECS=[["known", "Home: moving strip of names"], ["impact", "Home: the work in numbers"], ["lab", "Work: things I've built"], ["gallery", "Home: picture strip"], ["about", "About me"], ["voices", "Testimonials"], ["career", "About: results across my career"], ["experience", "My journey"], ["creds", "Awards and credentials"], ["cases", "Case studies"], ["stack", "Capabilities"], ["approach", "Operating model"], ["plan", "First 90 days"], ["notebook", "Notebook"], ["research", "Presentations and research"], ["resume", "Resume"], ["contact", "Contact"]];
+  var d=document,sb=window.supabase.createClient(SB_URL,SB_KEY),HERE=location.origin+'/admin';
+  function $(s){return d.querySelector(s)}
+  function all(s,f){Array.prototype.forEach.call(d.querySelectorAll(s),f)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function msg(id,t,kind){var e=$('#m-'+id);if(!e)return;e.textContent=t||'';e.className='msg'+(kind?' '+kind:'')}
+  function show(v){['login','newpw','denied','dash'].forEach(function(x){$('#v-'+x).hidden=x!==v})}
+  var content={},recovering=/type=recovery/.test(location.hash);
+
+  function save(key,value,m){return sb.from('site_content').upsert({key:key,value:value,updated_at:new Date().toISOString()}).then(function(r){
+    if(r.error){msg(m,'Could not save: '+r.error.message,'bad');return false}
+    content[key]=value;msg(m,'Saved. Your site is updated.','ok');return true})}
+
+  function route(session){
+    if(recovering){show('newpw');return}
+    if(!session){show('login');return}
+    sb.rpc('is_site_admin').then(function(a){
+      if(a.data!==true){show('denied');return}
+      $('#a-who').textContent='Signed in as '+session.user.email+'.';
+      sb.from('site_content').select('key,value').then(function(r){(r.data||[]).forEach(function(x){content[x.key]=x.value});show('dash');loadMessages();drawNotes();drawT();drawResume();drawSections();fillSettings();fillLook()})})
+  }
+  sb.auth.getSession().then(function(r){route(r.data.session)});
+  sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){recovering=true;show('newpw')}else if(ev==='SIGNED_OUT'){show('login')}});
+
+  // ----- auth -----
+  $('#f-login').addEventListener('submit',function(e){e.preventDefault();msg('login','Signing in…');
+    sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value}).then(function(r){
+      if(r.error){msg('login',/confirm/i.test(r.error.message)?'Confirm your email first: open the message from Supabase and click the link, then sign in here.':'That email and password did not match.','bad');return}
+      msg('login','');route(r.data.session)})});
+  $('#b-up').addEventListener('click',function(){var em=$('#em').value.trim(),pw=$('#pw').value;
+    if(!em||pw.length<10){msg('login','Enter your email and a password of at least 10 characters, then press this button again.','bad');return}
+    msg('login','Creating your account…');
+    sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:HERE}}).then(function(r){
+      if(r.error){msg('login',r.error.message,'bad');return}
+      if(r.data.session){route(r.data.session);return}
+      msg('login','Check your inbox for a confirmation email and click the link. Then come back here and sign in.','ok')})});
+  $('#b-forgot').addEventListener('click',function(){var em=$('#em').value.trim();if(!em){msg('login','Type your email above first.','bad');return}
+    sb.auth.resetPasswordForEmail(em,{redirectTo:HERE}).then(function(r){msg('login',r.error?r.error.message:'If that email has an account, a reset link is on its way.',r.error?'bad':'ok')})});
+  $('#f-newpw').addEventListener('submit',function(e){e.preventDefault();sb.auth.updateUser({password:$('#npw').value}).then(function(r){
+    if(r.error){msg('newpw',r.error.message,'bad');return}recovering=false;history.replaceState(null,'','/admin');sb.auth.getSession().then(function(x){route(x.data.session)})})});
+  function out(){sb.auth.signOut().then(function(){show('login')})}
+  $('#out').addEventListener('click',out);$('#out2').addEventListener('click',out);
+  $('#f-pw').addEventListener('submit',function(e){e.preventDefault();sb.auth.updateUser({password:$('#a-pw').value}).then(function(r){msg('account',r.error?r.error.message:'Password updated.',r.error?'bad':'ok');if(!r.error)$('#a-pw').value=''})});
+
+  // ----- messages -----
+  var msgs=[];
+  function loadMessages(){sb.from('messages').select('*').order('created_at',{ascending:false}).limit(200).then(function(r){if(r.error){$('#mg-list').innerHTML='<p class="sub">Could not load messages.</p>';return}msgs=r.data||[];drawMessages()})}
+  function drawMessages(){var n=msgs.filter(function(m){return !m.is_read}).length,c=$('#msg-cnt');c.hidden=!n;c.textContent=n;
+    $('#mg-list').innerHTML=msgs.length?msgs.map(function(m,i){var dt=new Date(m.created_at).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
+      return '<div class="mg'+(m.is_read?'':' new')+'"><h3>'+esc(m.name)+(m.company?', '+esc(m.company):'')+'</h3><p class="meta">'+esc(m.email)+' · '+esc(dt)+'</p><p class="body">'+esc(m.message)+'</p><div class="row"><a class="b sm" href="mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent('Re: your message on praiseajiboye.com')+'">Reply</a><button type="button" class="b line sm" data-a="read" data-i="'+i+'">'+(m.is_read?'Mark unread':'Mark read')+'</button><button type="button" class="b danger sm" data-a="del" data-i="'+i+'">Delete</button></div></div>'}).join(''):'<p class="sub">No messages yet.</p>'}
+  $('#mg-list').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var m=msgs[+b.getAttribute('data-i')],act=b.getAttribute('data-a');
+    if(act==='read'){sb.from('messages').update({is_read:!m.is_read}).eq('id',m.id).then(function(r){if(r.error){msg('messages','Could not update: '+r.error.message,'bad');return}m.is_read=!m.is_read;drawMessages()})}
+    if(act==='del'){if(b.getAttribute('data-sure')!=='1'){b.setAttribute('data-sure','1');b.textContent='Press again';return}
+      sb.from('messages').delete().eq('id',m.id).then(function(r){if(r.error){msg('messages','Could not delete: '+r.error.message,'bad');return}msgs.splice(msgs.indexOf(m),1);drawMessages()})}});
+
+  // ----- menu -----
+  all('.side nav button',function(b){b.addEventListener('click',function(){
+    all('.side nav button',function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    all('[data-panel]',function(p){p.hidden=p.getAttribute('data-panel')!==b.getAttribute('data-tab')});scrollTo(0,0)})});
+
+  // ----- start over -----
+  all('[data-reset]',function(b){var label=b.textContent;b.addEventListener('click',function(){
+    if(b.getAttribute('data-sure')!=='1'){b.setAttribute('data-sure','1');b.textContent='Press again to confirm';setTimeout(function(){b.removeAttribute('data-sure');b.textContent=label},5000);return}
+    b.removeAttribute('data-sure');b.textContent=label;var k=b.getAttribute('data-reset');
+    if(k==='text'){save('text',{},'home').then(function(){return save('hrefs',{},'home')})}else save(k,{},'home')})});
+
+  // ----- sections -----
+  var sOrder=[],sHidden=[];
+  function drawSections(){var lay=content.layout||{};var ids=SECS.map(function(s){return s[0]});
+    sOrder=(lay.order||[]).filter(function(i){return ids.indexOf(i)>-1});ids.forEach(function(i){if(sOrder.indexOf(i)<0)sOrder.push(i)});sHidden=(lay.hidden||[]).slice();paintS()}
+  function paintS(){var name={};SECS.forEach(function(s){name[s[0]]=s[1]});
+    $('#s-list').innerHTML=sOrder.map(function(id,i){var off=sHidden.indexOf(id)>-1;return '<div class="item'+(off?' off':'')+'"><div><h3>'+esc(name[id])+(off?'<span class="pill">Hidden</span>':'')+'</h3></div><div class="row"><button type="button" class="b line sm" data-a="up" data-i="'+i+'"'+(i===0?' disabled':'')+' aria-label="Move up">↑</button><button type="button" class="b line sm" data-a="down" data-i="'+i+'"'+(i===sOrder.length-1?' disabled':'')+' aria-label="Move down">↓</button><button type="button" class="b line sm" data-a="hide" data-i="'+i+'">'+(off?'Show':'Hide')+'</button></div></div>'}).join('')}
+  $('#s-list').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var i=+b.getAttribute('data-i'),a=b.getAttribute('data-a'),id=sOrder[i];
+    if(a==='up')sOrder.splice(i-1,0,sOrder.splice(i,1)[0]);if(a==='down')sOrder.splice(i+1,0,sOrder.splice(i,1)[0]);
+    if(a==='hide'){var k=sHidden.indexOf(id);if(k>-1)sHidden.splice(k,1);else sHidden.push(id)}
+    paintS();msg('sections','Not saved yet.')});
+  $('#s-save').addEventListener('click',function(){save('layout',{order:sOrder,hidden:sHidden},'sections')});
+  $('#s-reset').addEventListener('click',function(){save('layout',{},'sections').then(drawSections)});
+
+  // ----- list manager (notebook, testimonials) -----
+  function manager(o){
+    var editing=null;
+    function items(){return (content[o.key]||o.defaults).map(function(x){return Object.assign({},x)})}
+    function draw(){var list=items();$(o.list).innerHTML=list.length?list.map(function(x,i){return '<div class="item"><div>'+o.row(x)+'</div><div class="row"><button type="button" class="b line sm" data-a="up" data-i="'+i+'"'+(i===0?' disabled':'')+' aria-label="Move up">↑</button><button type="button" class="b line sm" data-a="down" data-i="'+i+'"'+(i===list.length-1?' disabled':'')+' aria-label="Move down">↓</button><button type="button" class="b line sm" data-a="edit" data-i="'+i+'">Edit</button><button type="button" class="b danger sm" data-a="del" data-i="'+i+'">Delete</button></div></div>'}).join(''):'<p class="sub">Nothing here yet.</p>'}
+    $(o.list).addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var i=+b.getAttribute('data-i'),a=b.getAttribute('data-a'),list=items();
+      if(a==='edit'){editing=i;o.fill(list[i]);$(o.form).hidden=false;$(o.form).scrollIntoView({block:'center'});return}
+      if(a==='del'){if(b.getAttribute('data-sure')!=='1'){b.setAttribute('data-sure','1');b.textContent='Press again';return}list.splice(i,1)}
+      if(a==='up'){list.splice(i-1,0,list.splice(i,1)[0])}
+      if(a==='down'){list.splice(i+1,0,list.splice(i,1)[0])}
+      save(o.key,list,o.key).then(draw)});
+    $(o.add).addEventListener('click',function(){editing=null;o.fill(o.blank());$(o.form).hidden=false;$(o.form).querySelector('input,textarea').focus()});
+    $(o.cancel).addEventListener('click',function(){$(o.form).hidden=true});
+    $(o.form).addEventListener('submit',function(e){e.preventDefault();var list=items(),v=o.read(editing==null?null:list[editing]);
+      if(editing==null)list.unshift(v);else list[editing]=v;
+      save(o.key,list,o.key).then(function(ok){if(ok){$(o.form).hidden=true;draw()}})});
+    return draw;
+  }
+  var drawNotes=manager({key:'notebook',defaults:DEF_NOTES,list:'#n-list',form:'#n-form',add:'#n-new',cancel:'#n-cancel',
+    row:function(x){return '<p class="kk">'+esc(x.category)+', '+esc(x.date)+'</p><h3>'+esc(x.title)+'</h3><p>'+esc(String(x.body||'').slice(0,120))+'…</p>'},
+    blank:function(){return{title:'',category:'',date:new Date().toISOString().slice(0,10),body:''}},
+    fill:function(x){$('#n-title').value=x.title;$('#n-cat').value=x.category;$('#n-date').value=x.date;$('#n-body').value=x.body},
+    read:function(old){return{id:old?old.id:'p'+Date.now().toString(36),title:$('#n-title').value.trim(),category:$('#n-cat').value.trim(),date:$('#n-date').value,body:$('#n-body').value.trim()}}});
+  var drawT=manager({key:'testimonials',defaults:DEF_T,list:'#t-list',form:'#t-form',add:'#t-new',cancel:'#t-cancel',
+    row:function(x){return '<h3>'+esc(x.name)+'</h3>'+(x.title?'<p class="kk">'+esc(x.title)+'</p>':'')+'<p>'+esc(String(x.quote||'').slice(0,140))+'…</p>'},
+    blank:function(){return{quote:'',name:'',title:''}},
+    fill:function(x){$('#t-quote').value=x.quote;$('#t-name').value=x.name;$('#t-title').value=x.title||''},
+    read:function(){return{quote:$('#t-quote').value.trim(),name:$('#t-name').value.trim(),title:$('#t-title').value.trim()}}});
+
+  // ----- resume -----
+  function drawResume(){var u=(content.links||{}).resume;$('#r-cur').innerHTML=u?'Current: <a href="'+esc(u)+'" target="_blank" rel="noopener">your uploaded résumé</a>':'Current: the original résumé (<a href="/resume.pdf" target="_blank" rel="noopener">view</a>)'}
+  $('#r-up').addEventListener('click',function(){var f=$('#r-file').files[0];if(!f){msg('resume','Choose a PDF first.','bad');return}
+    if(f.type!=='application/pdf'){msg('resume','That file is not a PDF.','bad');return}
+    msg('resume','Uploading…');var path='resume/Praise-Ajiboye-Resume-'+Date.now()+'.pdf';
+    sb.storage.from('media').upload(path,f,{contentType:'application/pdf'}).then(function(r){if(r.error){msg('resume','Upload failed: '+r.error.message,'bad');return}
+      var links=Object.assign({},content.links||{});links.resume=sb.storage.from('media').getPublicUrl(path).data.publicUrl;save('links',links,'resume').then(drawResume)})});
+  $('#r-clear').addEventListener('click',function(){var links=Object.assign({},content.links||{});delete links.resume;save('links',links,'resume').then(drawResume)});
+
+  // ----- site details -----
+  function fillSettings(){var s=content.settings||{};$('#g-title').value=s.title||'';$('#g-desc').value=s.description||'';$('#g-email').value=s.email||'';$('#g-phone').value=s.phone||'';$('#g-li').value=s.linkedin||''}
+  $('#f-settings').addEventListener('submit',function(e){e.preventDefault();var s={},v;
+    if(v=$('#g-title').value.trim())s.title=v;if(v=$('#g-desc').value.trim())s.description=v;if(v=$('#g-email').value.trim())s.email=v;
+    if(v=$('#g-phone').value.trim()){var dg=v.replace(/\D/g,'');if(dg.length<10||dg.length>15){msg('settings','That phone number does not look complete.','bad');return}s.phone=v}
+    if(v=$('#g-li').value.trim()){if(!/^https:\/\//.test(v)){msg('settings','The LinkedIn address should start with https://','bad');return}s.linkedin=v}
+    save('settings',s,'settings')});
+
+  // ----- look -----
+  var LK=[['accent','#l-accent','#e7dfb4'],['sheet','#l-sheet','#efecdf'],['stone','#l-stone','#c9c8b5']];
+  function fillLook(){var l=content.look||{};LK.forEach(function(k){$(k[1]).value=l[k[0]]||k[2]})}
+  all('[data-clear]',function(b){b.addEventListener('click',function(){$('#'+b.getAttribute('data-clear')).value=b.getAttribute('data-def')})});
+  $('#f-look').addEventListener('submit',function(e){e.preventDefault();var l={};LK.forEach(function(k){var v=$(k[1]).value;if(v.toLowerCase()!==k[2])l[k[0]]=v});save('look',l,'look')});
+})();
+</script>
+</body>
+</html>

@@ -1,1 +1,78 @@
-# praise-ajiboye-site
+# praiseajiboye.com
+
+Personal website of Praise Ajiboye. Designed and built by Praise Ajiboye.
+
+This repository is the only source of truth for the site. The live site at
+https://www.praiseajiboye.com is published from the `main` branch. Anything not
+saved here does not exist.
+
+## Rules for anyone editing (people and AI assistants)
+
+1. Pull the latest `main` before changing anything. Never work from an old copy.
+2. Make changes on a branch, then merge to `main`. Do not publish the site from
+   a local copy by any other route.
+3. Write a commit message that says what changed and why, so the next editor
+   can follow it.
+4. Do not invent accomplishments, numbers, credentials, testimonials or opinions.
+   Praise supplies the facts and approves anything published under her name.
+5. The site is about Praise as a person and professional. Do not add
+   job-seeking language ("open to roles", "hire me", recruiter modes).
+6. Screens shown on the site use sample or demonstration data. Never add patient
+   information, employee records, credentials or infrastructure details.
+7. Do not add a "Book a call" button, a GPA, or The Harmony Herald.
+8. Keep the footer line "Designed and built by Praise Ajiboye."
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `pages/*.html` | The nine pages: `index`, `about`, `work`, `case-studies`, `approach`, `blog`, `presentations`, `resume`, `contact`. Content only; no inline styles or scripts. |
+| `assets/site.css` | All styling for every page. The design tokens are the `:root` variables near the end (search for `--stone`). Later rules override earlier ones. |
+| `assets/js/core.js` | Menus, search palette, older interactions. |
+| `assets/js/motion.js` | Scroll and reveal motion. |
+| `assets/js/site.js` | Current behaviour: active menu item, charts, slideshows, the certifications marquee, blog topic filter, contact form. |
+| `cms.js` | Applies content Praise saved in the admin, and powers on-page editing. Loads before the scripts above. |
+| `admin.html` | The admin at `/admin`. |
+| `api/page.js` | Serves each page with saved admin content merged in. |
+| `api/feed.js` | RSS feed at `/feed.xml`, built from the blog posts. |
+| `vercel.json` | URL routing (`/about` serves `pages/about.html` through `api/page.js`, and so on). |
+| `img/`, `lab/`, `samples/`, `research/` | Images, project screenshots, sample documents, research PDFs. |
+| `resume.pdf`, `og.png`, `favicon.svg`, `sitemap.xml`, `robots.txt` | Site-wide files. |
+
+## How the pieces fit
+
+- The header, footer and the "Let's connect" band are repeated in each page
+  file. A change to one of them must be made in all nine pages.
+- Some sections appear on two pages (for example the About intro is on the home
+  page and the About page). Change both.
+- Content edited in the admin is stored in Supabase and applied on top of these
+  files when a page is served. If text on the live site differs from the file,
+  it was edited in the admin. The admin's "Start over" removes those edits.
+- Elements the admin can edit are matched by CSS class (see the `CARD` list at
+  the top of `cms.js`). Renaming classes on existing cards can detach saved
+  edits. Add new classes freely; rename existing ones with care.
+- The contact form posts to Web3Forms (emails Praise) and to the Supabase
+  `messages` table (the admin inbox). Both keys in the code are public by design.
+- Blog posts live in the admin, with defaults in `pages/blog.html`. The category
+  on each post becomes a filter button.
+
+## Design system
+
+Cream sheets on a stone background, Newsreader serif headlines with one
+highlighted italic phrase, Inter for body text.
+
+- `--stone #C9C8B5` page background
+- `--bg #EFECDF` sheet
+- `--card #F8F6EE` cards
+- `--ink #1B1E19` text
+- `--forest #22271E` dark panels
+- `--champ #E7DFB4` highlight
+
+Every page must work at 1440, 768, 390 and 320 pixels wide with no sideways
+scrolling, keep visible keyboard focus, and respect reduced motion.
+
+## Checking a change
+
+Open the page you changed at desktop and phone widths, check the browser
+console for errors, and click through the menu. For anything touching the
+contact form, send one real test message from a normal browser.
