@@ -275,7 +275,12 @@
   // cards rise into place, a beat apart
   if(!reduce&&IO){var groups={},rio=new IntersectionObserver(function(en){var n=0;en.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;e.style.setProperty('--i',n++);e.classList.add('risen');rio.unobserve(e);
         setTimeout(function(){e.classList.remove('rise','risen');e.style.removeProperty('--i')},1300+n*70)})},{rootMargin:'0px 0px -6% 0px'});
-    $$('.pc,.dk,.lc,.lt,.mottos7,.ldoc,.rdoc,.cert,.gradpic,.meetl,.meetr,.fbrand,.fcol').forEach(function(e){if(e.classList.contains('rv')||e.closest('.rv'))return;var ox=e.parentNode?getComputedStyle(e.parentNode).overflowX:'';if(ox==='auto'||ox==='scroll')return;if(e.getBoundingClientRect().top>innerHeight*.92){e.classList.add('rise');rio.observe(e)}})}
+    $$('.dk,.lc,.lt,.mottos7,.ldoc,.rdoc,.cert,.gradpic,.meetl,.meetr,.fbrand,.fcol').forEach(function(e){if(e.classList.contains('rv')||e.closest('.rv'))return;var ox=e.parentNode?getComputedStyle(e.parentNode).overflowX:'';if(ox==='auto'||ox==='scroll')return;if(e.getBoundingClientRect().top>innerHeight*.92){e.classList.add('rise');rio.observe(e)}})}
+
+  // safety net: anything still waiting that is already on screen is shown, whatever the observer did
+  if(!reduce){var sweepT=0,sweep=function(){sweepT=0;var vh=innerHeight;$$('.rise:not(.risen)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<vh*.98&&r.bottom>0){e.classList.add('risen');setTimeout(function(){e.classList.remove('rise','risen')},1300)}});
+      $$('.rv:not(.in)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<vh*.98&&r.bottom>0)e.classList.add('in')})};
+    addEventListener('scroll',function(){if(!sweepT)sweepT=setTimeout(sweep,160)},{passive:true});setTimeout(sweep,1200)}
 
   // cards inside swipe rows are never held back
   $$('.rv').forEach(function(e){var ox=e.parentNode?getComputedStyle(e.parentNode).overflowX:'';if(ox==='auto'||ox==='scroll')e.classList.add('in')});
