@@ -59,6 +59,26 @@ commit that lands on `main` goes live within about a minute.
 - Blog posts live in the admin, with defaults in `pages/blog.html`. The category
   on each post becomes a filter button.
 
+## Interactive features and where they live
+
+All of these are in `assets/js/site.js` (styles at the end of `assets/site.css`),
+except search, which is in `assets/js/core.js`.
+
+- Search (the magnifier in the header, or Ctrl/Cmd+K) reads the other pages the
+  first time it opens, so new sections, case studies and blog posts are found
+  without any index to maintain.
+- Screenshot viewer: clicking a project image or a case study screen opens it
+  large. Left and right arrows move, Esc closes, clicking the image zooms.
+- Guided tour pins on the service desk screen in the intranet case study. Their
+  positions are percentages of `img/in-queue.jpg`; if that image changes, move
+  the pins (search for `QUEUE` in `site.js`).
+- Hero cards carry a caption in `data-cap`.
+- Copy-email buttons are added next to email links in the footer and on Contact.
+- The career chart and the role cards on About highlight each other on hover.
+- The dot rail on Case studies lists the case studies on that page.
+- The first post on Blog is laid out as the lead.
+- None of these run in the admin's edit mode, which loads the page without scripts.
+
 ## Design system
 
 Cream sheets on a stone background, Newsreader serif headlines with one

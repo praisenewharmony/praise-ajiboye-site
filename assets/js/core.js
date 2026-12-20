@@ -82,7 +82,7 @@
     function add(title,kind,text,go){items.push({t:title,k:kind,x:(title+' '+kind+' '+text).toLowerCase(),go:go})}
     function jump(el){return function(){if(el._open)el._open();el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
     $$('main>section').forEach(function(s){var h=$('.shead h2',s);if(h)add(h.textContent,'Section',($('.hint',s)||{}).textContent||'',jump(s))});
-    add('Overview','Section','metrics sla budget',jump($('#top')));add('Contact','Section','email phone linkedin book a call',jump($('#contact')));
+    if($('#top'))add('Home','Page','overview praise ajiboye',jump($('#top')));if($('#contact'))add('Contact','Section','email phone linkedin message',jump($('#contact')));$$('.nb').forEach(function(a){var h=$('h3',a);if(h)add(h.textContent,'Blog post',a.textContent,jump(a))});
     $$('article.cs').forEach(function(a){add($('h3',a).textContent,'Case study',a.textContent,jump(a))});
     $$('.ldoc').forEach(function(a){add($('h3',a).textContent,'Built',a.textContent,jump(a))});
     $$('.rdoc').forEach(function(a){var l=$('a.rlink',a);add($('h3',a).textContent,'Research (PDF)',a.textContent,function(){window.open(l.href,'_blank','noopener')})});
@@ -98,7 +98,24 @@
         li.addEventListener('click',function(){choose(i)});li.addEventListener('mousemove',function(){mark(i)});list.appendChild(li)})}
     function mark(i){sel=i;$$('li',list).forEach(function(li,j){li.setAttribute('aria-selected',j===i?'true':'false')})}
     function choose(i){var it=shown[i];if(!it)return;close();it.go()}
-    function open(){last=document.activeElement;pal.hidden=false;q.value='';render();q.focus()}
+    // the other pages are read once, the first time search opens
+    var loaded=false;
+    function has(t,k){t=t.trim().toLowerCase();return items.some(function(it){return it.t.trim().toLowerCase()===t&&it.k===k})}
+    function far(title,kind,text,url){title=(title||'').trim();if(!title||has(title,kind))return;add(title,kind,text||'',function(){location.href=url})}
+    function loadAll(){if(loaded||!window.fetch||!window.DOMParser)return;loaded=true;
+      var seen={},here=location.pathname.replace(/\/$/,'')||'/',urls=[];
+      $$('.links a[href], .foot .fcol a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.indexOf('.')>-1||h.indexOf('#')>-1)return;h=h.replace(/\/$/,'')||'/';if(h===here||seen[h])return;seen[h]=1;urls.push(h)});
+      urls.forEach(function(u){fetch(u,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(t){if(!t)return;var doc=new DOMParser().parseFromString(t,'text/html'),Q=function(s,r){return [].slice.call((r||doc).querySelectorAll(s))},name=(doc.title||'').split('|')[0].trim()||u.slice(1);
+        function at(el){var n=el;while(n&&n.nodeType===1&&!n.id)n=n.parentNode;return u+(n&&n.id?'#'+n.id:'')}
+        far(name,'Page','',u);
+        Q('main>section').forEach(function(s){var h=s.querySelector('.shead h2,.shead h1');if(h)far(h.textContent,'Section',(s.querySelector('.hint')||{}).textContent||'',at(s))});
+        Q('article.cs').forEach(function(a){var h=a.querySelector('h3');if(h)far(h.textContent,'Case study',a.textContent,at(a))});
+        Q('.ldoc').forEach(function(a){var h=a.querySelector('h3');if(h)far(h.textContent,'Built',a.textContent,at(a))});
+        Q('.rdoc').forEach(function(a){var h=a.querySelector('h3');if(h)far(h.textContent,'Research',a.textContent,at(a))});
+        Q('.nb').forEach(function(a){var h=a.querySelector('h3');if(h)far(h.textContent,'Blog post',a.textContent,at(a))});
+        Q('.jr').forEach(function(a){var h=a.querySelector('h3');if(h)far(h.textContent,'Experience',a.textContent,at(a))});
+        if(!pal.hidden)render()}).catch(function(){})})}
+    function open(){last=document.activeElement;pal.hidden=false;q.value='';render();q.focus();loadAll()}
     function close(){pal.hidden=true;if(last&&last.focus)last.focus()}
     $('#searchbtn').addEventListener('click',open);
     pal.addEventListener('click',function(e){if(e.target===pal)close()});
