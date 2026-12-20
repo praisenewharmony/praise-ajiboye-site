@@ -105,10 +105,12 @@
     function loadAll(){if(loaded||!window.fetch||!window.DOMParser)return;loaded=true;
       var seen={},here=location.pathname.replace(/\/$/,'')||'/',urls=[];
       $$('.links a[href], .foot .fcol a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.indexOf('.')>-1||h.indexOf('#')>-1)return;h=h.replace(/\/$/,'')||'/';if(h===here||seen[h])return;seen[h]=1;urls.push(h)});
+      ['/work/nexus-ai','/work/governai','/work/pulse','/work/cio-lens'].forEach(function(h){if(h!==here&&!seen[h]){seen[h]=1;urls.push(h)}});
       urls.forEach(function(u){fetch(u,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(t){if(!t)return;var doc=new DOMParser().parseFromString(t,'text/html'),Q=function(s,r){return [].slice.call((r||doc).querySelectorAll(s))},name=(doc.title||'').split('|')[0].trim()||u.slice(1);
         function at(el){var n=el;while(n&&n.nodeType===1&&!n.id)n=n.parentNode;return u+(n&&n.id?'#'+n.id:'')}
         far(name,'Page','',u);
         Q('main>section').forEach(function(s){var h=s.querySelector('.shead h2,.shead h1');if(h)far(h.textContent,'Section',(s.querySelector('.hint')||{}).textContent||'',at(s))});
+        Q('.lp-sec').forEach(function(s){var h=s.querySelector('h2');if(h&&s.id)far(name.split(':')[0]+': '+h.textContent,'Section','',u+'#'+s.id)});
         Q('article.cs').forEach(function(a){var h=a.querySelector('h3');if(h)far(h.textContent,'Case study',a.textContent,at(a))});
         Q('.ldoc').forEach(function(a){var h=a.querySelector('h3');if(h)far(h.textContent,'Built',a.textContent,at(a))});
         Q('.rdoc').forEach(function(a){var h=a.querySelector('h3');if(h)far(h.textContent,'Research',a.textContent,at(a))});

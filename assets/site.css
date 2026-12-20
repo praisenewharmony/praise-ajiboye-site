@@ -1657,3 +1657,7 @@ img.imgfade{transition:opacity .5s ease}
 /* links underline smoothly everywhere in running text */
 .rlink{transition:background-color .2s ease,color .2s ease,transform .25s cubic-bezier(.2,.7,.2,1)}
 ::selection{background:var(--champ);color:var(--ink)}
+
+/* Praise Labs on the Work page: four equal cards, two by two */
+@media (min-width:981px){.p-work #labs .ldoc:last-child:nth-child(even){grid-column:auto;display:block}.p-work #labs .ldoc:last-child:nth-child(even) .lmedia{aspect-ratio:16/10;min-height:0;height:auto}}
+.p-work #labs .lmedia img{object-position:0 0}

@@ -17,6 +17,22 @@
       "destination": "/api/page?p=work"
     },
     {
+      "source": "/work/nexus-ai",
+      "destination": "/api/page?p=nexus-ai"
+    },
+    {
+      "source": "/work/governai",
+      "destination": "/api/page?p=governai"
+    },
+    {
+      "source": "/work/pulse",
+      "destination": "/api/page?p=pulse"
+    },
+    {
+      "source": "/work/cio-lens",
+      "destination": "/api/page?p=cio-lens"
+    },
+    {
       "source": "/case-studies",
       "destination": "/api/page?p=case-studies"
     },

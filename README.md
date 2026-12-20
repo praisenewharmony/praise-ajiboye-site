@@ -24,12 +24,19 @@ commit that lands on `main` goes live within about a minute.
    information, employee records, credentials or infrastructure details.
 7. Do not add a "Book a call" button, a GPA, or The Harmony Herald.
 8. Keep the footer line "Designed and built by Praise Ajiboye."
+9. On the Praise Labs pages: no em dashes; keep measured results and projections
+   visibly separate; roadmaps are estimates, never completed work; the builds are
+   AI-assisted on fictional data and run locally. Text under "In my words" is
+   Praise's own and changes only with her approval. The demo maths in `labs.js`
+   is copied from each project's `domain.mjs`; do not alter it.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
 | `pages/*.html` | The nine pages: `index`, `about`, `work`, `case-studies`, `approach`, `blog`, `presentations`, `resume`, `contact`. Content only; no inline styles or scripts. |
+| `pages/nexus-ai.html`, `governai.html`, `pulse.html`, `cio-lens.html` | The four Praise Labs project pages, served at `/work/<name>`. Each has its own look. They share `assets/labs.css` and `assets/js/labs.js`, and nothing in them uses the main site's section styles. A few inline styles are allowed here. |
+| `lab/<name>/prototype.html` | The original first-version prototype of each lab project, kept as built. Its embedded write-up was replaced by a link to the project page. |
 | `assets/site.css` | All styling for every page. The design tokens are the `:root` variables near the end (search for `--stone`). Later rules override earlier ones. |
 | `assets/js/core.js` | Menus, search palette, older interactions. |
 | `assets/js/motion.js` | Scroll and reveal motion. |
@@ -88,9 +95,8 @@ except search, which is in `assets/js/core.js`.
   readable screens, no other people, no addresses.
 - The home page block "Ten seconds with Praise" cycles through her own fun facts
   and mottos. Do not add lines she has not said.
-  CSS scroll-driven animation run it natively; the rest get the same motion
-  from `site.js`. It is off for reduced motion. The numbers sections sit on the dark olive and
-  testimonials on the highlight colour.
+- The numbers sections sit on the dark olive and testimonials on the highlight colour.
+- There is no scroll tuck effect. Praise asked for it to be removed; do not add it back.
 - Typing "why" shows a small message; a sent contact form triggers confetti.
 - None of these run in the admin's edit mode, which loads the page without scripts.
 

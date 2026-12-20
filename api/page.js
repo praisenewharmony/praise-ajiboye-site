@@ -5,7 +5,7 @@ const SB_URL = 'https://hpmpnpbgtdcrtqatjrci.supabase.co';
 const SB_KEY = 'sb_publishable_xfdnWLqb0QaBBbNm8BTFNQ_99TcAWU1';
 const MARK = '<script src="/cms.js"></script>';
 const D = { email: 'praisepajiboye@gmail.com', phone: '(646) 409-1589', tel: '+16464091589', linkedin: 'https://www.linkedin.com/in/praiseajiboye' };
-const PAGES = ['index', 'about', 'work', 'case-studies', 'approach', 'blog', 'presentations', 'resume', 'contact'];
+const PAGES = ['index', 'about', 'work', 'case-studies', 'approach', 'blog', 'presentations', 'resume', 'contact', 'nexus-ai', 'governai', 'pulse', 'cio-lens'];
 const HTML = {};
 function base(p) { if (HTML[p] == null) HTML[p] = fs.readFileSync(path.join(process.cwd(), 'pages', p + '.html'), 'utf8'); return HTML[p]; }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
