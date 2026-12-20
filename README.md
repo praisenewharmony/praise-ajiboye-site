@@ -77,6 +77,11 @@ except search, which is in `assets/js/core.js`.
 - The career chart and the role cards on About highlight each other on hover.
 - The dot rail on Case studies lists the case studies on that page.
 - The first post on Blog is laid out as the lead.
+- On phones (760px and under) the Outside of work cards, the home page projects
+  and the testimonials become swipe rows with dots; the long bio and the role
+  descriptions on About fold behind a "Read the rest" / "More" button; the tour
+  pins are hidden. The rules are in the "Phone pass" block at the end of
+  `assets/site.css`.
 - None of these run in the admin's edit mode, which loads the page without scripts.
 
 ## Design system

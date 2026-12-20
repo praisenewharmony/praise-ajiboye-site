@@ -1326,7 +1326,7 @@ h1 em.hlw,h2 em.hlw,.hi.hlw{background-size:0 100%}
 .lmedia.lbzoom:hover::after,.lmedia.lbzoom:focus-visible::after,.stage.lbwrap:hover::after,.stage.lbwrap:focus-within::after{opacity:1}
 @media (hover:none){.lmedia.lbzoom::after,.stage.lbwrap::after{opacity:1}}
 .stage.lbwrap{position:relative}
-.lb{position:fixed;inset:0;z-index:95;display:none;grid-template-rows:auto 1fr;gap:10px;background:rgba(20,23,18,.9);padding:clamp(10px,2.5vw,30px)}
+.lb{position:fixed;inset:0;z-index:95;display:none;grid-template-rows:auto 1fr;gap:10px;background:rgba(20,23,18,.95);padding:clamp(10px,2.5vw,30px)}
 .lb.on{display:grid}
 .lbbar{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#F8F6EE}
 .lbbar b{font:500 clamp(16px,1.6vw,20px)/1.25 var(--disp);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1415,3 +1415,70 @@ h1 em.hlw,h2 em.hlw,.hi.hlw{background-size:0 100%}
 #pallist li[aria-selected="true"] span{opacity:.85}
 #pallist .none{color:var(--muted);font:400 15px var(--body)}
 .palhint{margin:10px 4px 2px;font:500 12px var(--body);color:var(--muted)}
+
+/* ============================================================
+   Phone pass: organized, thumb-friendly, less scrolling
+   ============================================================ */
+html{-webkit-text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+button,.btn,a.btn{touch-action:manipulation}
+main>section,article.cs,.nb,.ldoc,.rdoc{scroll-margin-top:84px}
+.lb{grid-template-columns:minmax(0,1fr)}
+.lbbar{min-width:0}
+.mdots{display:none}
+.morebtn{appearance:none;border:0;background:none;padding:10px 0 2px;margin:0;font:600 14px/1.2 var(--body);color:var(--champ-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
+.morebtn:focus-visible{outline:2px solid var(--champ-ink);outline-offset:3px;border-radius:4px}
+.b-quote .morebtn,.contact .morebtn{color:var(--champ)}
+
+@media (max-width:760px){
+  /* type and forms: nothing below 16px in a field, so phones do not zoom on focus */
+  .cform input,.cform textarea,.cform select{font-size:16px}
+  .b-bio p:first-child{font-size:18px;line-height:1.5}
+  .b-bio.clampd p:nth-child(n+3){display:none}
+
+  /* the highlighted phrase wraps line by line instead of sitting in a block */
+  .b-hi .hi{font-size:clamp(26px,9.4vw,40px)!important;white-space:nowrap}
+
+  /* thumb-sized targets */
+  #searchbtn,.nav .icon.menu,#menu{width:44px;height:44px}
+  .foot .fcol a{display:flex;align-items:center;min-height:42px}
+  .foot .fcol .cpw{min-height:42px}
+  .bfilt button,.rfilter button{min-height:42px}
+  .mnav nav a{min-height:48px;display:flex;align-items:center}
+
+  /* swipe rows: one card at a time with the next one peeking in */
+  .life,.p-home .llib,.p-home .vgrid{display:flex;flex-wrap:nowrap;align-items:stretch;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin-inline:calc(-1*clamp(16px,5.5vw,86px));padding:4px clamp(16px,5.5vw,86px) 10px;scroll-padding-inline:clamp(16px,5.5vw,86px)}
+  .life::-webkit-scrollbar,.p-home .llib::-webkit-scrollbar,.p-home .vgrid::-webkit-scrollbar{display:none}
+  .life>.lc,.p-home .llib>.ldoc,.p-home .vgrid>.vq{flex:0 0 86%;min-width:0;scroll-snap-align:start;margin:0!important}
+  .p-home .llib>.ldoc{display:flex;flex-direction:column}
+  .mdots{display:flex;justify-content:center;gap:7px;margin:8px 0 0;padding:0}
+  .mdots i{width:7px;height:7px;border-radius:50%;background:rgba(27,30,25,.22);transition:background-color .2s ease,transform .2s ease}
+  .mdots i.on{background:var(--ink);transform:scale(1.25)}
+
+  /* role descriptions fold to three lines until asked for */
+  .js.clampd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+
+  /* screenshot viewer */
+  .lbnav{width:40px;height:40px}
+  .lbprev{left:4px}.lbnext{right:4px}
+  .lbbar b{font-size:15px}
+}
+@media (max-width:600px){
+  /* career chart: role name above its bar, fewer year labels */
+  .grow{grid-template-columns:1fr;gap:5px;padding:8px 0}
+  .grow span{white-space:normal;font-size:13.5px;line-height:1.3}
+  .gaxis{grid-template-columns:1fr}
+  .gaxis span{display:none}
+  .gaxis b:nth-child(even){display:none}
+  .gaxis b:first-child{transform:none}
+  .gaxis b:last-child{transform:translateX(-100%)}
+  .gantt{padding-inline:6px}
+  /* tour pins are too large for a phone-sized screenshot; tap the image to enlarge it instead */
+  .hsp,.hsn{display:none!important}
+}
+@media (max-width:760px){
+  /* footer: the page list sits in two columns */
+  .foot nav.fcol{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .foot nav.fcol .fh{grid-column:1/-1}
+}
