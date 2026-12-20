@@ -82,6 +82,16 @@ except search, which is in `assets/js/core.js`.
   descriptions on About fold behind a "Read the rest" / "More" button; the tour
   pins are hidden. The rules are in the "Phone pass" block at the end of
   `assets/site.css`.
+- About has a travel wall ("Out of office") and a desk timeline. Photos are in
+  `img/life/`. Every photo there has had its location data removed, and every
+  screen in the desk photos is blurred. Do the same for any photo you add: no
+  readable screens, no other people, no addresses.
+- The home page block "Ten seconds with Praise" cycles through her own fun facts
+  and mottos. Do not add lines she has not said.
+- Sheets tuck under the next one on scroll (CSS scroll-driven animation, desktop
+  only, off for reduced motion). The numbers sections sit on the dark olive and
+  testimonials on the highlight colour.
+- Typing "why" shows a small message; a sent contact form triggers confetti.
 - None of these run in the admin's edit mode, which loads the page without scripts.
 
 ## Design system

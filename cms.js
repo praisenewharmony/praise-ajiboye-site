@@ -10,7 +10,7 @@
   var INLINE = { B: 1, STRONG: 1, I: 1, EM: 1, BR: 1, SPAN: 1, A: 1, SMALL: 1, U: 1, SUP: 1, SUB: 1 };
   var SKIP = { SCRIPT: 1, STYLE: 1, svg: 1, SVG: 1, BUTTON: 1, INPUT: 1, TEXTAREA: 1, SELECT: 1, NOSCRIPT: 1, IMG: 1, FORM: 1 };
   // repeating items the owner can move, duplicate and delete
-  var CARD = '.mottos > li, .life > .lc, .traits > li, .facts > li, .mqrow > .mqi, .charts > .chart, .filmrow > a, .h7row > .h7c, .rz-job, .rz-list > li, .rz-sk > div, .seeallrow > a, .tile, .bc, .ldoc, .cs, .rows > li, .approach-steps > li, .ptrack > li, .jr, .cert, .edu > p, .rdoc, .steps > li, .results > div, .fq > div, .tags > span, .chips > span, .awards > .aw, .fcol > a, .links > a, .ctas > a, .hcta > a, .samplegrid > a';
+  var CARD = '.pcards > .pc, .desks > .dk, .lately > li, .meetq > li, .mottos > li, .life > .lc, .traits > li, .facts > li, .mqrow > .mqi, .charts > .chart, .filmrow > a, .h7row > .h7c, .rz-job, .rz-list > li, .rz-sk > div, .seeallrow > a, .tile, .bc, .ldoc, .cs, .rows > li, .approach-steps > li, .ptrack > li, .jr, .cert, .edu > p, .rdoc, .steps > li, .results > div, .fq > div, .tags > span, .chips > span, .awards > .aw, .fcol > a, .links > a, .ctas > a, .hcta > a, .samplegrid > a';
   var MANAGED = '.ngrid, .vgrid';
 
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); }
