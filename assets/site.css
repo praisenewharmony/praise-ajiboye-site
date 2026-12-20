@@ -1482,3 +1482,51 @@ main>section,article.cs,.nb,.ldoc,.rdoc{scroll-margin-top:84px}
   .foot nav.fcol{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
   .foot nav.fcol .fh{grid-column:1/-1}
 }
+
+/* ============================================================
+   Tidy-up pass: footer, About grid, career chart, blog grid
+   ============================================================ */
+
+/* footer: brand on the left, pages in two columns, contact on the right, one clean base line */
+.foot .fgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.foot .fbrand p{max-width:30ch;margin:14px 0 0;color:var(--ink2);font-size:15.5px;line-height:1.55}
+.foot nav.fcol{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-content:start}
+.foot nav.fcol .fh{grid-column:1/-1}
+.foot .fcol{display:flex;flex-direction:column;align-items:flex-start}
+.foot nav.fcol{display:grid}
+.foot .fh{margin:0 0 12px}
+.foot .fcol a{padding:5px 0;font-size:15.5px;width:fit-content}
+.foot .fbase{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:6px 26px;font-size:13.5px;line-height:1.5}
+.foot .fbase>span:nth-of-type(1){grid-column:1;grid-row:1;color:var(--ink2);font-size:14.5px}
+.foot .fbase>a{grid-row:1;font-weight:500;font-size:14.5px;white-space:nowrap}
+.foot .fbase>a:not(.ftop){grid-column:2}
+.foot .fbase>a.ftop{grid-column:3}
+.foot .fbase>span:nth-of-type(2),.foot .fbase>span:nth-of-type(3){grid-column:1/-1}
+.foot .fbase>span:nth-of-type(2){margin-top:8px}
+@media (max-width:900px){
+  .foot .fgrid{grid-template-columns:1fr 1fr;gap:30px 24px}
+  .foot .fbrand{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .foot .fgrid{grid-template-columns:1fr;gap:26px}
+  .foot .fbase{grid-template-columns:1fr auto;gap:6px 18px}
+  .foot .fbase>span:nth-of-type(1){grid-column:1/-1;grid-row:auto}
+  .foot .fbase>a{grid-row:auto}
+  .foot .fbase>a:not(.ftop){grid-column:1;justify-self:start}
+  .foot .fbase>a.ftop{grid-column:2}
+  .foot .fbase>a{min-height:42px;display:inline-flex;align-items:center}
+}
+
+/* About: the two small cards share a row with the quote, so the grid has no hole */
+@media (min-width:981px){
+  .p-about .bento .b-wide{grid-column:span 1}
+}
+
+/* career chart: room for full role names */
+@media (min-width:981px){.grow,.gaxis{grid-template-columns:300px 1fr}}
+
+/* blog: filter sits under the centred title; posts after the lead run three across */
+.p-blog .bfilt{justify-content:center}
+@media (min-width:1100px){
+  .p-blog .ngrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

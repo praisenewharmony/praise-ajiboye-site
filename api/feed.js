@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
     const first = String(n.body || '').split(/\n\s*\n/)[0];
     return `  <item>\n    <title>${esc(n.title)}</title>\n    <link>${SITE}/blog#note-${esc(n.id)}</link>\n    <guid isPermaLink="false">praiseajiboye.com/note/${esc(n.id)}</guid>\n    <category>${esc(n.category)}</category>\n    <pubDate>${(isNaN(d) ? new Date() : d).toUTCString()}</pubDate>\n    <description>${esc(first)}</description>\n  </item>`;
   }).join('\n');
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n  <title>Praise Ajiboye: Blog</title>\n  <link>${SITE}/</link>\n  <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n  <description>Short notes on technology leadership and problems I have solved.</description>\n  <language>en-us</language>\n  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${items}\n</channel>\n</rss>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n  <title>Praise Ajiboye: Blog</title>\n  <link>${SITE}/</link>\n  <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n  <description>Tech news, IT and cybersecurity takes, and lessons from the work.</description>\n  <language>en-us</language>\n  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${items}\n</channel>\n</rss>\n`;
   res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
   res.status(200).send(xml);
