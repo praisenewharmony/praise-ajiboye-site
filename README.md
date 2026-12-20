@@ -6,6 +6,9 @@ This repository is the only source of truth for the site. The live site at
 https://www.praiseajiboye.com is published from the `main` branch. Anything not
 saved here does not exist.
 
+Publishing is automatic: Vercel is connected to this repository, and every
+commit that lands on `main` goes live within about a minute.
+
 ## Rules for anyone editing (people and AI assistants)
 
 1. Pull the latest `main` before changing anything. Never work from an old copy.
