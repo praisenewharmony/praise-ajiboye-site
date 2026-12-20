@@ -258,3 +258,38 @@
     buf=(buf+e.key.toLowerCase()).slice(-3);if(buf!=='why')return;buf='';var el=d.querySelector('.toast7');if(!el){el=d.createElement('div');el.className='toast7';el.setAttribute('role','status');d.body.appendChild(el)}
     el.textContent='Why? Good question. The better one: how can we make it better?';requestAnimationFrame(function(){el.classList.add('on')});clearTimeout(tm);tm=setTimeout(function(){el.classList.remove('on')},4200)});
 })();
+(function(){
+  // ===== smoothness pass =====
+  var d=document,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,IO='IntersectionObserver' in window;
+  function $$(q,r){return [].slice.call((r||d).querySelectorAll(q))}
+
+  // sheets tuck under the next one: fallback for browsers without scroll-driven animation
+  var native=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()');
+  if(!reduce&&!native){var secs=$$('main>section'),tk=false,wide=innerWidth>760,last=[];
+    var tuck=function(){tk=false;var vh=innerHeight,span=vh*.78;secs.forEach(function(s,i){var b=s.getBoundingClientRect().bottom,p=b>span+40||b<-vh*.4?0:Math.max(0,Math.min(1,1-b/span));
+        if(s.classList.contains('hero7'))p=Math.max(0,Math.min(1,(p-.3)/.7));p=Math.round(p*1000)/1000;if(last[i]===p)return;last[i]=p;
+        if(!p){s.style.transform='';s.style.filter='';return}
+        s.style.transform='translateY('+(p*(wide?14:9)).toFixed(2)+'vh) scale('+(1-p*(wide?.045:.03)).toFixed(4)+')';if(wide)s.style.filter='brightness('+(1-p*.1).toFixed(3)+')'})};
+    addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(tuck)}},{passive:true});addEventListener('resize',function(){wide=innerWidth>760;last=[];tuck()});tuck()}
+
+  // cards rise into place, a beat apart
+  if(!reduce&&IO){var groups={},rio=new IntersectionObserver(function(en){var n=0;en.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;e.style.setProperty('--i',n++);e.classList.add('risen');rio.unobserve(e);
+        setTimeout(function(){e.classList.remove('rise','risen');e.style.removeProperty('--i')},1300+n*70)})},{rootMargin:'0px 0px -6% 0px'});
+    $$('.pc,.dk,.lc,.lt,.mottos7,.ldoc,.rdoc,.cert,.gradpic,.meetl,.meetr,.fbrand,.fcol').forEach(function(e){if(e.classList.contains('rv')||e.closest('.rv'))return;var ox=e.parentNode?getComputedStyle(e.parentNode).overflowX:'';if(ox==='auto'||ox==='scroll')return;if(e.getBoundingClientRect().top>innerHeight*.92){e.classList.add('rise');rio.observe(e)}})}
+
+  // cards inside swipe rows are never held back
+  $$('.rv').forEach(function(e){var ox=e.parentNode?getComputedStyle(e.parentNode).overflowX:'';if(ox==='auto'||ox==='scroll')e.classList.add('in')});
+
+  // photos fade in when they arrive
+  if(!reduce)$$('img[loading="lazy"]').forEach(function(im){if(im.complete)return;im.classList.add('imgwait','imgfade');var on=function(){im.classList.remove('imgwait')};im.addEventListener('load',on);im.addEventListener('error',on);setTimeout(on,6000)});
+
+  // filtered cards ease in
+  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.bfilt button');if(!b||reduce)return;var sec=b.closest('section');if(!sec)return;
+    requestAnimationFrame(function(){var n=0;$$('.pc,.nb',sec).forEach(function(c){c.classList.remove('pop');if(c.hidden)return;void c.offsetWidth;c.style.setProperty('--i',Math.min(n++,10));c.classList.add('pop')})})});
+
+  // the next page starts loading before the click lands
+  try{if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var sp=d.createElement('script');sp.type='speculationrules';
+      sp.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'/admin*'}},{not:{href_matches:'/*.pdf'}},{not:{href_matches:'/feed.xml'}}]},eagerness:'moderate'}]});d.head.appendChild(sp)}
+    else{var done={};var warm=function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var h=a.getAttribute('href').split('#')[0];if(!h||done[h]||/\.|^\/admin/.test(h))return;done[h]=1;var l=d.createElement('link');l.rel='prefetch';l.href=h;d.head.appendChild(l)};
+      d.addEventListener('pointerenter',warm,true);d.addEventListener('touchstart',warm,{passive:true,capture:true})}}catch(e){}
+})();

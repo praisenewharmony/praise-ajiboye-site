@@ -1535,18 +1535,22 @@ main>section,article.cs,.nb,.ldoc,.rdoc{scroll-margin-top:84px}
    Depth, life and personality
    ============================================================ */
 
-/* sheets tuck under the next one as you scroll (browsers with scroll-driven animation) */
-@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+/* sheets tuck under the next one as you scroll.
+   Browsers with scroll-driven animation run it natively; the rest get the same motion from site.js. */
+main>section{position:relative;transform-origin:50% 100%;box-shadow:var(--sheet),0 -28px 54px -38px rgba(27,30,25,.5),inset 0 1px 0 rgba(255,255,255,.65)}
+.foot{position:relative;z-index:1}
+@keyframes tuck{to{transform:translateY(9vh) scale(.97)}}
+@media (min-width:761px){@keyframes tuck{to{transform:translateY(14vh) scale(.955);filter:brightness(.9)}}}
+@media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    main>section{position:relative;transform-origin:50% 100%;animation:tuck linear both;animation-timeline:view();animation-range:exit calc(100% - 78vh) exit 100%}
-    @keyframes tuck{to{transform:translateY(14vh) scale(.955);filter:brightness(.9)}}
+    main>section{animation:tuck linear both;animation-timeline:view();animation-range:exit calc(100% - 78vh) exit 100%}
     main>section.hero7{animation-range:exit 30% exit 100%}
   }
 }
 
 /* two sections leave the cream: numbers on dark olive, voices on the highlight colour */
 main>section.sec,main>section.ov{background-image:var(--grain)!important;background-size:220px 220px!important}
-main>section.sec.impact{background-color:var(--forest)!important;box-shadow:var(--sheet),inset 0 1px 0 rgba(255,255,255,.12)}
+main>section.sec.impact{background-color:var(--forest)!important;box-shadow:var(--sheet),0 -28px 54px -38px rgba(27,30,25,.6),inset 0 1px 0 rgba(255,255,255,.12)}
 .sec.impact .shead h2,.sec.impact .shead h1{color:#F8F6EE}
 .sec.impact .shead h2 em{color:var(--ink)}
 .sec.impact .shead .hint,.sec.impact .eb{color:rgba(248,246,238,.72)}
@@ -1639,3 +1643,26 @@ main>section.sec.voices{background-color:var(--champ)!important}
 /* the portrait is a photograph now, not a cut-out: no top band, no tilt */
 .h7row .h7me{padding-top:0;transform:none;background:var(--stone)}
 @media print{main>section.sec,main>section.ov{background-image:none!important}main>section.sec.impact,main>section.sec.voices{background-color:#fff!important}.sec.impact .shead h2{color:#000}}
+
+/* ============================================================
+   Smoothness pass
+   ============================================================ */
+/* cards rise into place as they scroll in, a beat apart */
+.rise{opacity:0;translate:0 22px;transition:opacity .65s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease;transition-delay:calc(var(--i,0)*70ms)}
+.rise.risen{opacity:1;translate:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;translate:none}}
+/* photos fade in when they arrive instead of popping */
+img.imgwait{opacity:0}
+img.imgfade{transition:opacity .5s ease}
+/* buttons give a little under the finger */
+.btn:active,.bfilt button:active,.cpb:active,#searchbtn:active{scale:.97}
+.btn,.bfilt button{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.7,.2,1),scale .15s ease}
+.bfilt button{transition:background-color .25s ease,color .25s ease,border-color .25s ease,scale .15s ease}
+/* filtered postcards and posts ease in */
+@media (prefers-reduced-motion:no-preference){
+  .pc.pop,.nb.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+  @keyframes pop{from{opacity:0;scale:.94}}
+}
+/* links underline smoothly everywhere in running text */
+.rlink{transition:background-color .2s ease,color .2s ease,transform .25s cubic-bezier(.2,.7,.2,1)}
+::selection{background:var(--champ);color:var(--ink)}
