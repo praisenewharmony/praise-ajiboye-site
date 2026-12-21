@@ -180,40 +180,6 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
 .chap p{margin:0;font-size:17px;color:var(--ink2)}
 .pcards{max-width:none!important}
 
-/* ============ Home, turned up: a painted feature wall, a salon hang, lights that come on ============ */
-main>section.hero7{background-color:#1F3D36!important;color:#F4EFE4;animation:wallon 1.5s .15s both}
-@keyframes wallon{from{background-color:#0C1614}to{background-color:#1F3D36}}
-.hero7::before{background:#0A1210}
-.hero7>.eb{color:#E9DDB8!important}
-.hero7 h1{color:#F4EFE4!important;font-size:clamp(60px,10.5vw,158px)!important;line-height:.9!important;letter-spacing:-.045em!important}
-.h7tag{color:#E9DDB8}
-.h7sub{color:#DCD6C8!important}
-.hero7 .btn.dark{background:#F4EFE4!important;border-color:#F4EFE4!important;color:#16130F!important}
-.hero7 .btn.line{border-color:#F4EFE4!important;color:#F4EFE4!important;background:transparent!important}
-.h7row::before{background:#0A1210}
-.h7row::after{background:radial-gradient(ellipse at 50% 0%,rgba(255,244,214,.55) 0%,rgba(255,244,214,.2) 40%,rgba(255,244,214,0) 70%)!important;animation:lampon 1.2s .5s both}
-@keyframes lampon{from{opacity:0}45%{opacity:.9}55%{opacity:.35}to{opacity:1}}
-.h7row .h7me{border-color:#B08A4F!important;box-shadow:0 0 0 2px #8E6C3A,0 40px 50px -22px rgba(0,0,0,.7)!important;animation:piecelit 1.4s .5s both}
-@keyframes piecelit{from{filter:brightness(.45)}to{filter:brightness(1)}}
-.h7light{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle 340px at var(--mx,70%) var(--my,30%),rgba(255,240,200,.13),rgba(255,240,200,0))}
-.h7note{background:repeating-linear-gradient(90deg,rgba(90,60,25,.14) 0 2px,transparent 2px 148px),linear-gradient(#DCC9AB,#CDB692)!important;color:#16130F!important}
-@media (min-width:901px){
-  .hero7{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important}
-  .h7row{display:grid!important;grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,.55fr);grid-template-areas:"a me c" "b me d";gap:54px 26px;width:100%!important;max-width:720px!important;align-items:center}
-  .h7row .h7me{grid-area:me}
-  .h7row .h7c:not(.h7me){display:block!important;position:relative!important;z-index:1;overflow:visible!important;background:#fff!important;padding:6px!important;border:6px solid #16130F;border-radius:0!important;box-shadow:0 24px 30px -16px rgba(0,0,0,.7)!important;transform:none!important;aspect-ratio:auto!important;height:auto!important;animation:piecelit 1.4s .7s both}
-  .h7row .h7c:not(.h7me) img{aspect-ratio:4/3;height:auto!important;object-position:0 0;border-radius:0!important}
-  .h7row .c1{grid-area:a;align-self:end;margin-top:40px}
-  .h7row .c2{grid-area:b;align-self:start;border-color:#B08A4F!important}
-  .h7row .c4{grid-area:c;align-self:end;border-color:#F4EFE4!important}
-  .h7row .c5{grid-area:d;align-self:start;margin-bottom:40px}
-  .h7row a.h7c:hover,.h7row a.h7c:focus-visible{transform:translateY(-6px)!important}
-  .h7c[data-cap]::after{content:attr(data-cap);position:absolute!important;left:0!important;right:auto!important;top:calc(100% + 12px)!important;bottom:auto!important;max-width:none!important;width:max-content;max-width:150%!important;padding:5px 8px!important;border-radius:0!important;background:#fff!important;color:#16130F!important;font:500 11.5px/1.3 var(--body)!important;opacity:1!important;transform:none!important;box-shadow:var(--shadow)}
-  .h7me .plq{right:auto;left:50%;transform:translateX(-50%);bottom:-52px;width:230px;text-align:center}
-  .h7row::before{left:50%}
-}
-@media (prefers-reduced-motion:reduce){main>section.hero7,.h7row::after,.h7row .h7me,.h7row .h7c{animation:none!important}}
-
 /* Praise Labs wall: each piece on its own colour, on Home and on Work */
 .labwall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 #labs .wrap{position:relative}
@@ -225,76 +191,33 @@ main>section.hero7{background-color:#1F3D36!important;color:#F4EFE4;animation:wa
 .p-home #labs .lbody p:not(.lstat){font-size:14.5px}
 @media (max-width:1100px){.labwall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.labwall{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:901px){
-  .hero7{align-items:center!important}
-  .h7row{max-width:800px!important;gap:64px 30px;align-self:center;margin-top:30px!important}
-  .h7me .plq{bottom:-78px;width:210px}
-  .h7c[data-cap]::after{white-space:normal;width:max-content;max-width:140%!important}
-}
-.h7note{gap:.35em}
-@media (min-width:901px){
-  .hero7{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important}
-  .h7row{max-width:880px!important}
-  .h7row::before{display:none}
-  .hero7 h1{font-size:clamp(60px,9.2vw,140px)!important}
-}
-/* the lamp pool fades out on every side, so no box edge shows on the painted wall */
-.h7row::after{top:-30%!important;height:170%!important;background:radial-gradient(closest-side ellipse at 50% 46%,rgba(255,244,214,.5) 0%,rgba(255,244,214,.2) 45%,rgba(255,244,214,0) 100%)!important}
-@media (max-width:900px){
-  .h7me .plq{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;display:block;width:auto!important;margin:14px auto 0!important;max-width:240px;text-align:center}
-  .h7row{padding-bottom:26px}
-}
-@media (min-width:901px){.h7c[data-cap]::after{max-width:100%!important;box-sizing:border-box}}
 
-/* ============ Home entrance, salon red (replaces the green wall) ============ */
-:root{--salon:#5B1A1E;--salon-d:#2A0B0D;--cream:#F6EEDF;--gilt:#C9A15A}
-main>section.hero7{background-color:var(--salon)!important;animation-name:wallred!important}
-@keyframes wallred{from{background-color:#1D0809}to{background-color:#5B1A1E}}
-.hero7::before,.h7row::before{background:var(--salon-d)!important}
-.hero7>.eb,.h7tag{color:#EBCF9C!important}
-.hero7 h1,.h7sub{color:var(--cream)!important}
-.hero7 .btn.dark{background:var(--cream)!important;border-color:var(--cream)!important}
-.hero7 .btn.line{border-color:var(--cream)!important;color:var(--cream)!important}
-.h7row .h7me{border-color:var(--gilt)!important;box-shadow:0 0 0 2px #8E6C3A,0 40px 50px -22px rgba(0,0,0,.75)!important}
-/* the header joins the wall on the home page */
-.p-home .nav{background:var(--salon)!important;border-bottom:1px solid rgba(246,238,223,.22)!important}
-.p-home .nav .brand,.p-home .nav .brand .bn{color:var(--cream)!important}
-.p-home .nav .icon,.p-home .nav .burger,.p-home .nav button{color:var(--cream)!important;border-color:rgba(246,238,223,.55)!important;background:transparent!important}
-.p-home .nav .btn{background:var(--cream)!important;border-color:var(--cream)!important;color:#16130F!important}
-@media (min-width:901px){.p-home .nav .links a{color:var(--cream)!important}.p-home .nav .links a.on,.p-home .nav .links a:hover{border-bottom-color:var(--cream)!important}}
+/* ============ Home entrance: the white wall, upgraded (Praise wants it white; no coloured wall) ============ */
+:root{--gilt:#C9A15A}
+.h7row .h7me{border-color:var(--gilt)!important;box-shadow:0 0 0 2px #8E6C3A,0 34px 44px -22px rgba(40,30,15,.55)!important}
+.h7note{background:repeating-linear-gradient(90deg,rgba(90,60,25,.14) 0 2px,transparent 2px 148px),linear-gradient(#DCC9AB,#CDB692)!important;gap:.35em}
 /* the name arrives */
-.hero7 h1{animation:nameup 1s .25s cubic-bezier(.2,.8,.2,1) both}
-@keyframes nameup{from{clip-path:inset(0 0 100% 0);transform:translateY(34px)}to{clip-path:inset(0 0 -10% 0);transform:none}}
-.h7tag{animation:fadeup .8s .7s both}.h7sub{animation:fadeup .8s .85s both}.hero7 .hcta{animation:fadeup .8s 1s both}
+.hero7 h1{animation:nameup 1s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nameup{from{clip-path:inset(0 0 100% 0);transform:translateY(30px)}to{clip-path:inset(0 0 -12% 0);transform:none}}
+.h7tag{animation:fadeup .8s .6s both}.h7sub{animation:fadeup .8s .75s both}.hero7 .hcta{animation:fadeup .8s .9s both}
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-/* a turning stamp on the corner of the portrait */
-.stamp{position:absolute;z-index:4;width:112px;height:112px;right:-34px;top:-40px;animation:turn 22s linear infinite;pointer-events:none}
+.h7row .h7me{animation:hangin 1.3s .35s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% 0}
+@keyframes hangin{from{transform:rotate(-5deg) translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+/* the turning gold stamp on the corner of the portrait */
+.stamp{position:absolute;z-index:4;width:104px;height:104px;left:-30px;top:-34px;animation:turn 22s linear infinite;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(40,30,15,.3))}
 .stamp circle{fill:var(--gilt)}
 .stamp text{font:600 11.5px var(--body);letter-spacing:.06em;fill:#2A0B0D}
 .stamp .star{fill:#2A0B0D}
 @keyframes turn{to{transform:rotate(360deg)}}
-@media (min-width:901px){.stamp{grid-area:me;justify-self:end;align-self:start;position:relative;right:-40px;top:-46px;margin-bottom:-112px}}
+@media (min-width:901px){
+  .hero7{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;align-items:center!important}
+  .hero7 h1{font-size:clamp(60px,9.2vw,140px)!important;line-height:.9!important;letter-spacing:-.045em!important}
+  .h7row{width:min(100%,470px)!important}
+  .stamp{left:-46px;top:-46px;width:118px;height:118px}
+}
 @media (max-width:900px){
-  .hero7{padding-top:34px!important}
-  .hero7>.eb{order:0!important}.hero7>h1{order:1!important}.hero7>.h7row{order:2!important}.hero7>.h7tag{order:3!important}.hero7>.h7sub{order:4!important}.hero7>.hcta{order:5!important}.hero7>.h7note{order:6!important}
-  .hero7 h1{font-size:23vw!important;line-height:.84!important;letter-spacing:-.055em!important;word-spacing:100vw;position:relative;z-index:3;margin:6px 0 0!important;text-shadow:0 6px 30px rgba(0,0,0,.35)}
-  .h7row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 16px;width:100%!important;max-width:none!important;margin:-7vw 0 26px!important;padding:0!important;position:relative}
-  .h7row::before{display:none!important}
-  .h7row .h7me{grid-column:1/-1;width:86%;justify-self:end;transform:rotate(1.6deg);transform-origin:50% 0;animation:hang 1.6s .4s cubic-bezier(.3,1.6,.5,1) both}
-  @keyframes hang{from{transform:rotate(-7deg) translateY(-30px);opacity:0}to{transform:rotate(1.6deg);opacity:1}}
-  .stamp{right:auto;left:-6px;top:22vw;width:96px;height:96px}
-  .h7row .h7c:not(.h7me){display:block!important;position:relative!important;overflow:visible!important;background:#fff!important;padding:5px!important;border:5px solid #16130F;border-radius:0!important;box-shadow:0 20px 26px -14px rgba(0,0,0,.7)!important;transform:none!important;aspect-ratio:auto!important;height:auto!important;width:auto!important;inset:auto!important;margin:0 0 30px!important}
-  .h7row .h7c:not(.h7me) img{display:block;width:100%;aspect-ratio:4/3;height:auto!important;object-fit:cover;object-position:0 0;border-radius:0!important}
-  .h7row .c2{border-color:var(--gilt)!important}.h7row .c4{border-color:var(--cream)!important}
-  .h7row .c1,.h7row .c5{transform:rotate(-1.2deg)!important}.h7row .c2,.h7row .c4{transform:rotate(1deg)!important}
-  .h7c[data-cap]::after{content:attr(data-cap);position:absolute!important;left:0!important;right:auto!important;top:calc(100% + 10px)!important;bottom:auto!important;width:auto!important;max-width:100%!important;box-sizing:border-box;padding:4px 7px!important;border-radius:0!important;background:#fff!important;color:#16130F!important;font:500 11px/1.25 var(--body)!important;opacity:1!important;transform:none!important}
-  .h7tag{font-size:clamp(30px,8.6vw,40px)!important;margin-top:8px!important}
+  .h7me .plq{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;display:block;width:auto!important;margin:14px auto 0!important;max-width:240px;text-align:center}
+  .h7row{padding-bottom:26px;position:relative}
+  .stamp{left:-22px;top:-30px;width:96px;height:96px}
 }
 @media (prefers-reduced-motion:reduce){.hero7 h1,.h7tag,.h7sub,.hero7 .hcta,.stamp,.h7row .h7me{animation:none!important}}
-@media (max-width:900px){
-  .h7row .h7me{order:-1}
-  .stamp{order:-2;position:absolute;left:-8px;top:-10px}
-  .h7row{margin-top:-6vw!important}
-}
-.p-home .nav button span,.p-home .nav button i{background-color:var(--cream)!important}
-@media (max-width:900px){.hero7 h1{font-size:min(23vw,150px)!important}}
