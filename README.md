@@ -152,3 +152,6 @@ Essay photos live in `img/blog/` and are free stock photos from Pexels (credited
 
 ### Header (December 2026)
 Site-wide header: gold "PA" seal, name in the italic serif, round gold-outlined buttons (the phone menu button is a pill labelled "Menu"), and after scrolling it shrinks and a gold progress line fills along its bottom edge. Rules are in the "Header" block at the end of `assets/gallery.css`; `site.js` sets `--navh` so the progress line sits on the header's bottom edge.
+
+### Case studies page (December 2026)
+`pages/case-studies.html` has a framed index of the six studies at the top, a headline result (`.csbig`) and a placard (`.chips`) on each, and three tap-through views per study (the problem, the approach, the result, plus "Show everything"). Elements carry `data-part="problem|approach|result"`; `assets/js/cases.js` builds the tabs and sets `data-view` on the article, and without the script everything is shown. Diagrams (`.csviz`) and before-and-after panels (`.csba`) only restate what the study text already says. Styles are in `assets/cases.css`. Every figure on this page must already exist in the study text: do not add new numbers.

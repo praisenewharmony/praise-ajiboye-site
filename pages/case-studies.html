@@ -30,6 +30,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/gallery.css">
+<link rel="stylesheet" href="/assets/cases.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Praise Ajiboye", "jobTitle": "IT Manager", "url": "https://www.praiseajiboye.com/", "email": "mailto:praisepajiboye@gmail.com", "sameAs": ["https://www.linkedin.com/in/praiseajiboye"], "address": {"@type": "PostalAddress", "addressRegion": "NJ", "addressCountry": "US"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Maryville University"}, {"@type": "CollegeOrUniversity", "name": "SUNY Brockport"}], "knowsAbout": ["IT management", "Cybersecurity", "Microsoft 365", "Healthcare IT", "Enterprise infrastructure", "Technology leadership"]}}</script>
 <script defer src="/_vercel/insights/script.js"></script></head>
 <body class="p-case-studies">
@@ -56,29 +57,33 @@
     <div class="shead"><h1>Case studies</h1><p class="hint">The programs I have led, and the reasoning behind them</p></div>
     <p class="lede2">Each case study sets out the challenge, the approach, the decisions that shaped it and the outcome. Interface screenshots use fabricated demonstration data; no patient information appears anywhere on this site.</p>
 
+    <nav class="csindex" aria-label="Case studies on this page"><a href="/case-studies#cs-intranet"><span class="cxf"><img src="img/in-queue.jpg" alt="" loading="lazy" width="1600" height="1000"></span><b>Staff intranet and IT service desk</b><span class="cxr">98% SLA compliance</span></a><a href="/case-studies#cs-security"><span class="cxf"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#16130F"/><path d="M20 84h120" stroke="#C9A15A" stroke-width="3"/><g fill="#FBFAF7"><circle cx="24" cy="84" r="9"/><circle cx="52" cy="84" r="9"/><circle cx="80" cy="84" r="9"/><circle cx="108" cy="84" r="9"/></g><circle cx="136" cy="84" r="13" fill="#C9A15A"/><path d="M130 84l5 5 8-10" fill="none" stroke="#16130F" stroke-width="3"/></svg></span><b>Identity and endpoint security</b><span class="cxr">Organization-wide MFA on existing licensing</span></a><a href="/case-studies#cs-phones"><span class="cxf"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#EFE9DD"/><g fill="none" stroke="#16130F" stroke-width="3"><circle cx="46" cy="60" r="14"/><circle cx="46" cy="60" r="28"/><circle cx="46" cy="60" r="42"/></g><circle cx="46" cy="60" r="7" fill="#C9A15A"/><g fill="#16130F"><rect x="112" y="18" width="30" height="16"/><rect x="112" y="41" width="30" height="16"/><rect x="112" y="64" width="30" height="16"/><rect x="112" y="87" width="30" height="16"/></g></svg></span><b>Telephony, fax and patient messaging</b><span class="cxr">Every caller reaches a responsible person</span></a><a href="/case-studies#cs-signin"><span class="cxf"><img src="img/in-sso.jpg" alt="" loading="lazy" width="1600" height="1000"></span><b>Root-cause analysis: Microsoft sign-in failure</b><span class="cxr">Single-attempt sign-in restored</span></a><a href="/case-studies#cs-clock"><span class="cxf"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#C9A15A"/><rect x="26" y="30" width="56" height="74" fill="#FBFAF7"/><circle cx="54" cy="56" r="11" fill="#16130F"/><rect x="38" y="76" width="32" height="6" fill="#16130F"/><rect x="38" y="88" width="20" height="6" fill="#16130F"/><g fill="none" stroke="#16130F" stroke-width="4" stroke-linecap="round"><path d="M100 50a14 14 0 0 1 0 22"/><path d="M110 40a28 28 0 0 1 0 42"/><path d="M120 30a42 42 0 0 1 0 62"/></g></svg></span><b>Badge time clock: build versus buy</b><span class="cxr">No recurring subscription</span></a><a href="/case-studies#cs-samples"><span class="cxf"><img src="samples/it-roadmap.jpg" alt="" loading="lazy" width="720" height="932"></span><b>IT leadership work samples</b><span class="cxr">Five executive-ready documents</span></a></nav>
+
     <article class="cs" id="cs-intranet">
       <header class="cshead">
         <h3>Staff intranet and IT service desk</h3>
         <p class="tldr"><b>Executive summary:</b> IT requests had no intake process, no queue and no audit trail. I architected, built and now operate a secure enterprise intranet that consolidates IT service, project delivery, training and staff resources, giving every request an owner, a deadline and a record.</p>
-        <p class="chips"><span>Role: architect and owner</span><span>2026</span><span>In production, 100+ users</span></p>
+        <p class="csbig"><b data-n="98" data-suf="%">98%</b><span>SLA compliance</span></p>
+        <p class="chips"><span>Role: architect and owner</span><span>2026</span><span>In production, 100+ users</span><span class="tools">Tools: Next.js, Supabase (PostgreSQL with row-level security), Microsoft Entra ID single sign-on, Microsoft Graph, scheduled automation</span></p>
       </header>
       <div class="csgrid">
         <aside class="glance">
-          <dl>
+          <dl data-part="problem">
             <dt>Challenge</dt><dd>Requests arrived informally through conversation, chat and email. Nothing was tracked, priorities were ambiguous, and recurring issues were resolved manually each time.</dd>
             <dt>Objective</dt><dd>A single intake channel, an SLA-driven queue, and self-service resolution for recurring issues.</dd>
             <dt>Technology</dt><dd>Next.js, Supabase (PostgreSQL with row-level security), Microsoft Entra ID single sign-on, Microsoft Graph, scheduled automation</dd>
           </dl>
-          <div class="results"><p class="mono">Results</p><div><b>150+</b><span>requests per month</span></div><div><b>15 min</b><span>average first response</span></div><div><b>98%</b><span>SLA compliance</span></div><div><b>35%</b><span>resolved through self-service</span></div></div>
+          <div class="results" data-part="result"><p class="mono">Results</p><div><b>150+</b><span>requests per month</span></div><div><b>15 min</b><span>average first response</span></div><div><b>98%</b><span>SLA compliance</span></div><div><b>35%</b><span>resolved through self-service</span></div></div>
         </aside>
         <div class="walk">
-          <div class="gallery">
+          <figure class="csba" data-part="result" data-state="b"><div class="bahead"><p class="vk">Before and after</p><div class="baseg" role="group" aria-label="Before or after"><button type="button" data-s="a" aria-pressed="false">Before</button><button type="button" data-s="b" aria-pressed="true">After</button></div></div><ul class="ba a"><li>Requests arrived through conversation, chat and email</li><li>Nothing was tracked</li><li>Priorities were ambiguous</li><li>Recurring issues were resolved by hand each time</li></ul><ul class="ba b"><li>A single intake channel</li><li>Every request has an owner, a deadline and a record</li><li>An SLA-driven queue sorted by urgency</li><li>Self-service resolution for recurring issues</li></ul></figure>
+          <div class="gallery" data-part="result">
             <div class="stage"><img id="galimg" src="img/in-queue.jpg" alt="IT desk queue with SLA timers" width="1600" height="1000"></div>
             <p class="mono gcap" id="galcap" aria-live="polite">IT desk queue with SLA timers</p>
             <div class="thumbs" id="thumbs" role="group" aria-label="Intranet screens"></div>
           </div>
-          <h4>Approach and execution</h4>
-          <ol class="steps">
+          <h4 data-part="approach">Approach and execution</h4>
+          <ol class="steps" data-part="approach">
             <li><b>Designed intake around the requester.</b> The request form classifies issues automatically, accepts screenshots and surfaces a relevant knowledge-base article before submission. Self-service resolutions are logged, which quantifies the deflection rate.</li>
             <li><b>Structured the queue by urgency.</b> Work is segmented into overdue, due today, in progress and awaiting response, with response and resolution SLA timers on every ticket.</li>
             <li><b>Automated follow-through.</b> Scheduled jobs prompt requesters on pending tickets, retire stale requests and publish outage notices so staff register impact rather than filing duplicates.</li>
@@ -86,29 +91,31 @@
             <li><b>Treated security as a launch criterion.</b> Row-level security on every table, least-privilege roles, server-side secrets and notifications that never expose client information.</li>
             <li><b>Scaled it into the organization's front door.</b> Dashboards, a staff directory and org chart, project boards, and training with attestation and license reminders, unified under one design system across more than 30 pages.</li>
           </ol>
-          <div class="why"><p class="mono">Key decision: build versus buy</p><p>A commercial ticketing platform would have addressed IT requests alone, at a recurring per-seat cost. A purpose-built platform unified IT service, training, documentation and staff resources behind the Microsoft identity the organization already licenses.</p></div>
+          <div class="why" data-part="approach"><p class="mono">Key decision: build versus buy</p><p>A commercial ticketing platform would have addressed IT requests alone, at a recurring per-seat cost. A purpose-built platform unified IT service, training, documentation and staff resources behind the Microsoft identity the organization already licenses.</p></div>
         </div>
       </div>
+      <nav class="cspager" aria-label="More case studies"><span></span><a class="nx" href="/case-studies#cs-security"><small>Next</small>Identity and endpoint security</a></nav>
     </article>
 
     <article class="cs" id="cs-security">
       <header class="cshead">
         <h3>Identity and endpoint security</h3>
         <p class="tldr"><b>Executive summary:</b> I strengthened the security posture of a behavioral health organization using its existing licensing, sequencing the program so that no clinician lost access during a shift.</p>
-        <p class="chips"><span>Role: program lead</span><span>2026</span><span>Complete</span></p>
+        <p class="csbig"><b >MFA</b><span>for the whole organization, on existing licensing</span></p>
+        <p class="chips"><span>Role: program lead</span><span>2026</span><span>Complete</span><span class="tools">Tools: Microsoft Entra ID, Intune, Microsoft Authenticator, Microsoft 365 security baseline, CISA Cyber Hygiene, OpenVAS</span></p>
       </header>
       <div class="csgrid">
         <aside class="glance">
-          <dl>
+          <dl data-part="problem">
             <dt>Challenge</dt><dd>A mixed estate of joined and registered devices, highly sensitive patient data, and authentication controls that required hardening without disrupting clinical operations.</dd>
             <dt>Objective</dt><dd>Managed endpoints, organization-wide multi-factor authentication, least-privilege administration and continuous vulnerability management.</dd>
             <dt>Technology</dt><dd>Microsoft Entra ID, Intune, Microsoft Authenticator, Microsoft 365 security baseline, CISA Cyber Hygiene, OpenVAS</dd>
           </dl>
-          <div class="results"><p class="mono">Results</p><div><b>✓</b><span>Full device inventory</span></div><div><b>✓</b><span>Intune enrollment</span></div><div><b>✓</b><span>Organization-wide MFA</span></div><div><b>✓</b><span>Least-privilege admin roles</span></div><div><b>✓</b><span>Continuous scanning</span></div></div>
+          <div class="results" data-part="result"><p class="mono">Results</p><div><b>✓</b><span>Full device inventory</span></div><div><b>✓</b><span>Intune enrollment</span></div><div><b>✓</b><span>Organization-wide MFA</span></div><div><b>✓</b><span>Least-privilege admin roles</span></div><div><b>✓</b><span>Continuous scanning</span></div></div>
         </aside>
         <div class="walk">
-          <h4>Approach and execution</h4>
-          <ol class="steps">
+          <figure class="csviz" data-part="approach" data-viz="path"><p class="vk">The order of the rollout</p><ol class="vpath"><li><button type="button" data-step="0">Inventory</button></li><li><button type="button" data-step="1">Enroll devices</button></li><li><button type="button" data-step="2">Validate</button></li><li><button type="button" data-step="3">One method</button></li><li><button type="button" data-step="4">Least privilege</button></li><li><button type="button" data-step="5">Scanning</button></li></ol><figcaption>An illustration of the sequence below. Select a stage to find its step.</figcaption></figure><h4 data-part="approach">Approach and execution</h4>
+          <ol class="steps" data-part="approach">
             <li><b>Established a complete inventory.</b> I reconciled the Entra device directory into joined and registered endpoints to define precisely what was, and was not, under management.</li>
             <li><b>Sequenced enrollment ahead of authentication.</b> Enforcing MFA on unmanaged devices is the most common cause of lockouts. Enrolling endpoints first ensured stronger authentication landed on devices prepared for it.</li>
             <li><b>Validated every control before release.</b> Each policy was proven on my own account before it reached staff, and legacy per-user MFA settings were retired so that a single, consistent method remained.</li>
@@ -116,106 +123,115 @@
             <li><b>Applied least privilege to administration.</b> When I hired an IT assistant, I provisioned scoped roles (Helpdesk, Authentication and Global Reader) rather than global administrator rights.</li>
             <li><b>Implemented vulnerability management at no cost.</b> External scanning through CISA Cyber Hygiene and internal scanning through OpenVAS.</li>
           </ol>
-          <div class="why"><p class="mono">Key decision: licensing strategy</p><p>I evaluated upgrading 23 users to Microsoft 365 Business Premium, then deferred the purchase and achieved the security objectives with existing licensing. The upgrade is reserved for capabilities the organization demonstrably requires.</p></div>
+          <div class="why" data-part="approach"><p class="mono">Key decision: licensing strategy</p><p>I evaluated upgrading 23 users to Microsoft 365 Business Premium, then deferred the purchase and achieved the security objectives with existing licensing. The upgrade is reserved for capabilities the organization demonstrably requires.</p></div>
         </div>
       </div>
+      <nav class="cspager" aria-label="More case studies"><a class="pv" href="/case-studies#cs-intranet"><small>Previous</small>Staff intranet and IT service desk</a><a class="nx" href="/case-studies#cs-phones"><small>Next</small>Telephony, fax and patient messaging</a></nav>
     </article>
 
     <article class="cs" id="cs-phones">
       <header class="cshead">
         <h3>Telephony, fax and patient messaging</h3>
         <p class="tldr"><b>Executive summary:</b> In a treatment setting, an unanswered call can mean a lost admission or a person in crisis. I redesigned call routing so every caller reaches a responsible person, modernized fax for the entire workforce, and defined a compliant framework for patient text messaging.</p>
-        <p class="chips"><span>Role: designer and administrator</span><span>2026</span><span>In production</span></p>
+        <p class="csbig"><b data-n="4">4</b><span>call paths, each with an owner and backups</span></p>
+        <p class="chips"><span>Role: designer and administrator</span><span>2026</span><span>In production</span><span class="tools">Tools: RingCentral (call queues, IVR, email-to-fax), A2P 10DLC registration</span></p>
       </header>
       <div class="csgrid">
         <aside class="glance">
-          <dl>
+          <dl data-part="problem">
             <dt>Challenge</dt><dd>The main line carried outdated menu options, fax needed to be available from anywhere, and the clinical team required a compliant channel for messaging clients.</dd>
             <dt>Objective</dt><dd>Guaranteed call coverage, email-based fax for every employee, and patient messaging that satisfies carrier and privacy requirements.</dd>
             <dt>Technology</dt><dd>RingCentral (call queues, IVR, email-to-fax), A2P 10DLC registration</dd>
           </dl>
-          <div class="flow" role="img" aria-label="Main line call flow: greeting with 988, four options, each a call queue with backups">
+          <div class="flow" data-part="result" role="img" aria-label="Main line call flow: greeting with 988, four options, each a call queue with backups">
             <div class="fmain">Main line<span class="mono">greeting includes 988</span></div>
             <div class="fq"><div><i>1</i>Admissions</div><div><i>2</i>Mental health</div><div><i>3</i>Substance use</div><div><i>4</i>Medication</div></div>
             <p class="mono fnote">Each option: a designated owner, then one or two backups</p>
           </div>
         </aside>
         <div class="walk">
-          <h4>Approach and execution</h4>
-          <ol class="steps">
+          <figure class="csba" data-part="result" data-state="b"><div class="bahead"><p class="vk">Before and after</p><div class="baseg" role="group" aria-label="Before or after"><button type="button" data-s="a" aria-pressed="false">Before</button><button type="button" data-s="b" aria-pressed="true">After</button></div></div><ul class="ba a"><li>The main line carried outdated menu options</li><li>Some options pointed to roles that no longer existed</li><li>Fax was not available from anywhere</li><li>No compliant channel for messaging clients</li></ul><ul class="ba b"><li>Four options, each a call queue with a designated owner and backups</li><li>The greeting references the 988 crisis line</li><li>Unanswered menus default to Admissions</li><li>Every corporate mailbox can send a fax by email</li></ul></figure>
+          <figure class="csviz" data-part="approach" data-viz="route"><p class="vk">How a call travels now</p><div class="vroute"><span class="vn">Caller</span><span class="vn">Greeting<small>includes 988</small></span><span class="vn vopt"><i>1</i> Admissions <i>2</i> Mental health <i>3</i> Substance use <i>4</i> Medication</span><span class="vn">Designated owner</span><span class="vn">Backup<small>one or two</small></span><i class="vdot" aria-hidden="true"></i></div><figcaption>An illustration of the routing described below.</figcaption></figure><h4 data-part="approach">Approach and execution</h4>
+          <ol class="steps" data-part="approach">
             <li><b>Aligned routing with accountability.</b> I mapped each caller need (admissions, mental health, substance use and medication) to its responsible owner and retired menu options for roles that no longer existed.</li>
             <li><b>Engineered redundancy into every path.</b> Each option is a call queue with a designated owner and one or two backups, eliminating single points of failure.</li>
             <li><b>Designed for critical moments.</b> The greeting references the 988 crisis line, unanswered menus default to Admissions, after-hours calls route to a designated staff member, and known robocallers are blocked.</li>
             <li><b>Modernized fax.</b> Every corporate mailbox was authorized for email-to-fax, inbound faxes route to a three-person triage team, and staff received a concise illustrated guide.</li>
             <li><b>Defined compliance before registration.</b> I mapped carrier requirements for consent, terms and privacy, and gave leadership a three-part remediation plan: confirm the legal entity name, publish two policy pages, and add messaging consent to the intake packet.</li>
           </ol>
-          <div class="why"><p class="mono">Key decision: data privacy</p><p>Because text messages are unencrypted and visible on lock screens, I recommended a clear standard: scheduling and logistics by text; clinical conversations by phone or in session.</p></div>
+          <div class="why" data-part="approach"><p class="mono">Key decision: data privacy</p><p>Because text messages are unencrypted and visible on lock screens, I recommended a clear standard: scheduling and logistics by text; clinical conversations by phone or in session.</p></div>
         </div>
       </div>
+      <nav class="cspager" aria-label="More case studies"><a class="pv" href="/case-studies#cs-security"><small>Previous</small>Identity and endpoint security</a><a class="nx" href="/case-studies#cs-signin"><small>Next</small>Root-cause analysis: Microsoft sign-in failure</a></nav>
     </article>
 
     <article class="cs" id="cs-signin">
       <header class="cshead">
         <h3>Root-cause analysis: Microsoft sign-in failure</h3>
         <p class="tldr"><b>Executive summary:</b> Users had to authenticate twice to reach the intranet. I traced the failure through the authentication logs to a single misconfigured domain and remediated it across configuration, application code and user experience.</p>
-        <p class="chips"><span>Role: investigator and engineer</span><span>2026</span><span>Resolved</span></p>
+        <p class="csbig"><b data-n="1">1</b><span>misconfigured domain, found and fixed at three layers</span></p>
+        <p class="chips"><span>Role: investigator and engineer</span><span>2026</span><span>Resolved</span><span class="tools">Tools: Supabase authentication logs, Vercel domain configuration, Next.js middleware</span></p>
       </header>
       <div class="csgrid">
         <aside class="glance">
-          <dl>
+          <dl data-part="problem">
             <dt>Challenge</dt><dd>The first sign-in attempt returned users to the login page; only the second attempt succeeded.</dd>
             <dt>Objective</dt><dd>Reliable single-attempt sign-in on every domain the application serves.</dd>
             <dt>Technology</dt><dd>Supabase authentication logs, Vercel domain configuration, Next.js middleware</dd>
           </dl>
-          <figure class="shot"><img src="img/in-sso.jpg" alt="Diagram of the sign-in failure root cause and fix" loading="lazy" width="1600" height="1000"><figcaption class="mono">Root cause and remediation, as documented</figcaption></figure>
+          <figure class="shot" data-part="result"><img src="img/in-sso.jpg" alt="Diagram of the sign-in failure root cause and fix" loading="lazy" width="1600" height="1000"><figcaption class="mono">Root cause and remediation, as documented</figcaption></figure>
         </aside>
         <div class="walk">
-          <h4>Approach and execution</h4>
-          <ol class="steps">
+          <h4 data-part="approach">Approach and execution</h4>
+          <ol class="steps" data-part="approach">
             <li><b>Gathered evidence before forming a hypothesis.</b> I extracted the authentication logs for a failed attempt and a successful one and compared them line by line.</li>
             <li><b>Isolated the divergence.</b> In the failed attempt, the authorization request resolved to the default site address rather than the application callback, and no token exchange followed.</li>
             <li><b>Identified the root cause.</b> The originating domain was absent from the OAuth redirect allow-list, so the authorization code reached a route that redirected to login and discarded it.</li>
             <li><b>Remediated at three layers.</b> Configuration: every production domain added to the allow-list. Application: stray authorization codes are forwarded to the callback. Experience: any future failure presents a clear prompt rather than a silent loop.</li>
           </ol>
-          <div class="why"><p class="mono">Principle applied</p><p>Failure states are part of the product. When something can go wrong, the system should explain it clearly to the person it affects.</p></div>
+          <div class="why" data-part="approach"><p class="mono">Principle applied</p><p>Failure states are part of the product. When something can go wrong, the system should explain it clearly to the person it affects.</p></div>
         </div>
       </div>
+      <nav class="cspager" aria-label="More case studies"><a class="pv" href="/case-studies#cs-phones"><small>Previous</small>Telephony, fax and patient messaging</a><a class="nx" href="/case-studies#cs-clock"><small>Next</small>Badge time clock: build versus buy</a></nav>
     </article>
 
     <article class="cs" id="cs-clock">
       <header class="cshead">
         <h3>Badge time clock: build versus buy</h3>
         <p class="tldr"><b>Executive summary:</b> The payroll provider's time-clock offering exceeded the available budget, so I engineered a badge-based clock on a Raspberry Pi that remains reliable through network outages.</p>
-        <p class="chips"><span>Role: evaluator, designer and builder</span><span>2026</span><span>Operational</span></p>
+        <p class="csbig"><b >No subscription</b><span>badge time capture that keeps working through outages</span></p>
+        <p class="chips"><span>Role: evaluator, designer and builder</span><span>2026</span><span>Operational</span><span class="tools">Tools: Raspberry Pi Zero, ACR122U NFC reader, Python, Google Sheets</span></p>
       </header>
       <div class="csgrid">
         <aside class="glance">
-          <dl>
+          <dl data-part="problem">
             <dt>Challenge</dt><dd>Staff required badge-based time capture, and the payroll provider's hardware and subscription exceeded the budget.</dd>
             <dt>Objective</dt><dd>Dependable time capture, records leadership can review, and no recurring subscription.</dd>
             <dt>Technology</dt><dd>Raspberry Pi Zero, ACR122U NFC reader, Python, Google Sheets</dd>
           </dl>
-          <div class="clockflow" role="img" aria-label="Badge tap goes to the Pi, which queues taps offline and syncs them to a Google Sheet">
+          <div class="clockflow" data-part="result" role="img" aria-label="Badge tap goes to the Pi, which queues taps offline and syncs them to a Google Sheet">
             <span>Badge tap</span><i aria-hidden="true">→</i><span>Pi + NFC reader</span><i aria-hidden="true">→</i><span>Offline queue</span><i aria-hidden="true">→</i><span>Google Sheet</span>
           </div>
         </aside>
         <div class="walk">
-          <h4>Approach and execution</h4>
-          <ol class="steps">
+          <figure class="csviz" data-part="approach" data-viz="versus"><p class="vk">Buy or build</p><div class="vvs"><div class="vbuy"><b>Buy</b><small>The payroll provider's clock, or a turnkey system</small><ul><li>Exceeded the available budget</li><li>Recurring fees</li><li>Capabilities the organization did not need</li></ul></div><div class="vbuild"><b>Build</b><small>Raspberry Pi Zero with an NFC reader</small><ul><li>A fraction of the cost</li><li>No recurring subscription</li><li>Keeps recording through a network outage</li><li>Data stays in a platform the organization already manages</li></ul></div></div><figcaption>An illustration of the comparison described below.</figcaption></figure><h4 data-part="approach">Approach and execution</h4>
+          <ol class="steps" data-part="approach">
             <li><b>Evaluated the market first.</b> I compared the payroll provider's clock and turnkey systems such as TimeTrak and PayClock against an in-house build, including in-house RFID badge printing.</li>
             <li><b>Selected the leanest viable architecture.</b> A Raspberry Pi Zero with a USB NFC reader, recording each badge event to a Google Sheet that leadership already uses.</li>
             <li><b>Engineered for network resilience.</b> Badge events queue locally and synchronize in sequence once connectivity returns, so no punch is lost during an outage.</li>
             <li><b>Delivered the hardware integration personally,</b> from OTG configuration to the reader services on the device.</li>
           </ol>
-          <div class="why"><p class="mono">Key decision: build versus buy</p><p>Commercial options carried recurring fees for capabilities the organization did not need. The in-house build cost a fraction of the alternative and kept the data in a platform the organization already manages.</p></div>
+          <div class="why" data-part="approach"><p class="mono">Key decision: build versus buy</p><p>Commercial options carried recurring fees for capabilities the organization did not need. The in-house build cost a fraction of the alternative and kept the data in a platform the organization already manages.</p></div>
         </div>
       </div>
+      <nav class="cspager" aria-label="More case studies"><a class="pv" href="/case-studies#cs-signin"><small>Previous</small>Root-cause analysis: Microsoft sign-in failure</a><a class="nx" href="/case-studies#cs-samples"><small>Next</small>IT leadership work samples</a></nav>
     </article>
 
     <article class="cs" id="cs-samples">
       <header class="cshead">
         <h3>IT leadership work samples</h3>
         <p class="tldr"><b>Executive summary:</b> Five executive-ready documents that demonstrate how I approach strategy, financial stewardship, incident readiness, business continuity and leadership reporting. They model a larger scenario organization and do not represent a former employer's results.</p>
+        <p class="csbig"><b data-n="5">5</b><span>executive-ready documents</span></p>
         <p class="chips"><span>Role: author and designer</span><span>2026</span><span>Scenario data</span></p>
       </header>
       <div class="samplegrid">
@@ -225,6 +241,7 @@
         <a href="samples/backup-dr.pdf" target="_blank" rel="noopener"><img src="samples/backup-dr.jpg" alt="Backup and disaster recovery page" loading="lazy" width="720" height="932"><b>Backup and disaster recovery</b><span>Recovery objectives for every system, validated through a timed restore test and documented remediation.</span></a>
         <a href="samples/monthly-report.pdf" target="_blank" rel="noopener"><img src="samples/monthly-report.jpg" alt="Monthly IT report page" loading="lazy" width="720" height="932"><b>Monthly IT report</b><span>A single page covering service performance, security posture, budget variance and principal risks.</span></a>
       </div>
+      <nav class="cspager" aria-label="More case studies"><a class="pv" href="/case-studies#cs-clock"><small>Previous</small>Badge time clock: build versus buy</a><a class="nx" href="/case-studies#cases"><small>Back to</small>All case studies</a></nav>
     </article>
   </div>
 </section>
@@ -257,5 +274,6 @@
 
 <script src="/assets/js/motion.js"></script>
 <script src="/assets/js/site.js"></script>
+<script src="/assets/js/cases.js"></script>
 </body>
 </html>
