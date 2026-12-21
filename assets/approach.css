@@ -26,7 +26,7 @@
 .rows>li:nth-child(even) .apico svg{stroke:#16130F}
 .p-approach #stack .rows h3{font:400 30px/1.05 var(--serif)!important;margin:0 0 6px!important;letter-spacing:0!important}
 .p-approach #stack .rows .mono{font:400 15.5px/1.45 var(--body)!important;color:#3D382F!important;text-transform:none!important;letter-spacing:0!important;margin:0!important}
-.apcount{position:absolute;right:18px;top:22px;font:500 13px/1 var(--body);color:var(--gilt-d);border:1px solid var(--gilt);border-radius:99px;padding:6px 10px}
+.apcount{position:absolute;right:18px;top:22px;font:500 13px/1 var(--body);color:#6F5226;border:1px solid var(--gilt);border-radius:99px;padding:6px 10px}
 .p-approach #stack .tags{display:flex;flex-wrap:wrap;gap:7px;margin:auto 0 0!important}
 .p-approach #stack .tags span{background:#EFE9DD!important;color:#16130F!important;border:0!important;border-radius:99px!important;padding:7px 12px!important;font:500 13.5px/1 var(--body)!important;opacity:0;transform:scale(.6);transition:opacity .4s,transform .45s cubic-bezier(.3,1.6,.5,1),background-color .25s,color .25s}
 .p-approach #stack .rows>li.in .tags span{opacity:1;transform:none}

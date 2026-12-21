@@ -85,7 +85,7 @@
 /* ----- pager and rail ----- */
 .cspager{display:flex;justify-content:space-between;gap:16px;margin-top:34px;padding-top:22px;border-top:1px solid #DDD6C8}
 .cspager a{text-decoration:none;color:#16130F;font:400 22px/1.15 var(--serif);max-width:46%}
-.cspager a small{display:block;font:500 13px/1.3 var(--body);color:var(--gilt-d);margin-bottom:4px}
+.cspager a small{display:block;font:500 13px/1.3 var(--body);color:#6F5226;margin-bottom:4px}
 .cspager .nx{text-align:right;margin-left:auto}
 .cspager a:hover{text-decoration:underline;text-decoration-color:var(--gilt);text-underline-offset:5px}
 .rail a{background:#D9CDB6!important}.rail a.on{background:var(--gilt)!important;box-shadow:0 0 0 4px rgba(201,161,90,.3)}

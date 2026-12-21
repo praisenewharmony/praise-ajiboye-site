@@ -159,3 +159,6 @@ Site-wide header: gold "PA" seal, name in the italic serif, round gold-outlined 
 ### Approach page (December 2026)
 `assets/js/approach.js` and `assets/approach.css` turn the plain lists on `pages/approach.html` into counters (computed from the page), a skill finder, icon cards and a playable eight-step route. All text comes from the lists in the HTML, so edit the lists and the page follows. Without the script the plain lists show.
 The Approach page also has a spin wheel of the six areas and a "toolbox" where the skill tags are physics chips you can drag and throw (`assets/js/approach-play.js`, using Matter.js, MIT, vendored at `assets/js/vendor/matter.min.js`). Both read their words from the lists in the HTML. With reduced motion on, the toolbox is a plain list of chips.
+
+### Menu, 404, link preview (December 2026)
+The header menu is four sections (About, Work, Blog, Contact) and is visible on every screen size; on phones it shows as a row under the name and tucks away after scrolling. Work, Case studies, Approach and Presentations share a strip of links (`.subnav`) at the top of each of those pages; the side Menu still lists every page. `404.html` at the repo root is the not-found page. `og.png` is the link preview image (1200 by 630), generated from the home design. Tested in Chromium and in WebKit (Safari engine) at iPhone and desktop sizes.
