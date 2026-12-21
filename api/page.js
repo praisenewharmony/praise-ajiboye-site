@@ -4,7 +4,7 @@ const path = require('path');
 const SB_URL = 'https://hpmpnpbgtdcrtqatjrci.supabase.co';
 const SB_KEY = 'sb_publishable_xfdnWLqb0QaBBbNm8BTFNQ_99TcAWU1';
 const MARK = '<script src="/cms.js"></script>';
-const D = { email: 'praisepajiboye@gmail.com', phone: '(646) 409-1589', tel: '+16464091589', linkedin: 'https://www.linkedin.com/in/praiseajiboye' };
+const D = { email: 'praisepajiboye@gmail.com', linkedin: 'https://www.linkedin.com/in/praiseajiboye' };
 const PAGES = ['index', 'about', 'work', 'case-studies', 'approach', 'blog', 'presentations', 'resume', 'contact', 'nexus-ai', 'governai', 'pulse', 'cio-lens', 'post-build', 'post-security', 'post-phone', 'post-comfort', 'post-invisible', 'post-internet'];
 const HTML = {};
 function base(p) { if (HTML[p] == null) HTML[p] = fs.readFileSync(path.join(process.cwd(), 'pages', p + '.html'), 'utf8'); return HTML[p]; }
@@ -25,7 +25,6 @@ function render(html, c, edit) {
   if (s.title) { html = html.replace(/<title>[^<]*<\/title>/, '<title>' + esc(s.title) + '</title>').replace(/(<meta property="og:title" content=")[^"]*/, '$1' + esc(s.title)); }
   if (s.description) { html = html.replace(/(<meta name="description" content=")[^"]*/, '$1' + esc(s.description)).replace(/(<meta property="og:description" content=")[^"]*/, '$1' + esc(s.description)); }
   if (s.email && /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(s.email)) html = all(html, D.email, s.email);
-  if (s.phone) { const dg = String(s.phone).replace(/\D/g, ''); if (dg.length >= 10 && dg.length <= 15) { html = all(html, D.tel, '+' + (dg.length === 10 ? '1' + dg : dg)); html = all(html, D.phone, esc(s.phone)); } }
   if (s.linkedin && /^https:\/\/[^\s"<>']+$/.test(s.linkedin)) html = all(html, D.linkedin, s.linkedin);
   let head = '';
   const ac = hex(look.accent);

@@ -189,7 +189,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
       <form class="card" id="f-settings">
         <label>Page title <small>Shown in the browser tab and in Google.</small><input id="g-title" maxlength="70" placeholder="Praise Ajiboye, IT Manager"></label>
         <label>Description <small>The line under your name in Google and link previews.</small><textarea id="g-desc" maxlength="200" style="min-height:80px"></textarea></label>
-        <div class="grid2"><label>Contact email<input type="email" id="g-email" placeholder="praisepajiboye@gmail.com"></label><label>Phone<input id="g-phone" placeholder="(646) 409-1589"></label></div>
+        <label>Contact email<input type="email" id="g-email" placeholder="praisepajiboye@gmail.com"></label>
         <label>LinkedIn address<input type="url" id="g-li" placeholder="https://www.linkedin.com/in/praiseajiboye"></label>
         <div class="row"><button type="submit" class="b">Save details</button></div>
         <p class="sub" style="margin:12px 0 0">Leave a box empty to keep the original.</p>
@@ -342,10 +342,9 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
   $('#r-clear').addEventListener('click',function(){var links=Object.assign({},content.links||{});delete links.resume;save('links',links,'resume').then(drawResume)});
 
   // ----- site details -----
-  function fillSettings(){var s=content.settings||{};$('#g-title').value=s.title||'';$('#g-desc').value=s.description||'';$('#g-email').value=s.email||'';$('#g-phone').value=s.phone||'';$('#g-li').value=s.linkedin||''}
+  function fillSettings(){var s=content.settings||{};$('#g-title').value=s.title||'';$('#g-desc').value=s.description||'';$('#g-email').value=s.email||'';$('#g-li').value=s.linkedin||''}
   $('#f-settings').addEventListener('submit',function(e){e.preventDefault();var s={},v;
     if(v=$('#g-title').value.trim())s.title=v;if(v=$('#g-desc').value.trim())s.description=v;if(v=$('#g-email').value.trim())s.email=v;
-    if(v=$('#g-phone').value.trim()){var dg=v.replace(/\D/g,'');if(dg.length<10||dg.length>15){msg('settings','That phone number does not look complete.','bad');return}s.phone=v}
     if(v=$('#g-li').value.trim()){if(!/^https:\/\//.test(v)){msg('settings','The LinkedIn address should start with https://','bad');return}s.linkedin=v}
     save('settings',s,'settings')});
 

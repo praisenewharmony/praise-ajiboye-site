@@ -82,7 +82,7 @@
     function add(title,kind,text,go){items.push({t:title,k:kind,x:(title+' '+kind+' '+text).toLowerCase(),go:go})}
     function jump(el){return function(){if(el._open)el._open();el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
     $$('main>section').forEach(function(s){var h=$('.shead h2',s);if(h)add(h.textContent,'Section',($('.hint',s)||{}).textContent||'',jump(s))});
-    if($('#top'))add('Home','Page','overview praise ajiboye',jump($('#top')));if($('#contact'))add('Contact','Section','email phone linkedin message',jump($('#contact')));$$('.nb').forEach(function(a){var h=$('h3',a);if(h)add(h.textContent,'Blog post',a.textContent,jump(a))});
+    if($('#top'))add('Home','Page','overview praise ajiboye',jump($('#top')));if($('#contact'))add('Contact','Section','email linkedin message',jump($('#contact')));$$('.nb').forEach(function(a){var h=$('h3',a);if(h)add(h.textContent,'Blog post',a.textContent,jump(a))});
     $$('article.cs').forEach(function(a){add($('h3',a).textContent,'Case study',a.textContent,jump(a))});
     $$('.ldoc').forEach(function(a){add($('h3',a).textContent,'Built',a.textContent,jump(a))});
     $$('.rdoc').forEach(function(a){var l=$('a.rlink',a);add($('h3',a).textContent,'Research (PDF)',a.textContent,function(){window.open(l.href,'_blank','noopener')})});
