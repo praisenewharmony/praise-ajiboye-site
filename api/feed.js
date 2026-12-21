@@ -17,7 +17,91 @@ module.exports = async (req, res) => {
     return `  <item>\n    <title>${esc(n.title)}</title>\n    <link>${SITE}/blog${ESSAYS.indexOf(n.id) > -1 ? '/' + n.id : '#note-' + esc(n.id)}</link>\n    <guid isPermaLink="false">praiseajiboye.com/note/${esc(n.id)}</guid>\n    <category>${esc(n.category)}</category>\n    <pubDate>${(isNaN(d) ? new Date() : d).toUTCString()}</pubDate>\n    <description>${esc(first)}</description>\n  </item>`;
   }).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n  <title>Praise Ajiboye: Blog</title>\n  <link>${SITE}/</link>\n  <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n  <description>Tech news, IT and cybersecurity takes, and lessons from the work.</description>\n  <language>en-us</language>\n  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${items}\n</channel>\n</rss>\n`;
+  // A person opening /feed.xml in a browser gets a readable page; feed readers (and /feed.xml?raw) get the XML.
+  const accept = String(req.headers.accept || '');
+  const asPage = !(req.query && ('raw' in req.query)) && accept.indexOf('text/html') > -1 && req.headers['sec-fetch-dest'] === 'document';
+  res.setHeader('Vary', 'Accept, Sec-Fetch-Dest');
+  res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  if (asPage) {
+    const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const cards = notes.map((n) => {
+      const m = String(n.date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+      const when = m ? MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
+      const first = String(n.body || '').split(/\n\s*\n/)[0];
+      const href = '/blog' + (ESSAYS.indexOf(n.id) > -1 ? '/' + n.id : '#note-' + esc(n.id));
+      return `<article class="item"><p class="meta"><span>${esc(n.category)}</span>${when ? ', ' + when : ''}</p><h3><a href="${href}">${esc(n.title)}</a></h3><p class="d">${esc(first)}</p><a class="read" href="${href}">Read the essay</a></article>`;
+    }).join('\n');
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RSS feed | Praise Ajiboye</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Praise Ajiboye: Blog" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F1EEE8;color:#16130F;font:400 17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{background:#FBFAF7;border-bottom:1px solid #DDD7CC}
+.top div{max-width:860px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:italic 400 26px/1 "Instrument Serif",Georgia,serif}
+.pa{width:40px;height:40px;border-radius:50%;background:#C9A15A;box-shadow:inset 0 0 0 2px #8E6C3A,0 6px 10px -6px rgba(40,30,15,.5);display:inline-flex;align-items:center;justify-content:center;font:italic 400 19px/1 "Instrument Serif",Georgia,serif}
+.back{font-weight:500;font-size:15.5px;text-decoration:none;border:1px solid #16130F;padding:9px 16px}
+.back:hover{background:#16130F;color:#F1EEE8}
+main{max-width:860px;margin:0 auto;padding:44px 22px 70px}
+h1{font:300 clamp(40px,7vw,68px)/1.02 "Hanken Grotesk",sans-serif;letter-spacing:-.03em;margin:0 0 14px}
+h1 em{font:italic 400 1.04em/1 "Instrument Serif",Georgia,serif;letter-spacing:0}
+.lede{font-size:19px;color:#3D382F;max-width:34em;margin:0 0 26px}
+.how{background:#16130F;color:#F1EEE8;padding:24px 26px;display:grid;gap:14px}
+.how p{margin:0;color:#D5CFC4;max-width:38em}
+.how b{color:#F1EEE8;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.addr{flex:1 1 260px;min-width:0;background:#24211D;border:1px solid #4A443A;color:#F1EEE8;font:500 15.5px/1 "Hanken Grotesk",sans-serif;padding:13px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{background:#C9A15A;color:#16130F;border:0;font:600 15.5px/1 "Hanken Grotesk",sans-serif;padding:14px 20px;cursor:pointer}
+.copy:hover{background:#DDB971}
+.copy:focus-visible,.back:focus-visible,.item a:focus-visible{outline:2px solid #C9A15A;outline-offset:3px}
+h2{font:italic 400 30px/1.1 "Instrument Serif",Georgia,serif;margin:46px 0 6px;padding-bottom:12px;border-bottom:1px solid #16130F}
+.item{padding:24px 0;border-bottom:1px solid #DDD7CC}
+.meta{font-size:14.5px;color:#5A5347;margin:0 0 6px}
+.meta span{color:#8E6C3A;font-weight:600}
+.item h3{font:400 clamp(24px,3.4vw,30px)/1.16 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.item h3 a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s ease}
+.item h3 a:hover{background-size:100% 1px}
+.item p.d{margin:0 0 12px;color:#3D382F;max-width:40em}
+.read{font-weight:600;font-size:15.5px}
+footer{max-width:860px;margin:0 auto;padding:0 22px 44px;color:#5A5347;font-size:14.5px}
+@media (max-width:560px){.top div{padding:12px 16px}main{padding:30px 16px 54px}.how{padding:20px 18px}.copy{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/"><span class="pa">PA</span>Praise Ajiboye</a><a class="back" href="/blog">Go to the blog</a></div></header>
+<main>
+  <h1>The blog, <em>as a feed.</em></h1>
+  <p class="lede">Essays on technology, security and the people on the other side of both.</p>
+  <div class="how">
+    <p><b>This is an RSS feed.</b> Paste the address below into a feed reader such as Feedly, Inoreader or NetNewsWire, and new essays will arrive there as I publish them. No account and no email needed.</p>
+    <div class="row"><span class="addr" id="addr">${SITE}/feed.xml</span><button class="copy" id="copy" type="button">Copy feed address</button></div>
+  </div>
+  <h2>Latest essays</h2>
+${cards}
+</main>
+<footer>© 2026 Praise Ajiboye. Designed and built by Praise Ajiboye.</footer>
+<script>
+(function(){var b=document.getElementById('copy'),a=document.getElementById('addr');if(!b||!a)return;b.addEventListener('click',function(){var t=a.textContent;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy feed address'},1800)}
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){b.textContent='Select and copy the address'})}else{var r=document.createRange();r.selectNodeContents(a);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'}})})();
+</script>
+</body>
+</html>`;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.status(200).send(html);
+    return;
+  }
   res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
   res.status(200).send(xml);
 };
