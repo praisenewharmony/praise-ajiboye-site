@@ -289,3 +289,7 @@
     else{var done={};var warm=function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;var h=a.getAttribute('href').split('#')[0];if(!h||done[h]||/\.|^\/admin/.test(h))return;done[h]=1;var l=d.createElement('link');l.rel='prefetch';l.href=h;d.head.appendChild(l)};
       d.addEventListener('pointerenter',warm,true);d.addEventListener('touchstart',warm,{passive:true,capture:true})}}catch(e){}
 })();
+// home: a soft light follows the pointer across the entrance wall
+(function(){var h=document.querySelector('.hero7');if(!h||!window.matchMedia||matchMedia('(pointer:coarse)').matches)return;
+  var l=document.createElement('div');l.className='h7light';l.setAttribute('aria-hidden','true');h.insertBefore(l,h.firstChild);var tk=false;
+  h.addEventListener('pointermove',function(e){if(tk)return;tk=true;requestAnimationFrame(function(){var r=h.getBoundingClientRect();l.style.setProperty('--mx',(e.clientX-r.left)+'px');l.style.setProperty('--my',(e.clientY-r.top)+'px');tk=false})},{passive:true})})();

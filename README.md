@@ -142,3 +142,6 @@ scrolling, keep visible keyboard focus, and respect reduced motion.
 Open the page you changed at desktop and phone widths, check the browser
 console for errors, and click through the menu. For anything touching the
 contact form, send one real test message from a normal browser.
+
+### Home page entrance (December 2026)
+The home hero is a painted feature wall (deep green `#1F3D36`) that lights up on load, with the portrait in a gilt frame and four project frames hung around it on desktop. A "Special exhibition: Praise Labs" wall (`.labwall`, copied from the Work page) sits before the screens gallery. All rules are in the "Home, turned up" block at the end of `assets/gallery.css`; the pointer light is the last block in `assets/js/site.js`. To go back to the plain wall, delete that CSS block. To drop the Labs wall from Home, delete `<section id="labs">` in `pages/index.html`.
