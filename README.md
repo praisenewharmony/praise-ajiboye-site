@@ -166,3 +166,12 @@ The header menu is four sections (About, Work, Blog, Contact) and is visible on 
 The Blog index header is a museum photograph (`img/blog/reading-room.jpg`, Pexels, credited on the page) with the title on a white card. On About, each "Out of office" chapter is one row of photos swiped sideways. The Contact ticket has notched edges, a barcode and a validity line.
 
 The home entrance has no small label above the name (Praise removed "Now on view, permanent collection"; the stamp still carries it). The name sits on one line from 901px up and stacks as two lines below that; the tagline shows one sentence per line (split by `site.js`); name, tagline, intro and buttons share one left edge, set by measuring where each first letter's ink starts.
+
+## Home review pass (December 2026)
+- Stats: no count-up; figures are final from the first frame. Home shows six cards, each drawn from its own number (ring, dial, or Before/Now bars indexed to 100), plus a plain `ul.scale` line for the four scale figures. Count cards (`k-count`) no longer get a dot grid anywhere.
+- Praise Labs wall is ivory, ink and gold on Home and Work. Do not bring back the coloured blocks.
+- Only the sections are numbered; the menu is not.
+- "Inside the work" strip was removed from Home (it repeated Featured work).
+- Testimonials are set in the sans. A role and company line (`small.vt`) shows when a title is saved in Admin, Testimonials. Never invent titles.
+- The progress line is moved into `#nav` by `site.js` (`.prog.innav`) so it always sits on the header's bottom edge.
+- The portrait collage crops in (`Z`, `OX`, `OY` in `site.js`) so the top row shows her, not backdrop.

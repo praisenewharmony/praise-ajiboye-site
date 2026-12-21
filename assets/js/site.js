@@ -35,19 +35,14 @@
     }else if(c.classList.contains('k-dial')){var deg=Math.max(0,Math.min(60,v))*6,r=46,a=(deg-90)*Math.PI/180,x=56+r*Math.cos(a),y=56+r*Math.sin(a);
       g.innerHTML=svg(112,112,'<circle class="ring-bg" cx="56" cy="56" r="46" fill="none" stroke-width="12"/><path class="ring-fg dial-arc" d="M56 10 A46 46 0 '+(deg>180?1:0)+' 1 '+x.toFixed(1)+' '+y.toFixed(1)+'" fill="none" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><line class="dial-hand" x1="56" y1="56" x2="56" y2="24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="56" r="4" fill="currentColor"/>');
       draws.push([c,function(){g.querySelector('.dial-arc').style.strokeDashoffset='0';g.querySelector('.dial-hand').style.transform='rotate('+deg+'deg)'}]);
-    }else if(c.classList.contains('k-shift')){var up=c.classList.contains('k-up'),after=up?100+v:100-v,max=Math.max(100,after),H=92,hb=100/max*H,ha=Math.max(4,after/max*H);
-      g.innerHTML=svg(150,112,'<rect class="sb before" x="14" width="46" rx="4" y="92" height="0" data-h="'+hb.toFixed(1)+'"/><rect class="sb now" x="84" width="46" rx="4" y="92" height="0" data-h="'+ha.toFixed(1)+'"/><text class="st" x="37" y="108" text-anchor="middle">Before</text><text class="st" x="107" y="108" text-anchor="middle">Now</text>');
-      draws.push([c,function(){[].forEach.call(g.querySelectorAll('.sb'),function(b){var hh=parseFloat(b.getAttribute('data-h'));b.setAttribute('height',hh);b.setAttribute('y',92-hh);b.style.height=hh+'px';b.style.y=(92-hh)+'px'})}]);
-    }else{var dots='';for(var i=0;i<27;i++)dots+='<i></i>';
-      g.innerHTML='<div class="cdots">'+dots+'</div>';
-      draws.push([c,function(){[].forEach.call(g.querySelectorAll('i'),function(b,i){setTimeout(function(){b.classList.add('on')},reduce?0:i*38)})}]);
-    }
-    // count the number up
-    var t=cv.firstChild;if(t&&t.nodeType===3&&!reduce){var m=t.nodeValue.match(/^([^\d]*)(\d+)(.*)$/);if(m){c._cu={t:t,pre:m[1],n:+m[2],post:m[3]};t.nodeValue=m[1]+'0'+m[3]}}
+    }else if(c.classList.contains('k-shift')){var up=c.classList.contains('k-up'),after=up?100+v:100-v,max=Math.max(100,after),wb=100/max*100,wa=Math.max(3,after/max*100);
+      // two bars to one scale: before is 100, now is what the figure leaves (or adds)
+      g.innerHTML='<div class="kx-cmp"><div class="kx-r"><span>Before</span><i data-w="'+wb.toFixed(1)+'"></i><b>100</b></div><div class="kx-r kx-now"><span>Now</span><i data-w="'+wa.toFixed(1)+'"></i><b>'+Math.round(after)+'</b></div></div>';
+      draws.push([c,function(){[].forEach.call(g.querySelectorAll('i'),function(b){b.style.width=b.getAttribute('data-w')+'%'})}]);
+    }else{c.classList.add('kx-plain');draws.push([c,function(){}])}
   });
-  function count(o){var st=null;function f(ts){if(!st)st=ts;var k=Math.min(1,(ts-st)/1200),e=1-Math.pow(1-k,3);o.t.nodeValue=o.pre+Math.round(o.n*e)+o.post;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);draws.forEach(function(p){if(p[0]===x.target){p[1]();if(p[0]._cu)count(p[0]._cu)}})})},{threshold:.35});draws.forEach(function(p){io.observe(p[0])})}
-  else draws.forEach(function(p){p[1]();if(p[0]._cu)p[0]._cu.t.nodeValue=p[0]._cu.pre+p[0]._cu.n+p[0]._cu.post});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);draws.forEach(function(p){if(p[0]===x.target)p[1]()})})},{threshold:.35});draws.forEach(function(p){io.observe(p[0])})}
+  else draws.forEach(function(p){p[1]()});
 
   // ---------- career bars, read from the journey list ----------
   var gt=d.getElementById('gantt'),MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
@@ -294,16 +289,16 @@
   var l=document.createElement('div');l.className='h7light';l.setAttribute('aria-hidden','true');h.insertBefore(l,h.firstChild);var tk=false;
   h.addEventListener('pointermove',function(e){if(tk)return;tk=true;requestAnimationFrame(function(){var r=h.getBoundingClientRect();l.style.setProperty('--mx',(e.clientX-r.left)+'px');l.style.setProperty('--my',(e.clientY-r.top)+'px');tk=false})},{passive:true})})();
 // header height, so the gold progress line can sit on its bottom edge
-(function(){var n=document.getElementById('nav');if(!n)return;var set=function(){document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')};set();
+(function(){var n=document.getElementById('nav');if(!n)return;var pg=document.querySelector('.prog');if(pg&&pg.parentNode!==n){n.appendChild(pg);pg.classList.add('innav')}var set=function(){document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')};set();
   if('ResizeObserver' in window)new ResizeObserver(set).observe(n);else addEventListener('resize',set)})();
 // the condensed menu: Work also lights up for its sub-pages, Blog for essays
 (function(){var d=document,p=location.pathname.replace(/\/$/,''),g=/^\/(work|case-studies|approach|presentations)(\/|$)/.test(p)?'work':/^\/blog(\/|$)/.test(p)?'blog':'';
   if(!g)return;[].forEach.call(d.querySelectorAll('.links a[data-g="'+g+'"]'),function(a){a.classList.add('on');a.setAttribute('aria-current',p==='/'+g?'page':'true')})})();
 // home portrait as a collage of tiles; the plain image stays in the page for search engines, the admin page and no-script visitors
 (function(){var d=document,me=d.querySelector('.h7me'),img=me&&me.querySelector('img');if(!me||!img||window.__CMS_EDIT)return;
-  var W=460,H=503,T=[[34,46,118,96],[0,150,152,132],[22,290,130,84],[40,382,112,112],[160,0,140,92],[160,100,140,196],[160,304,140,199],[308,26,152,110],[308,144,138,128],[308,280,152,124],[308,412,70,64],[386,412,74,84]];
+  var W=460,H=503,Z=1.24,OX=56,OY=92,T=[[34,46,118,96],[0,150,152,132],[22,290,130,84],[40,382,112,112],[160,0,140,92],[160,100,140,196],[160,304,140,199],[308,26,152,110],[308,144,138,128],[308,280,152,124],[308,412,70,64],[386,412,74,84]];
   var w=d.createElement('span');w.className='mos';w.setAttribute('role','img');w.setAttribute('aria-label',img.alt||'Praise Ajiboye');
-  T.forEach(function(t,i){var el=d.createElement('i');el.style.cssText='left:'+(t[0]/W*100)+'%;top:'+(t[1]/H*100)+'%;width:'+(t[2]/W*100)+'%;height:'+(t[3]/H*100)+'%;background-size:'+(W/t[2]*100)+'% '+(H/t[3]*100)+'%;background-position:'+(t[0]/(W-t[2])*100)+'% '+(t[1]/(H-t[3])*100)+'%;animation-delay:'+(120+i*70)+'ms';w.appendChild(el)});
+  T.forEach(function(t,i){var el=d.createElement('i');el.style.cssText='left:'+(t[0]/W*100)+'%;top:'+(t[1]/H*100)+'%;width:'+(t[2]/W*100)+'%;height:'+(t[3]/H*100)+'%;background-size:'+(W*Z/t[2]*100)+'% '+(H*Z/t[3]*100)+'%;background-position:'+((t[0]+OX)/(W*Z-t[2])*100)+'% '+((t[1]+OY)/(H*Z-t[3])*100)+'%;animation-delay:'+(120+i*70)+'ms';w.appendChild(el)});
   function paint(){var u=img.currentSrc||img.src;if(u)w.style.setProperty('--mos','url("'+u.replace(/"/g,'%22')+'")')}
   paint();img.addEventListener('load',paint);new MutationObserver(paint).observe(img,{attributes:true,attributeFilter:['src','srcset']});
   me.insertBefore(w,img);me.classList.add('mosaic')})();

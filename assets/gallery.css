@@ -363,3 +363,68 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
   .p-home .hero7 h1 .h1w{display:block}
   .p-home .hero7 .h7tag{font-size:clamp(23px,7vw,34px)!important}
 }
+
+/* ============ Home review pass: honest stat visuals, muted lab wall, one numbering system ============ */
+/* stats: figures are final from the first frame; every graphic is drawn from its own number */
+.impact:not(.career) .charts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.impact .chart{min-height:0!important;padding:26px 26px 28px!important}
+.ring-fg{transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)!important}
+.dial-hand{transition:transform .7s cubic-bezier(.2,.7,.2,1)!important}
+.kx-cmp{width:100%;display:grid;gap:10px;align-self:center}
+.kx-r{display:grid;grid-template-columns:3.6em minmax(0,1fr) 2.4em;align-items:center;gap:10px;font:500 13px/1 var(--body);color:var(--muted)}
+.kx-r i{display:block;height:22px;width:0;background:var(--lav);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.kx-r.kx-now i{background:var(--ink)}
+.kx-r b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.chart.kx-plain .cg{display:none!important}
+.chart.kx-plain{justify-content:flex-end}
+.scale{list-style:none;margin:clamp(26px,3vw,40px) 0 0;padding:22px 0 0;border-top:1px solid rgba(241,238,232,.28);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;color:#D5CFC4}
+.scale li{display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.35}
+.scale b{font:500 clamp(26px,2.4vw,34px)/1 var(--disp);letter-spacing:-.02em;color:#F1EEE8;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.impact:not(.career) .charts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:700px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.impact .chart{padding:16px 14px 18px!important}.kx-r{grid-template-columns:3.2em minmax(0,1fr) 2em;gap:6px;font-size:12px}.kx-r i{height:16px}.impact:not(.career) .charts{gap:10px!important}}
+@media (prefers-reduced-motion:reduce){.ring-fg,.dial-hand,.kx-r i{transition:none!important}}
+
+/* Praise Labs: the wall goes quiet (ivory, ink, gold); the screenshots carry each lab */
+#labs .labwall{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#labs .ldoc:nth-child(n),.p-work #labs .ldoc:nth-child(n){background:transparent!important;border-right:1px solid var(--line)!important}
+#labs .ldoc:last-child{border-right:0!important}
+#labs .ldoc:nth-child(n) .lmedia:has(>img),.p-work #labs .ldoc:nth-child(n) .lmedia:has(>img){border-color:#16130F!important;background:#fff!important}
+#labs .ldoc:nth-child(even) .lmedia:has(>img),.p-work #labs .ldoc:nth-child(even) .lmedia:has(>img){border-color:var(--gilt-d)!important}
+#labs .lbody{box-shadow:none!important;background:transparent!important;padding:0!important;margin-top:22px!important}
+#labs .touch{background:var(--gilt)!important;color:#16130F!important}
+@media (max-width:1100px){#labs .ldoc:nth-child(2n){border-right:0!important}#labs .ldoc:nth-child(-n+2){border-bottom:1px solid var(--line)!important}}
+@media (max-width:620px){#labs .ldoc:nth-child(n){border-right:0!important;border-bottom:1px solid var(--line)!important}#labs .ldoc:last-child{border-bottom:0!important}}
+
+/* one numbering system: the rooms are numbered, the menu is not */
+.nav .links a::before{content:none!important;counter-increment:none!important}
+
+/* testimonials set in the sans so a paragraph reads easily; role and company sit under the name */
+.vq p{font:400 16.5px/1.62 var(--body)!important;letter-spacing:0!important}
+.vq figcaption .vt{display:block;font-weight:400;font-size:14px;opacity:.78;margin-top:2px}
+
+/* small consistencies */
+.flogo .pa{border-radius:50%!important;background:var(--gilt)!important;color:#2A0B0D!important;width:40px!important;height:40px!important;font:italic 400 20px/1 var(--serif)!important;box-shadow:inset 0 0 0 2px var(--gilt),inset 0 0 0 3px rgba(42,11,13,.55),0 4px 10px -4px rgba(40,30,15,.5)}
+.meetq li{font:italic 400 clamp(30px,3.7vw,52px)/1.1 var(--serif)!important;letter-spacing:0!important}
+/* About card on Home: the right half carries three plain facts instead of sitting empty */
+@media (min-width:701px){
+  .p-home .bento{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important;grid-auto-flow:dense;gap:14px!important;align-items:stretch}
+  .p-home .bento>.b-hi{grid-column:1!important;grid-row:1/span 3!important}
+  .p-home .bento>.b-stat:not(.b-glow),.p-home .bento>.b-wide{display:flex!important;grid-column:2!important;grid-row:auto!important;min-height:0!important;padding:20px 24px!important;flex-direction:column;justify-content:center;gap:4px}
+  .p-home .bento>.b-stat:not(.b-glow) .v,.p-home .bento>.b-wide .v2{margin:0!important;font:500 24px/1.15 var(--disp)!important;letter-spacing:-.01em!important}
+  .p-home .bento>.b-stat:not(.b-glow) .k,.p-home .bento>.b-wide .k{margin:0!important;font-size:14.5px!important;color:var(--ink2)}
+  .p-home .bento>.b-quote{grid-column:1/-1!important}
+}
+
+/* hero: no stray block on the rail; the progress line rides on the header */
+.h7row::before{display:none!important}
+.nav>.prog.innav{position:absolute!important;top:auto!important;bottom:-2px!important;left:0;right:0;height:3px!important}
+.impact .chart{justify-content:flex-start!important;gap:20px!important}
+.impact .chart .cg{height:96px!important;align-items:center!important}
+.impact .chart .cg svg{height:96px!important}
+@media (max-width:520px){.impact .chart .cg,.impact .chart .cg svg{height:72px!important}.impact .chart{gap:14px!important}}
+@media (min-width:1101px){#labs .touch{top:34px!important;width:112px!important;height:112px!important;font-size:15.5px!important;padding:0 16px!important}}
+@media (min-width:1101px){#labs .shead .hint{padding-right:132px}}
+/* dark mode: rings and the middle testimonial stay readable */
+html[data-theme=dark] .ring-fg{stroke:var(--ink)!important}
+html[data-theme=dark] .vq:nth-child(2),html[data-theme=dark] .vq:nth-child(2) p,html[data-theme=dark] .vq:nth-child(2) figcaption{color:var(--ink)!important}
