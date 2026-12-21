@@ -221,3 +221,31 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
   .stamp{left:-22px;top:-30px;width:96px;height:96px}
 }
 @media (prefers-reduced-motion:reduce){.hero7 h1,.h7tag,.h7sub,.hero7 .hcta,.stamp,.h7row .h7me{animation:none!important}}
+
+/* ============ Header: gold seal, signature name, round gold buttons, gold progress line ============ */
+:root{--gilt:#C9A15A;--gilt-d:#8E6C3A}
+.nav{padding-top:14px!important;padding-bottom:14px!important;transition:padding .3s ease,background-color .3s ease!important}
+.nav .brand{display:flex!important;align-items:center;gap:12px;text-decoration:none}
+.nav .brand .pa{display:grid!important;place-items:center;flex:none;width:42px;height:42px;border-radius:50%!important;background:var(--gilt)!important;color:#2A0B0D!important;font:italic 400 21px/1 var(--serif)!important;letter-spacing:0!important;box-shadow:inset 0 0 0 2px var(--gilt),inset 0 0 0 3px rgba(42,11,13,.55),0 4px 10px -4px rgba(40,30,15,.5);transition:width .3s ease,height .3s ease,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.nav .brand:hover .pa{transform:rotate(-12deg)}
+.nav .brand .bn{font:italic 400 27px/1 var(--serif)!important;letter-spacing:0!important;color:var(--ink);white-space:nowrap;transition:font-size .3s ease}
+.nav .icon{width:44px!important;height:44px!important;border-radius:50%!important;border:1.5px solid var(--gilt)!important;background:transparent!important;color:var(--ink)!important;transition:background-color .2s ease,color .2s ease}
+.nav .icon:hover,.nav .icon:focus-visible{background:var(--gilt)!important;color:#2A0B0D!important}
+.nav .btn{border-radius:99px!important}
+@media (max-width:1080px){
+  .nav #menu{display:grid!important;grid-template-columns:16px auto;grid-template-rows:repeat(3,auto);column-gap:9px;row-gap:4px;align-content:center;align-items:center;width:auto!important;padding:0 16px 0 14px!important;border-radius:99px!important}
+  .nav #menu span{grid-column:1;width:16px!important;height:1.8px!important;background:currentColor!important}
+  .nav #menu::after{content:"Menu";grid-column:2;grid-row:1/4;font:500 15px/1 var(--body);color:currentColor}
+  .nav #menu[aria-expanded=true]::after{content:"Close"}
+}
+/* after scrolling: a little smaller, with a gold line that fills as you read */
+.nav:not(.attop){padding-top:8px!important;padding-bottom:8px!important;border-bottom-color:rgba(201,161,90,.35)!important}
+.nav:not(.attop) .brand .pa{width:34px;height:34px;font-size:17px!important}
+.nav:not(.attop) .brand .bn{font-size:23px!important}
+.prog{top:calc(var(--navh,66px) - 2px)!important;height:3px!important;z-index:55!important;opacity:1!important}
+.prog i{background:linear-gradient(90deg,var(--gilt-d),var(--gilt))!important}
+.p-post .prog i{background:linear-gradient(90deg,var(--gilt-d),var(--gilt))!important}
+@media (max-width:420px){.nav .brand .bn{font-size:23px!important}.nav:not(.attop) .brand .bn{font-size:21px!important}.nav .brand{gap:9px}.nav .nact{gap:8px!important}}
+@media (max-width:350px){.nav #menu::after{display:none}.nav #menu{grid-template-columns:16px;padding:0 13px!important}.nav .brand .bn{font-size:20px!important}}
+@media (prefers-reduced-motion:reduce){.nav,.nav .brand .pa,.nav .brand .bn{transition:none!important}}
+@media print{.prog{display:none!important}}

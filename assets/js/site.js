@@ -293,3 +293,6 @@
 (function(){var h=document.querySelector('.hero7');if(!h||!window.matchMedia||matchMedia('(pointer:coarse)').matches)return;
   var l=document.createElement('div');l.className='h7light';l.setAttribute('aria-hidden','true');h.insertBefore(l,h.firstChild);var tk=false;
   h.addEventListener('pointermove',function(e){if(tk)return;tk=true;requestAnimationFrame(function(){var r=h.getBoundingClientRect();l.style.setProperty('--mx',(e.clientX-r.left)+'px');l.style.setProperty('--my',(e.clientY-r.top)+'px');tk=false})},{passive:true})})();
+// header height, so the gold progress line can sit on its bottom edge
+(function(){var n=document.getElementById('nav');if(!n)return;var set=function(){document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')};set();
+  if('ResizeObserver' in window)new ResizeObserver(set).observe(n);else addEventListener('resize',set)})();
