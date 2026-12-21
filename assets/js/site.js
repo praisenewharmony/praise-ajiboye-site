@@ -296,3 +296,6 @@
 // header height, so the gold progress line can sit on its bottom edge
 (function(){var n=document.getElementById('nav');if(!n)return;var set=function(){document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')};set();
   if('ResizeObserver' in window)new ResizeObserver(set).observe(n);else addEventListener('resize',set)})();
+// the condensed menu: Work also lights up for its sub-pages, Blog for essays
+(function(){var d=document,p=location.pathname.replace(/\/$/,''),g=/^\/(work|case-studies|approach|presentations)(\/|$)/.test(p)?'work':/^\/blog(\/|$)/.test(p)?'blog':'';
+  if(!g)return;[].forEach.call(d.querySelectorAll('.links a[data-g="'+g+'"]'),function(a){a.classList.add('on');a.setAttribute('aria-current',p==='/'+g?'page':'true')})})();

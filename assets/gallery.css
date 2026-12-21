@@ -251,3 +251,18 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
 @media print{.prog{display:none!important}}
 /* the graduation photo was removed; the degrees take the full width */
 .eduwrap{display:block!important}
+
+/* ============ Condensed menu: four sections, always on top; Work's pages as a strip ============ */
+@media (max-width:1080px){
+  .nav{flex-wrap:wrap!important;row-gap:8px}
+  .nav .links{display:flex!important;order:5;flex:1 1 100%;justify-content:space-between;gap:6px!important;margin:0!important;padding:8px 0 0!important;border-top:1px solid #E4DDCF!important}
+  .nav .links a{margin:0!important;padding:6px 4px!important;font-size:16px!important}
+  .nav:not(.attop) .links{display:none!important}
+}
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:14px clamp(16px,5.5vw,86px);margin:0;background:#FBFAF7;border-bottom:1px solid #E4DDCF}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:none;font:500 15px/1 var(--body);padding:10px 16px;border-radius:99px;border:1.5px solid #C9A15A;color:#16130F;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.subnav a:hover{background:#C9A15A}
+.subnav a.on{background:#16130F;border-color:#16130F;color:#FBFAF7}
+.subnav a:focus-visible{outline:3px solid #C9A15A;outline-offset:2px}
+@media print{.subnav{display:none}}
