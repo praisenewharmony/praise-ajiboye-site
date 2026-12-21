@@ -519,3 +519,19 @@ html[data-theme=dark] .cam .cbody{fill:#0F0E0C}
 @media (prefers-reduced-motion:reduce){.cam,.cam:hover,.cam.snap{transform:rotate(-2deg)!important}}
 /* the scale line gets room to breathe before the dark band ends */
 .p-home main>section.impact{padding-bottom:clamp(40px,4.4vw,64px)!important}
+
+/* Work page projects: one row each, screenshot on one side and text on the other, alternating (approved by Praise; the Home page keeps its cards) */
+@media (min-width:901px){
+  .p-work #lab .llib{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:clamp(34px,4vw,60px)!important;columns:auto!important}
+  .p-work #lab .llib>.ldoc{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:clamp(24px,3.6vw,56px)!important;align-items:center!important;width:auto!important;max-width:none!important;margin:0!important;grid-column:auto!important;grid-row:auto!important;break-inside:avoid}
+  .p-work #lab .llib>.ldoc:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important}
+  .p-work #lab .llib>.ldoc:nth-child(even) .lmedia{order:2}
+  .p-work #lab .llib>.ldoc .lmedia{width:100%!important;max-width:none!important;margin:0!important;aspect-ratio:16/10;height:auto!important;min-height:0!important;grid-column:auto!important;grid-row:auto!important}
+  .p-work #lab .llib>.ldoc .lbody{background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:30em!important;position:static!important;transform:none!important;grid-column:auto!important;grid-row:auto!important;align-self:center!important}
+  .p-work #lab .lbody h3{font-size:clamp(26px,2.5vw,34px)!important;line-height:1.08!important;letter-spacing:-.02em!important;margin:6px 0 12px!important}
+  .p-work #lab .lbody p:not(.tags):not(.lstat){font-size:17px!important;line-height:1.55!important}
+  .p-work #lab .lbody .rlink{margin-top:16px!important}
+}
+.p-work #lab .llib>.ldoc:nth-child(n) .lmedia:has(>img){background:#fff!important;padding:12px!important;border:10px solid #16130F!important;outline:0!important;box-shadow:var(--frame)}
+.p-work #lab .llib>.ldoc:nth-child(even) .lmedia:has(>img){border-color:#A9824F!important}
+.p-work #lab .llib>.ldoc:nth-child(n) .lmedia:has(>img) .shot{inset:12px!important;width:calc(100% - 24px)!important;height:calc(100% - 24px)!important}

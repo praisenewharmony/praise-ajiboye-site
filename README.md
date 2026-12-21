@@ -187,3 +187,4 @@ The home entrance has no small label above the name (Praise removed "Now on view
 
 - "Off the clock" (books shelf, record crate, lamp) was built on About and removed the same day at Praise's request: she wanted the real book spines and album covers, which cannot be copied. Do not bring it back with drawn covers.
 - Each page's og:url must equal its canonical URL, and twitter:title must equal og:title (eight pages once pointed their preview at the home page). The blog generator keys off blog.html's "Blog | Praise Ajiboye" titles.
+- Work page projects are alternating rows (screenshot one side, text the other). Praise approved this one item from the December polish preview; the other seven (pill buttons, 14px floor, stat cards, phone tweaks, heading notes, cert marks, home rows) are parked on branch claude/polish and are NOT approved.
