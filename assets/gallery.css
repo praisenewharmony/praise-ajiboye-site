@@ -313,30 +313,9 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
 .mos i{position:absolute;display:block;border-radius:12px;background-image:var(--mos);background-repeat:no-repeat;box-shadow:0 18px 26px -14px rgba(40,30,15,.55);animation:mosin .8s cubic-bezier(.2,.8,.2,1) both;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes mosin{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
 .h7me.mosaic:hover .mos i:nth-child(odd){transform:translate(-3px,-4px)}.h7me.mosaic:hover .mos i:nth-child(even){transform:translate(3px,4px)}
-.h7me.mosaic .plq{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;display:block;width:auto!important;max-width:250px;margin:22px auto 0!important;text-align:center}
-.h7row:has(.mosaic)::before{display:none!important}
+@media (min-width:901px){.h7me.mosaic .plq{position:absolute!important;left:auto!important;right:-6%!important;bottom:-7%!important;transform:none!important;width:190px!important;margin:0!important;text-align:left!important;z-index:3}}
+@media (max-width:900px){.h7me.mosaic .plq{margin-top:20px!important}}
 @media (prefers-reduced-motion:reduce){.mos i{animation:none!important;transition:none!important}}
-
-/* ============ Home entrance on wide screens: the name runs across the foot of the collage, projects hung either side ============ */
-@media (min-width:1100px){
-.p-home .hero7{display:block!important;position:relative;padding-top:34px!important;padding-bottom:50px!important;text-align:center}
-.p-home .hero7>.eb{margin:0 0 10px;text-align:left}
-.p-home .h7row{position:absolute!important;left:50%;top:58px;width:26vw!important;max-width:none!important;margin:0!important;transform:translateX(-50%);z-index:1;display:block!important}
-.p-home .h7me .plq,.p-home .h7row::before,.p-home .h7row::after{display:none!important}
-.p-home .hero7 h1{font-size:15.6vw!important;line-height:.82!important;letter-spacing:-.06em!important;white-space:nowrap;position:relative;z-index:3;margin:calc(26vw * 1.094 - 7.2vw) 0 0!important;pointer-events:none}
-.p-home .stamp{left:auto!important;right:-58px!important;top:-26px!important;position:absolute!important;margin:0!important}
-.p-home .h7row .h7c:not(.h7me){display:block!important;position:absolute!important;width:min(15vw,230px)!important;background:#fff!important;padding:6px!important;border:6px solid #16130F;border-radius:0!important;box-shadow:0 22px 28px -16px rgba(40,30,15,.55)!important;height:auto!important;aspect-ratio:auto!important;overflow:visible!important;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.p-home .h7row .h7c:not(.h7me) img{display:block;width:100%;aspect-ratio:4/3;height:auto!important;object-fit:cover;object-position:0 0;border-radius:0!important}
-.p-home .h7row .c1{right:calc(100% + 13vw);top:18px;transform:rotate(-5deg)!important}
-.p-home .h7row .c2{right:calc(100% + 2.5vw);top:150px;transform:rotate(4deg)!important;border-color:#C9A15A!important;width:min(12vw,180px)!important}
-.p-home .h7row .c4{left:calc(100% + 4vw);top:4px;transform:rotate(5deg)!important;border-color:#C9A15A!important}
-.p-home .h7row .c5{left:calc(100% + 14vw);top:150px;transform:rotate(-4deg)!important;width:min(12vw,180px)!important}
-.p-home .h7row a.h7c:hover,.p-home .h7row a.h7c:focus-visible{transform:rotate(0deg) scale(1.06)!important;z-index:4}
-.p-home .h7c[data-cap]::after{display:none!important}
-.p-home .h7tag{margin:34px auto 0!important;max-width:none!important;position:relative;z-index:3}
-.p-home .h7sub{margin:14px auto 0!important;max-width:36em!important}
-.p-home .hero7 .hcta{justify-content:center;margin-top:22px!important}
-}
 
 /* ============ Contact: the ticket gets notches, a barcode and a validity line ============ */
 .contact .cgrid>div{position:relative;padding-bottom:96px!important;border-radius:0!important;-webkit-mask:radial-gradient(circle 12px at 0 62%,transparent 98%,#000) left,radial-gradient(circle 12px at 100% 62%,transparent 98%,#000) right;-webkit-mask-size:51% 100%;-webkit-mask-repeat:no-repeat;mask:radial-gradient(circle 12px at 0 62%,transparent 98%,#000) left,radial-gradient(circle 12px at 100% 62%,transparent 98%,#000) right;mask-size:51% 100%;mask-repeat:no-repeat}
@@ -350,5 +329,3 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
 #trips .pcards .pc img{display:block;width:100%!important;height:auto!important}
 #trips .pcards::-webkit-scrollbar{height:6px}#trips .pcards::-webkit-scrollbar-thumb{background:#C9A15A;border-radius:99px}
 .swipehint{margin:2px 0 26px;font:italic 400 20px/1 var(--serif);color:#6F5226}
-@media (min-width:1100px){.p-home .h7tag,.p-home .h7sub{text-align:center!important}.p-home .hero7 .hcta{display:flex!important;justify-content:center!important}.p-home .hero7>.eb{text-align:center}}
-@media (min-width:1100px){.p-home .hero7>.eb{text-align:left!important}}
