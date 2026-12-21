@@ -236,7 +236,7 @@
 
   // out of office: filter by place, open any postcard large
   var wall=d.querySelector('.pcards');
-  if(wall){var cards=$$('.pc',wall),places=[];cards.forEach(function(c){var p=c.getAttribute('data-place')||'';if(p&&places.indexOf(p)<0)places.push(p)});
+  if(wall&&$$('.pcards').length===1){var cards=$$('.pc',wall),places=[];cards.forEach(function(c){var p=c.getAttribute('data-place')||'';if(p&&places.indexOf(p)<0)places.push(p)});
     if(places.length>1){var bar=d.createElement('div');bar.className='bfilt';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter photos by place');
       ['Everywhere'].concat(places).forEach(function(p,i){var b=d.createElement('button');b.type='button';b.textContent=p;b.setAttribute('aria-pressed',i?'false':'true');
         b.addEventListener('click',function(){[].forEach.call(bar.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cards.forEach(function(c){c.hidden=!(i===0||c.getAttribute('data-place')===p)})});bar.appendChild(b)});

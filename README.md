@@ -44,6 +44,9 @@ floor and a bench. Praise chose this on 20 Dec 2026.
 - Images in cards and on the About photo wall are framed by CSS. Photo captions are
   a place label plus a short, lowercase, text-message-style line. Praise found full-sentence jokes corny; keep them brief. Captions are
   the placards.
+- About's photo section tells a story in four chapters (museums, travelling,
+  sunsets/skylines/streets, cool things). The intro and chapter titles are
+  Praise's own words. New photos go into the chapter they fit.
 - Home opens on the entrance wall (portrait in a frame). Blog is "The reading
   room". Contact is the "Visitor desk" with a guest book form.
 - The four Praise Labs pages keep their own colours on purpose.
