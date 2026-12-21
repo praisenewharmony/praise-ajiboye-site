@@ -115,3 +115,5 @@
 .cs[data-view=problem] .glance dl>dt{border-top:0!important}
 .csviz,.csba{border-top:0!important}
 .ba.a li,.ba.b li{border-left:0!important}
+/* tighter rhythm */
+.csindex{margin:24px 0 clamp(28px,3.4vw,46px)!important}

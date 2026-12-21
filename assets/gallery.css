@@ -460,3 +460,14 @@ html[data-theme=dark] .vq:nth-child(2),html[data-theme=dark] .vq:nth-child(2) p,
 }
 @media (prefers-reduced-motion:reduce){.rv,.rv.rv-x,.rv.rv-s{opacity:1!important;transform:none!important;transition:none!important}.shead.rv::before{opacity:1!important;transform:none!important}.wsplit .w>span{animation:none!important;transform:none!important}.tilt{transform:none!important}.btn:hover,.vq:hover,.chart:hover{transform:none!important}}
 @media print{.rv{opacity:1!important;transform:none!important}.wsplit .w>span{transform:none!important;animation:none!important}}
+
+/* ============ Tighter vertical rhythm: less empty space between and inside sections ============ */
+main>section.sec{padding-top:clamp(38px,4.6vw,68px)!important}
+.sec .shead{margin-bottom:clamp(22px,2.2vw,32px)!important}
+.p-home .hero7{padding-top:clamp(30px,3.6vw,54px)!important;padding-bottom:0!important}
+.h7note{margin-top:clamp(26px,3vw,44px)!important;height:108px}
+main>section.meet7{padding-top:clamp(30px,3.4vw,50px)!important;padding-bottom:clamp(30px,3.4vw,50px)!important}
+main>section.cta7{padding-top:clamp(40px,4.6vw,68px)!important;padding-bottom:clamp(40px,4.6vw,68px)!important}
+.chap{margin-top:clamp(30px,3.4vw,50px)!important;margin-bottom:22px!important}
+.p-contact main>section.contact{padding-top:28px!important;padding-bottom:28px!important}
+@media (max-width:900px){.h7note{height:auto}}
