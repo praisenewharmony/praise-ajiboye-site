@@ -294,14 +294,16 @@
 // the condensed menu: Work also lights up for its sub-pages, Blog for essays
 (function(){var d=document,p=location.pathname.replace(/\/$/,''),g=/^\/(work|case-studies|approach|presentations)(\/|$)/.test(p)?'work':/^\/blog(\/|$)/.test(p)?'blog':'';
   if(!g)return;[].forEach.call(d.querySelectorAll('.links a[data-g="'+g+'"]'),function(a){a.classList.add('on');a.setAttribute('aria-current',p==='/'+g?'page':'true')})})();
-// home portrait as a collage of tiles; the plain image stays in the page for search engines, the admin page and no-script visitors
+// home portrait as a round cameo with a ring of text; the ring's words come from the name card under the portrait, so they stay editable in admin
 (function(){var d=document,me=d.querySelector('.h7me'),img=me&&me.querySelector('img');if(!me||!img||window.__CMS_EDIT)return;
-  var W=460,H=503,Z=1.24,OX=56,OY=92,T=[[34,46,118,96],[0,150,152,132],[22,290,130,84],[40,382,112,112],[160,0,140,92],[160,100,140,196],[160,304,140,199],[308,26,152,110],[308,144,138,128],[308,280,152,124],[308,412,70,64],[386,412,74,84]];
-  var w=d.createElement('span');w.className='mos';w.setAttribute('role','img');w.setAttribute('aria-label',img.alt||'Praise Ajiboye');
-  T.forEach(function(t,i){var el=d.createElement('i');el.style.cssText='left:'+(t[0]/W*100)+'%;top:'+(t[1]/H*100)+'%;width:'+(t[2]/W*100)+'%;height:'+(t[3]/H*100)+'%;background-size:'+(W*Z/t[2]*100)+'% '+(H*Z/t[3]*100)+'%;background-position:'+((t[0]+OX)/(W*Z-t[2])*100)+'% '+((t[1]+OY)/(H*Z-t[3])*100)+'%;animation-delay:'+(120+i*70)+'ms';w.appendChild(el)});
-  function paint(){var u=img.currentSrc||img.src;if(u)w.style.setProperty('--mos','url("'+u.replace(/"/g,'%22')+'")')}
-  paint();img.addEventListener('load',paint);new MutationObserver(paint).observe(img,{attributes:true,attributeFilter:['src','srcset']});
-  me.insertBefore(w,img);me.classList.add('mosaic')})();
+  var plq=me.querySelector('.plq'),parts=[];
+  if(plq){[].forEach.call(plq.childNodes,function(n){var t=(n.textContent||'').trim();if(t)t.split(/\.\s+|\.$/).forEach(function(x){x=x.trim();if(x)parts.push(x)})})}
+  if(!parts.length)parts=[img.alt||'Praise Ajiboye'];
+  var txt=parts.join('  \u2726  ')+'  \u2726  ',NS='http://www.w3.org/2000/svg';
+  var s=d.createElementNS(NS,'svg');s.setAttribute('class','cring');s.setAttribute('viewBox','0 0 400 400');s.setAttribute('aria-hidden','true');
+  s.innerHTML='<defs><path id="crp" d="M200 200m-181 0a181 181 0 1 1 362 0a181 181 0 1 1-362 0"/></defs><circle class="crl" cx="200" cy="200" r="166"/><g class="crt"><text><textPath href="#crp" textLength="1128" lengthAdjust="spacing"></textPath></text></g>';
+  s.querySelector('textPath').textContent=txt.toUpperCase();
+  me.appendChild(s);me.classList.add('cameo')})();
 // home name: line up the first letter of each word exactly, whatever font the browser ends up using
 (function(){var d=document,h=d.querySelector('.hero7 h1');if(!h||window.__CMS_EDIT||h.children.length)return;var words=h.textContent.trim().split(/\s+/);if(words.length<2)return;
   h.textContent='';var spans=words.map(function(w,i){var s=d.createElement('span');s.className='h1w';s.textContent=w;if(i)h.appendChild(d.createTextNode(' '));h.appendChild(s);return s});

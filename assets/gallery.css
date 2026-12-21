@@ -535,3 +535,20 @@ html[data-theme=dark] .cam .cbody{fill:#0F0E0C}
 .p-work #lab .llib>.ldoc:nth-child(n) .lmedia:has(>img){background:#fff!important;padding:12px!important;border:10px solid #16130F!important;outline:0!important;box-shadow:var(--frame)}
 .p-work #lab .llib>.ldoc:nth-child(even) .lmedia:has(>img){border-color:#A9824F!important}
 .p-work #lab .llib>.ldoc:nth-child(n) .lmedia:has(>img) .shot{inset:12px!important;width:calc(100% - 24px)!important;height:calc(100% - 24px)!important}
+
+/* Home portrait: round cameo with a turning ring of text (replaces the tile collage; the white wall, name card text and gold seal stay) */
+.h7me.cameo{display:block!important;border:0!important;background:none!important;box-shadow:none!important;padding:0 0 100%!important;height:0!important;overflow:visible!important;animation:none!important;transform:none!important;width:100%}
+.h7me.cameo>img{position:absolute!important;left:10.5%!important;top:10.5%!important;width:79%!important;height:79%!important;aspect-ratio:1!important;object-fit:cover;object-position:50% 12%;border-radius:50%!important;box-shadow:0 30px 40px -22px rgba(40,30,15,.55);animation:cameoin 1s .25s cubic-bezier(.2,.8,.2,1) both}
+.h7me.cameo .cring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.h7me.cameo .crl{fill:none;stroke:var(--gilt,#C9A15A);stroke-width:1.6}
+.h7me.cameo .crt{transform-origin:200px 200px;animation:turn 70s linear infinite}
+.h7me.cameo .crt text{font:600 14.5px var(--body);fill:var(--ink,#16130F)}
+.h7me.cameo:hover .crt{animation-play-state:paused}
+.h7me.cameo .plq{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0);box-shadow:none!important}
+@keyframes cameoin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.h7row:has(.cameo) .stamp{left:0!important;top:0!important;width:15%!important;height:auto!important;aspect-ratio:1}
+.h7row:has(.cameo) .stamp text{display:none}
+.h7row:has(.cameo) .stamp .star{transform-origin:60px 60px;transform:scale(1.9)}
+@media (min-width:901px){.h7row:has(.cameo){width:min(100%,500px)!important}}
+@media (max-width:900px){.h7row:has(.cameo){padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){.h7me.cameo>img,.h7me.cameo .crt{animation:none!important}}
