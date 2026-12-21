@@ -241,3 +241,8 @@ img.cv{object-fit:cover;aspect-ratio:4/3;height:auto}
 .p-blog:not(.p-post) #notebook .shead .hint{display:block;background:#FBFAF7;margin:0 auto!important;padding:10px 40px 34px!important;width:min(620px,100%)!important;max-width:none!important;box-sizing:border-box;flex:none!important;text-align:center!important;font-size:17px!important;color:#3D382F!important;box-shadow:0 34px 50px -24px rgba(0,0,0,.6)}
 .p-blog:not(.p-post) #notebook{padding-top:0!important}
 .rrcredit{position:absolute;right:10px;bottom:8px;margin:0;padding:3px 8px;background:rgba(22,19,15,.72);color:#fff;font:400 11.5px/1.3 "Hanken Grotesk",sans-serif}
+
+/* five essays: the newest hangs large, the rest two by two (four across on wide screens) */
+@media (min-width:901px){.p-blog:not(.p-post) .notebook .ngrid.essays{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (min-width:1300px){.p-blog:not(.p-post) .notebook .ngrid.essays{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.day.ghost li{background:transparent!important;border:1.5px dashed #9A9284!important;border-left:5px solid #C9A15A!important;color:#4A443A}

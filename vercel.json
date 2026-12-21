@@ -45,6 +45,10 @@
       "destination": "/api/page?p=blog"
     },
     {
+      "source": "/blog/why-the-best-it-departments-are-almost-invisible",
+      "destination": "/api/page?p=post-invisible"
+    },
+    {
       "source": "/blog/just-because-you-can-build-it",
       "destination": "/api/page?p=post-build"
     },
