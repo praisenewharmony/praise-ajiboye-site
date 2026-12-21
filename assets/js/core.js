@@ -105,7 +105,7 @@
     function loadAll(){if(loaded||!window.fetch||!window.DOMParser)return;loaded=true;
       var seen={},here=location.pathname.replace(/\/$/,'')||'/',urls=[];
       $$('.links a[href], .foot .fcol a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.indexOf('.')>-1||h.indexOf('#')>-1)return;h=h.replace(/\/$/,'')||'/';if(h===here||seen[h])return;seen[h]=1;urls.push(h)});
-      ['/work/nexus-ai','/work/governai','/work/pulse','/work/cio-lens','/blog/just-because-you-can-build-it','/blog/why-people-hate-cybersecurity','/blog/on-the-other-end-of-the-phone','/blog/the-dangerous-comfort-of-thinking-were-secure','/blog/why-the-best-it-departments-are-almost-invisible'].forEach(function(h){if(h!==here&&!seen[h]){seen[h]=1;urls.push(h)}});
+      ['/work/nexus-ai','/work/governai','/work/pulse','/work/cio-lens','/blog/just-because-you-can-build-it','/blog/why-people-hate-cybersecurity','/blog/on-the-other-end-of-the-phone','/blog/the-dangerous-comfort-of-thinking-were-secure','/blog/why-the-best-it-departments-are-almost-invisible','/blog/when-the-internet-forgot-where-to-go'].forEach(function(h){if(h!==here&&!seen[h]){seen[h]=1;urls.push(h)}});
       urls.forEach(function(u){fetch(u,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(t){if(!t)return;var doc=new DOMParser().parseFromString(t,'text/html'),Q=function(s,r){return [].slice.call((r||doc).querySelectorAll(s))},name=(doc.title||'').split('|')[0].trim()||u.slice(1);
         function at(el){var n=el;while(n&&n.nodeType===1&&!n.id)n=n.parentNode;return u+(n&&n.id?'#'+n.id:'')}
         far(name,'Page','',u);

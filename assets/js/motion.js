@@ -16,11 +16,45 @@
   var bar=$('#prog'),tick=false;
   function prog(){var hgt=root.scrollHeight-innerHeight;bar.style.width=(hgt>0?Math.min(100,scrollY/hgt*100):0)+'%';tick=false}
   if(bar){addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});prog()}
-  // reveal
-  if(!reduce&&'IntersectionObserver' in window){
-    var els=d.querySelectorAll('.shead,.bento>*,.vq,.nb,.jr,.aw,.ov .tile');
-    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
-    els.forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rv');io.observe(e)}});
+  // ---------- motion on every page (off for reduced motion and in the admin editor) ----------
+  if(!reduce&&!window.__CMS_EDIT){
+    var vh=function(){return innerHeight};
+    // 1. reveal as you scroll: headings, then the blocks inside each section, a beat apart
+    var SEL='.shead,.chart,.scale>li,.ldoc,.vq,.nb,.bento>*,.jr,.aw,.tile,.cs,.csindex>*,.acard,.agroup,.rdoc,.rmedia,.rz-job,.rz-sk,.rzstats>li,.cert,.lc,.traits>li,.facts>li,.mottos>li,.meetl,.meetr,.fig,.eph,.pull,.ebody>h2,.cform,.cgrid>*,.kk,.chap,.tlede,.apnums>*,.apfind,.lp-sec,.lp-card,.cta7>*,.fgrid>*,.known7,.h7note,.nf>*';
+    var pend=[];
+    [].forEach.call(d.querySelectorAll(SEL),function(e){
+      if(e.closest('.rv,.nav,.mnav,.pal,[hidden]'))return;                       // one reveal per branch
+      var par=e.parentElement;if(par&&par.scrollWidth>par.clientWidth+8)return;    // leave swipe rows alone
+      var r=e.getBoundingClientRect();if(r.top<vh()*.92||(!r.width&&!r.height))return; // already on screen, or not laid out
+      var sib=par?[].indexOf.call(par.children,e):0;
+      e.style.setProperty('--rd',Math.min(sib,5)*70+'ms');
+      e.classList.add('rv');
+      if(e.matches('.pull,.meetl,.tlede'))e.classList.add('rv-x');
+      else if(e.matches('.fig,.eph,.rmedia,.cform'))e.classList.add('rv-s');
+      pend.push(e)});
+    var rt=false;
+    function show(){rt=false;var h=vh();pend=pend.filter(function(e){if(e.getBoundingClientRect().top<h*.94){e.classList.add('in');return false}return true})}
+    function ask(){if(!rt){rt=true;requestAnimationFrame(show)}}
+    if(pend.length){addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);
+      d.addEventListener('click',function(){setTimeout(ask,60)});ask();
+      addEventListener('beforeprint',function(){pend.forEach(function(e){e.classList.add('in')});pend=[]})}
+    // 2. page titles rise word by word (the home name has its own entrance)
+    var h1=d.querySelector('main h1');
+    if(h1&&!d.body.classList.contains('p-home')&&!h1.closest('.rv')){
+      var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3){var parts=c.nodeValue.split(/(\s+)/),f=d.createDocumentFragment();
+          parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(d.createTextNode(p));return}
+            var w=d.createElement('span');w.className='w';var s=d.createElement('span');s.style.setProperty('--wi',i++);s.textContent=p;w.appendChild(s);f.appendChild(w)});
+          n.replaceChild(f,c)}
+        else if(c.nodeType===1&&!c.classList.contains('w'))walk(c)})})(h1);
+      h1.classList.add('wsplit')}
+    // 3. frames lean toward the pointer
+    if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+      [].forEach.call(d.querySelectorAll('.lmedia,.eframe,.rmedia,.b-photo'),function(el){
+        if(!el.querySelector('img'))return;el.classList.add('tilt');
+        el.addEventListener('pointermove',function(ev){var r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+          el.style.setProperty('--ty',(x*7).toFixed(2)+'deg');el.style.setProperty('--tx',(-y*6).toFixed(2)+'deg')});
+        el.addEventListener('pointerleave',function(){el.style.setProperty('--ty','0deg');el.style.setProperty('--tx','0deg')})})}
   }
   // personalised link: ?company=Name
   try{var c=new URLSearchParams(location.search).get('company');

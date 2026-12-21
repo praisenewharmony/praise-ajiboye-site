@@ -232,3 +232,5 @@
 @media (prefers-reduced-motion:no-preference){
   .gv-bar i,.ci-mini i,.lp-bench i{transition:width .25s ease}
 }
+
+.lp-note{border-left:0!important}

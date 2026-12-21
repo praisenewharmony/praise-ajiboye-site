@@ -246,3 +246,13 @@ img.cv{object-fit:cover;aspect-ratio:4/3;height:auto}
 @media (min-width:901px){.p-blog:not(.p-post) .notebook .ngrid.essays{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (min-width:1300px){.p-blog:not(.p-post) .notebook .ngrid.essays{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .day.ghost li{background:transparent!important;border:1.5px dashed #9A9284!important;border-left:5px solid #C9A15A!important;color:#4A443A}
+
+/* six essays: the newest hangs large, then a row of three and a row of two */
+@media (min-width:1100px){.p-blog:not(.p-post) .notebook .ngrid.essays{grid-template-columns:repeat(6,minmax(0,1fr))!important}.p-blog:not(.p-post) .notebook .ngrid.essays>.ess:not(:first-child){grid-column:span 2}.p-blog:not(.p-post) .notebook .ngrid.essays>.ess:nth-child(n+5){grid-column:span 3}}
+
+/* no accent stripes: figures, quotes and lists stand on their own surfaces */
+.pull{border-left:0!important;padding-left:0!important}
+.fig{border-top:0!important}
+.ebody>h2::before{display:none!important}
+.day li,.path li,.path li.side,.day.ghost li{border-left:0!important}
+.arm.good,.arm.bad{border-top:0!important}

@@ -108,3 +108,10 @@
 /* figures keep their own proportions on every screen */
 .p-case-studies .shot{margin-left:0;margin-right:0}
 .p-case-studies .shot img,.p-case-studies .stage img{display:block;width:100%!important;max-width:100%;height:auto!important}
+
+/* no accent stripes */
+.csbig b{border-bottom:0!important}
+.p-case-studies .chips span,.p-case-studies .chips span:first-child{border-left:0!important}
+.cs[data-view=problem] .glance dl>dt{border-top:0!important}
+.csviz,.csba{border-top:0!important}
+.ba.a li,.ba.b li{border-left:0!important}

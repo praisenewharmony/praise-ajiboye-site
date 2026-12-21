@@ -49,6 +49,10 @@
       "destination": "/api/page?p=post-invisible"
     },
     {
+      "source": "/blog/when-the-internet-forgot-where-to-go",
+      "destination": "/api/page?p=post-internet"
+    },
+    {
       "source": "/blog/just-because-you-can-build-it",
       "destination": "/api/page?p=post-build"
     },

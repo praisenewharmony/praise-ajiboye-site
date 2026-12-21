@@ -107,3 +107,7 @@
 @media (min-width:641px){.apchip{font-size:17.5px;padding:13px 20px}}
 @media (max-width:640px){.apbox{height:500px}}
 @media (min-width:641px) and (max-width:1100px){.apbox{height:660px}}
+
+/* no accent stripes */
+.apnums b{border-bottom:0!important}
+.apfind{border-top:0!important}

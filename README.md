@@ -175,3 +175,7 @@ The home entrance has no small label above the name (Praise removed "Now on view
 - Testimonials are set in the sans. A role and company line (`small.vt`) shows when a title is saved in Admin, Testimonials. Never invent titles.
 - The progress line is moved into `#nav` by `site.js` (`.prog.innav`) so it always sits on the header's bottom edge.
 - The portrait collage crops in (`Z`, `OX`, `OY` in `site.js`) so the top row shows her, not backdrop.
+
+- Sixth essay: "When the Internet Forgot Where to Go" (`pages/post-internet.html`, December 21, 2026, date and category chosen by Claude pending Praise). Header image is her upload (`img/blog/internet-hero.jpg`), no credit given. The 1,100 of 4,306 figure is from Cloudflare's incident post.
+- No accent stripes or rails anywhere (the rule under the home header, coloured top or left edges on cards, quotes, figures and lists). Praise was told they read as AI-made; do not add them back.
+- Motion on every page lives in `assets/js/motion.js`: scroll reveals (`.rv`), page titles rising word by word (`.wsplit`), frames that lean toward the pointer (`.tilt`), hover lifts. All of it is off for reduced motion and in the admin editor. The scroll tuck effect stays removed.
