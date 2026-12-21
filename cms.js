@@ -146,7 +146,7 @@
   // editor (owner only)
   // =====================================================================
   function script(src) { return new Promise(function (ok, no) { var s = d.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; d.head.appendChild(s); }); }
-  script('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2').then(function () {
+  script('/assets/js/vendor/supabase.js').then(function () {
     var sb = window.supabase.createClient(SB_URL, SB_KEY);
     return sb.auth.getSession().then(function (r) {
       if (!r.data.session) { location.href = '/admin'; return; }

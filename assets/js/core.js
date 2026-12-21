@@ -28,7 +28,7 @@
   (function(){var f=$('#cform');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var n=f.name.value.trim(),c=f.company.value.trim(),m=f.msg.value.trim(),note=$('#cfn');
     if(!n||!m){note.textContent='Please add your name and a message.';(n?f.msg:f.name).focus();return}
     var s='Message from '+n+(c?' ('+c+')':'')+' via praiseajiboye.com';
-    location.href='mailto:praisepajiboye@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(m+'\n\n'+n+(c?'\n'+c:''));
+    location.href='mailto:'+['praisepajiboye','gmail.com'].join('@')+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(m+'\n\n'+n+(c?'\n'+c:''));
     note.textContent='Your email app should now be open with the message ready to send.'})})();
 
   // 2-minute view

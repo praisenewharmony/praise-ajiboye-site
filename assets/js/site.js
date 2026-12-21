@@ -99,7 +99,7 @@
     var W3KEY='e9d502bd-199c-4355-94ee-c23a5e9de424';
     var mail=fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3KEY,name:n,email:em,company:co||'Not given',message:m,subject:'New message from '+n+' via praiseajiboye.com',from_name:'praiseajiboye.com',replyto:em,botcheck:''})}).then(function(r){return r.json().then(function(d){return r.ok&&d&&d.success===true})}).catch(function(){return false});
     Promise.all([mail,keep]).then(function(ok){if(!ok[0]&&!ok[1])throw new Error('send');f.reset();say('Thank you. Your message is sent, and I will reply by email.','ok');try{d.dispatchEvent(new Event('pa:sent'))}catch(e){}})
-      .catch(function(){say('That did not send. Please email praisepajiboye@gmail.com instead.','bad')})
+      .catch(function(){say('That did not send. Please email '+['praisepajiboye','gmail.com'].join('@')+' instead.','bad')})
       .then(function(){if(btn)btn.disabled=false})},true);
 })();
 (function(){

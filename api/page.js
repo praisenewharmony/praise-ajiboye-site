@@ -41,6 +41,11 @@ function render(html, c, edit) {
   }
   return html;
 }
+// Writes email addresses as character codes outside <script> blocks. Browsers show and link them as normal; simple address harvesters do not match them.
+const ents = (t) => t.split('').map((ch) => '&#' + ch.charCodeAt(0) + ';').join('');
+function cloak(html) {
+  return html.split(/(<script\b[\s\S]*?<\/script>)/i).map((part, i) => (i % 2 ? part : part.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, ents))).join('');
+}
 module.exports = async (req, res) => {
   let html;
   const q = req.query || {};
@@ -50,8 +55,10 @@ module.exports = async (req, res) => {
   try { html = base(pg); } catch (e) { res.status(500).send('Site is temporarily unavailable.'); return; }
   let out = html;
   try { out = render(html, await getContent(), edit); } catch (e) { out = html; }
+  if (!edit) { try { out = cloak(out); } catch (e) { /* serve as is */ } }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', edit ? 'no-store' : 'public, max-age=0, must-revalidate');
   res.status(200).send(out);
 };
 module.exports.render = render;
+module.exports.cloak = cloak;
