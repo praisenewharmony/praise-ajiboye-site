@@ -180,3 +180,4 @@ The home entrance has no small label above the name (Praise removed "Now on view
 - No accent stripes or rails anywhere (the rule under the home header, coloured top or left edges on cards, quotes, figures and lists). Praise was told they read as AI-made; do not add them back.
 - Motion on every page lives in `assets/js/motion.js`: scroll reveals (`.rv`), page titles rising word by word (`.wsplit`), frames that lean toward the pointer (`.tilt`), hover lifts. All of it is off for reduced motion and in the admin editor. The scroll tuck effect stays removed.
 - Vertical rhythm was tightened site-wide (section top padding, heading gaps, hero, closing block, essay header). The block is at the end of gallery.css; keep new sections on the same scale.
+- Work sub-menu (`.subnav`) is labelled "Explore my work", sticks under the header, and each of the four work pages ends with a `.morework` row linking to the others.

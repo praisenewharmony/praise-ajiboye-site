@@ -20,7 +20,7 @@
   if(!reduce&&!window.__CMS_EDIT){
     var vh=function(){return innerHeight};
     // 1. reveal as you scroll: headings, then the blocks inside each section, a beat apart
-    var SEL='.shead,.chart,.scale>li,.ldoc,.vq,.nb,.bento>*,.jr,.aw,.tile,.cs,.csindex>*,.acard,.agroup,.rdoc,.rmedia,.rz-job,.rz-sk,.rzstats>li,.cert,.lc,.traits>li,.facts>li,.mottos>li,.meetl,.meetr,.fig,.eph,.pull,.ebody>h2,.cform,.cgrid>*,.kk,.chap,.tlede,.apnums>*,.apfind,.lp-sec,.lp-card,.cta7>*,.fgrid>*,.known7,.h7note,.nf>*';
+    var SEL='.shead,.chart,.scale>li,.ldoc,.vq,.nb,.bento>*,.jr,.aw,.tile,.cs,.csindex>*,.acard,.agroup,.rdoc,.rmedia,.rz-job,.rz-sk,.rzstats>li,.cert,.lc,.traits>li,.facts>li,.mottos>li,.meetl,.meetr,.fig,.eph,.pull,.ebody>h2,.cform,.cgrid>*,.kk,.chap,.tlede,.apnums>*,.apfind,.lp-sec,.lp-card,.cta7>*,.fgrid>*,.known7,.h7note,.nf>*,.morework .mw,.morework h2';
     var pend=[];
     [].forEach.call(d.querySelectorAll(SEL),function(e){
       if(e.closest('.rv,.nav,.mnav,.pal,[hidden]'))return;                       // one reveal per branch
