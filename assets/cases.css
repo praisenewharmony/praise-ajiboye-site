@@ -105,3 +105,6 @@
 
 .cs.collapsed :is(.cstabs,.csnext,.csgrid,.cspager){display:none!important}
 .p-case-studies .cstoggle{border-radius:99px!important}
+/* figures keep their own proportions on every screen */
+.p-case-studies .shot{margin-left:0;margin-right:0}
+.p-case-studies .shot img,.p-case-studies .stage img{display:block;width:100%!important;max-width:100%;height:auto!important}
