@@ -145,3 +145,6 @@ contact form, send one real test message from a normal browser.
 
 ### Home page entrance (December 2026)
 The home hero is a painted feature wall (deep green `#1F3D36`) that lights up on load, with the portrait in a gilt frame and four project frames hung around it on desktop. A "Special exhibition: Praise Labs" wall (`.labwall`, copied from the Work page) sits before the screens gallery. All rules are in the "Home, turned up" block at the end of `assets/gallery.css`; the pointer light is the last block in `assets/js/site.js`. To go back to the plain wall, delete that CSS block. To drop the Labs wall from Home, delete `<section id="labs">` in `pages/index.html`.
+
+### Blog essays (December 2026)
+The Blog page lists four illustrated essays. Each has its own page: `pages/post-build.html`, `post-security.html`, `post-phone.html`, `post-comfort.html`, served at `/blog/<slug>` (see `vercel.json` and the allowlist in `api/page.js`). Styles are in `assets/essay.css`, interactions in `assets/js/essay.js`. The essay text is Praise's own and must stay word for word. Figures are illustrations of ideas in the text: never add numbers or charts that look like measured data. Cover art is drawn in SVG inside the page. Posts added in the admin page still appear on `/blog` as plain text posts next to the essays (`cms.js` keeps the built-in essay cards).

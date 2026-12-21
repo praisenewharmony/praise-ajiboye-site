@@ -118,7 +118,8 @@
     if (links.resume && /^https:\/\//.test(links.resume)) each(d.querySelectorAll('a[href$="resume.pdf"]'), function (a) { a.href = links.resume; });
     var ng = d.querySelector('#notebook .ngrid');
     if (ng && Array.isArray(content.notebook)) {
-      ng.innerHTML = content.notebook.map(function (n) { return '<article class="nb" id="note-' + esc(n.id) + '"><p class="nk">' + esc(n.category) + '</p><h3>' + esc(n.title) + '</h3>' + paras(n.body) + '</article>'; }).join('');
+      var built = {}; [].forEach.call(ng.querySelectorAll('.nb.ess'), function (el) { built[el.id] = el.outerHTML; });
+      ng.innerHTML = content.notebook.map(function (n) { if (built['note-' + n.id]) return built['note-' + n.id]; return '<article class="nb" id="note-' + esc(n.id) + '"><p class="nk">' + esc(n.category) + '</p><h3>' + esc(n.title) + '</h3>' + paras(n.body) + '</article>'; }).join('');
     }
     var vg = d.querySelector('#voices .vgrid');
     if (vg && Array.isArray(content.testimonials)) {

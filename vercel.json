@@ -45,6 +45,22 @@
       "destination": "/api/page?p=blog"
     },
     {
+      "source": "/blog/just-because-you-can-build-it",
+      "destination": "/api/page?p=post-build"
+    },
+    {
+      "source": "/blog/why-people-hate-cybersecurity",
+      "destination": "/api/page?p=post-security"
+    },
+    {
+      "source": "/blog/on-the-other-end-of-the-phone",
+      "destination": "/api/page?p=post-phone"
+    },
+    {
+      "source": "/blog/the-dangerous-comfort-of-thinking-were-secure",
+      "destination": "/api/page?p=post-comfort"
+    },
+    {
       "source": "/presentations",
       "destination": "/api/page?p=presentations"
     },
