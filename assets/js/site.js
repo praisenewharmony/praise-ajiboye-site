@@ -310,6 +310,9 @@
 // home name: line up the first letter of each word exactly, whatever font the browser ends up using
 (function(){var d=document,h=d.querySelector('.hero7 h1');if(!h||window.__CMS_EDIT||h.children.length)return;var words=h.textContent.trim().split(/\s+/);if(words.length<2)return;
   h.textContent='';var spans=words.map(function(w,i){var s=d.createElement('span');s.className='h1w';s.textContent=w;if(i)h.appendChild(d.createTextNode(' '));h.appendChild(s);return s});
-  function fit(){try{var cs=getComputedStyle(h),fs=parseFloat(cs.fontSize),c=d.createElement('canvas').getContext('2d');c.font=cs.fontStyle+' '+cs.fontWeight+' '+fs+'px '+cs.fontFamily;
-    spans.forEach(function(s){var m=c.measureText(s.textContent.charAt(0)),bear=-(m.actualBoundingBoxLeft||0);s.style.marginLeft=(-bear/fs).toFixed(4)+'em'})}catch(e){}}
+  // where the ink of a letter really starts, read from a drawn copy (works the same in every browser)
+  function inkLeft(ch,cs){var S=400,X=100,Wd=420,Hd=520,cv=d.createElement('canvas');cv.width=Wd;cv.height=Hd;var c=cv.getContext('2d');c.font=cs.fontStyle+' '+cs.fontWeight+' '+S+'px '+cs.fontFamily;c.textBaseline='alphabetic';c.fillStyle='#000';c.fillText(ch,X,420);
+    var m=c.measureText(ch);if(m.actualBoundingBoxLeft)return -m.actualBoundingBoxLeft/S;
+    var px=c.getImageData(0,0,Wd,Hd).data;for(var x=0;x<Wd;x++)for(var y=0;y<Hd;y++)if(px[(y*Wd+x)*4+3]>120)return (x-X)/S;return 0}
+  function fit(){try{var cs=getComputedStyle(h);spans.forEach(function(s){s.style.marginLeft=(-inkLeft(s.textContent.charAt(0),cs)).toFixed(4)+'em'})}catch(e){}}
   fit();if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);addEventListener('load',fit)})();
