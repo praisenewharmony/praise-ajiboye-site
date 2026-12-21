@@ -69,3 +69,41 @@
   .apnums{gap:14px 26px}.apnums span{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.p-approach *{animation:none!important;transition:none!important}.p-approach #stack .tags span{opacity:1!important;transform:none!important}}
+
+/* ===== play: the wheel ===== */
+.applayrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,60px);align-items:center;margin:8px 0 44px;padding:clamp(20px,3vw,40px);background:#16130F;color:#FBFAF7}
+.apwheelwrap{position:relative;width:min(100%,420px);aspect-ratio:1;justify-self:center}
+.apwheel{position:absolute;inset:0;border-radius:50%;border:8px solid var(--gilt);background:conic-gradient(#FBFAF7 0 60deg,#C9A15A 60deg 120deg,#EFE9DD 120deg 180deg,#8E6C3A 180deg 240deg,#FBFAF7 240deg 300deg,#C9A15A 300deg 360deg);transition:transform 4.2s cubic-bezier(.12,.72,.1,1);box-shadow:0 0 0 3px #16130F,0 0 0 5px rgba(201,161,90,.5)}
+.apwheel span{position:absolute;left:50%;top:50%;width:50%;height:0;transform-origin:0 0;font:500 clamp(12px,1.25vw,15.5px)/1 var(--body);color:#16130F;text-align:right;white-space:nowrap}
+.apwheel span b{display:inline-block;transform:translateY(-50%);padding-right:16px;font-weight:600}
+.appin{position:absolute;left:50%;top:-14px;width:0;height:0;margin-left:-14px;border:14px solid transparent;border-top:26px solid #FBFAF7;z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.apspin{position:absolute;left:50%;top:50%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid var(--gilt);background:#16130F;color:#FBFAF7;font:400 clamp(20px,2.2vw,28px)/1 var(--serif);font-style:italic;cursor:pointer;z-index:3;transition:transform .2s}
+.apspin:hover{transform:translate(-50%,-50%) scale(1.06)}.apspin:active{transform:translate(-50%,-50%) scale(.95)}
+.apspin:focus-visible,.appit button:focus-visible,.apchip:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
+.apland .k{margin:0 0 10px;font:400 26px/1.1 var(--serif);color:var(--gilt)}
+.apland h3{margin:0 0 10px!important;font:400 clamp(38px,4.6vw,64px)/1 var(--serif)!important;color:#FBFAF7!important;letter-spacing:0!important}
+.apland p.t{margin:0 0 16px;font-size:18px;line-height:1.45;max-width:30em;opacity:.92}
+.apland .tg{display:flex;flex-wrap:wrap;gap:7px}
+.apland .tg span{background:rgba(251,250,247,.12);border:1px solid rgba(251,250,247,.35);border-radius:99px;padding:7px 12px;font:500 13.5px/1 var(--body);animation:apin .4s both}
+.apland>*{animation:apin .5s both}
+/* ===== things that move: the toolbox ===== */
+.appit{margin:0 0 44px}
+.appithead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px;margin-bottom:14px}
+.appithead h3{margin:0!important;font:400 clamp(30px,3.4vw,44px)/1.05 var(--serif)!important;letter-spacing:0!important}
+.appithead p{margin:4px 0 0;font-size:16px;color:#3D382F}
+.appitbtn{display:flex;flex-wrap:wrap;gap:8px}
+.appitbtn button{font:500 14.5px/1 var(--body);padding:11px 16px;border:1.5px solid #16130F;border-radius:99px;background:transparent;color:#16130F;cursor:pointer}
+.appitbtn button:hover{background:#16130F;color:#FBFAF7}
+.apbox{position:relative;height:440px;background:#FBFAF7;border:10px solid #16130F;border-top:0;overflow:hidden;box-shadow:0 26px 40px -26px rgba(40,30,15,.6);background-image:repeating-linear-gradient(90deg,rgba(90,60,25,.05) 0 2px,transparent 2px 120px)}
+.apchip{position:absolute;left:0;top:0;white-space:nowrap;font:500 14.5px/1 var(--body);padding:10px 15px;border-radius:99px;border:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;box-shadow:0 3px 6px -2px rgba(40,30,15,.4)}
+.apchip:active{cursor:grabbing}
+.apchip.k0{background:#16130F;color:#FBFAF7}.apchip.k1{background:#C9A15A;color:#16130F}.apchip.k2{background:#EFE9DD;color:#16130F;box-shadow:inset 0 0 0 1.5px #16130F}.apchip.k3{background:#8E6C3A;color:#FBFAF7}.apchip.k4{background:#fff;color:#16130F;box-shadow:inset 0 0 0 1.5px #C9A15A,0 3px 6px -2px rgba(40,30,15,.4)}.apchip.k5{background:#3D382F;color:#F3E7CF}
+.apsay{margin:12px 0 0;min-height:1.5em;font:italic 400 22px/1.2 var(--serif);color:#16130F}
+.apbox.still{height:auto;padding:18px;display:flex;flex-wrap:wrap;gap:8px;border-top:10px solid #16130F}
+.apbox.still .apchip{position:static;cursor:default}
+@media (max-width:900px){.applayrow{grid-template-columns:minmax(0,1fr)}.apland{min-height:250px}}
+@media (max-width:640px){.apbox{height:620px;border-width:8px}.apchip{font-size:13px;padding:8px 12px}.apwheel span{font-size:11.5px}.apwheel span b{padding-right:10px}}
+@media (prefers-reduced-motion:reduce){.apwheel{transition:none!important}}
+@media (min-width:641px){.apchip{font-size:17.5px;padding:13px 20px}}
+@media (max-width:640px){.apbox{height:500px}}
+@media (min-width:641px) and (max-width:1100px){.apbox{height:660px}}
