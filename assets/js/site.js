@@ -315,6 +315,8 @@
     var m=c.measureText(ch);if(m.actualBoundingBoxLeft)return -m.actualBoundingBoxLeft/S;
     var px=c.getImageData(0,0,Wd,Hd).data;for(var x=0;x<Wd;x++)for(var y=0;y<Hd;y++)if(px[(y*Wd+x)*4+3]>120)return (x-X)/S;return 0}
   var hero=h.parentNode,others=[].slice.call(hero.querySelectorAll(':scope > .eb, :scope > .h7tag, :scope > .h7sub'));
+  // the tagline: one sentence per line
+  var tg=hero.querySelector(':scope > .h7tag');if(tg&&!tg.children.length){var parts=tg.textContent.trim().match(/[^.!?]+[.!?]+/g);if(parts&&parts.length>1){tg.textContent='';parts.forEach(function(x){var s=d.createElement('span');s.className='tl';s.textContent=x.trim();tg.appendChild(s)})}}
   function fit(){try{var cs=getComputedStyle(h);spans.forEach(function(s){s.style.marginLeft=(-inkLeft(s.textContent.charAt(0),cs)).toFixed(4)+'em'});
     others.forEach(function(el){var t=el.textContent.trim();if(t)el.style.textIndent=(-inkLeft(t.charAt(0),getComputedStyle(el))).toFixed(4)+'em'})}catch(e){}}
   fit();if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);addEventListener('load',fit)})();

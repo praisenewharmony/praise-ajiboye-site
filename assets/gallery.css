@@ -344,3 +344,22 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
 /* Home entrance: every line on the left starts on the same vertical line, buttons included */
 .p-home .hero7 .hcta{left:0!important;right:auto!important;justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;transform:none!important}
 .p-home .hero7>.eb,.p-home .hero7 h1,.p-home .hero7 .h7tag,.p-home .hero7 .h7sub{margin-left:0!important;padding-left:0!important}
+
+
+/* ============ Home entrance, composed: one left edge, name on one line on wide screens, a sentence per line, an even rhythm ============ */
+.p-home .hero7{--rh:clamp(18px,1.7vw,26px);align-items:center!important;padding-top:clamp(48px,6vw,96px)!important;padding-bottom:clamp(40px,5vw,80px)!important}
+.p-home .hero7 h1{font-size:clamp(56px,6.4vw,104px)!important;line-height:1!important;letter-spacing:-.04em!important;font-weight:500!important;margin:0!important;padding:0 0 .08em!important;text-wrap:nowrap}
+.p-home .hero7 .h7tag{margin:var(--rh) 0 0!important;font-size:clamp(24px,2.5vw,38px)!important;line-height:1.14!important;max-width:none!important}
+.p-home .hero7 .h7tag .tl{display:block;white-space:nowrap}
+.p-home .hero7 .h7sub{margin:var(--rh) 0 0!important;font-size:clamp(17px,1.25vw,19.5px)!important;line-height:1.55!important;max-width:31em!important}
+.p-home .hero7 .hcta{margin-top:calc(var(--rh) * 1.4)!important}
+@media (min-width:901px){
+  .p-home .hero7{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}
+  .p-home .hero7 h1{white-space:nowrap}
+}
+@media (max-width:900px){
+  .p-home .hero7{padding-top:44px!important}
+  .p-home .hero7 h1{font-size:clamp(56px,16.5vw,92px)!important;line-height:.98!important;white-space:normal;text-wrap:wrap}
+  .p-home .hero7 h1 .h1w{display:block}
+  .p-home .hero7 .h7tag{font-size:clamp(23px,7vw,34px)!important}
+}
