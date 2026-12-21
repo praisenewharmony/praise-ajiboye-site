@@ -181,3 +181,6 @@ The home entrance has no small label above the name (Praise removed "Now on view
 - Motion on every page lives in `assets/js/motion.js`: scroll reveals (`.rv`), page titles rising word by word (`.wsplit`), frames that lean toward the pointer (`.tilt`), hover lifts. All of it is off for reduced motion and in the admin editor. The scroll tuck effect stays removed.
 - Vertical rhythm was tightened site-wide (section top padding, heading gaps, hero, closing block, essay header). The block is at the end of gallery.css; keep new sections on the same scale.
 - Work sub-menu (`.subnav`) is labelled "Explore my work", sticks under the header, and each of the four work pages ends with a `.morework` row linking to the others.
+- Testimonials carry where and when each person worked with Praise (her words): MedAssist, June to December 2024; SUNY Brockport, 2019; Spear, 2023.
+- `admin.html` line with `DEF_NOTES` also defines `DEF_T` and `SECS` on the same statement. When replacing the notes, keep both (they were lost once and the admin page stopped loading).
+- A small camera (`.cam`) sits on the home bench and flashes on hover or tap. `og.png` now shows the collage; pages reference `og.png?v=3`.

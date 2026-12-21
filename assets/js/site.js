@@ -315,3 +315,6 @@
   function fit(){try{var cs=getComputedStyle(h);spans.forEach(function(s){s.style.marginLeft=(-inkLeft(s.textContent.charAt(0),cs)).toFixed(4)+'em'});
     others.forEach(function(el){var t=el.textContent.trim();if(t)el.style.textIndent=(-inkLeft(t.charAt(0),getComputedStyle(el))).toFixed(4)+'em'})}catch(e){}}
   fit();if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);addEventListener('load',fit)})();
+
+// the camera on the bench takes a picture when tapped
+(function(){var c=document.querySelector('.cam');if(!c)return;c.addEventListener('click',function(){c.classList.remove('snap');void c.offsetWidth;c.classList.add('snap');setTimeout(function(){c.classList.remove('snap')},700)})})();

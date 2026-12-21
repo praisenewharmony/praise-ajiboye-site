@@ -497,3 +497,15 @@ html[data-theme=dark] .subnav a.on{background:var(--ink);color:var(--bg);border-
 @media print{.morework{display:none}}
 .morework h2{font:italic 400 clamp(32px,3.6vw,50px)/1.05 var(--serif)!important;letter-spacing:0!important}
 @media (max-width:700px){.subnav{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent);padding-right:44px!important}}
+
+/* a camera left on the bench; it flashes when you hover or tap it */
+.cam{position:absolute;left:calc(clamp(16px,10vw,150px) + min(380px,40vw) * .58);top:-9px;width:64px;height:46px;transform:rotate(-3deg);transform-origin:50% 100%;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:2}
+.cam svg{display:block;overflow:visible}
+.cam .cbody{fill:#2A2620}.cam .cband{fill:#C9A15A}.cam .cring{fill:#16130F;stroke:#C9A15A;stroke-width:2}.cam .clens{fill:#3A4A5E}.cam .cglint{fill:#fff;opacity:.85}.cam .cflash{fill:#F4EEDF}.cam .cbtn{fill:#C9A15A}.cam .cstrap{stroke:#6B4A22}
+.cam .cpop{position:absolute;left:46px;top:6px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,255,255,0) 70%);opacity:0;transform:scale(.4);pointer-events:none}
+.cam:hover,.cam.snap{transform:rotate(-3deg) translateY(-3px) scale(1.06)}
+.cam:hover .cpop,.cam.snap .cpop{animation:campop .55s ease-out}
+@keyframes campop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(7)}100%{opacity:0;transform:scale(9)}}
+@media (max-width:900px){.cam{left:calc(50% + 34px);top:-17px;width:52px;height:38px}.cam svg{width:52px;height:38px}.cam .cpop{left:37px;top:4px}}
+@media (prefers-reduced-motion:reduce){.cam,.cam:hover{transition:none;transform:rotate(-3deg)}.cam .cpop{animation:none!important}}
+html[data-theme=dark] .cam .cbody{fill:#0F0E0C}
