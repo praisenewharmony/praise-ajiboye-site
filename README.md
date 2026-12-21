@@ -185,8 +185,4 @@ The home entrance has no small label above the name (Praise removed "Now on view
 - `admin.html` line with `DEF_NOTES` also defines `DEF_T` and `SECS` on the same statement. When replacing the notes, keep both (they were lost once and the admin page stopped loading).
 - A small camera (`.cam`) sits on the home bench and flashes on hover or tap. `og.png` now shows the collage; pages reference `og.png?v=3`.
 
-## Off the clock (About page)
-- `pages/about.html#corner`, `assets/corner.css`, `assets/js/corner.js`: a shelf of books, a crate of five records with a turntable, and a lamp whose cord switches the room to evening light. Everything is drawn in CSS and SVG; no real cover art is used.
-- The lists are Praise's own. They are editable in Admin, "Books and songs" (`content.books`, `content.songs`); defaults live in `corner.js` and `admin.html`. A line per item is optional; a book with no line shows a bookplate.
-- Class names are prefixed or renamed (`obk`, `ocv`, `oplq`, `oarm`...) because `bk`, `cv`, `plq`, `arm`, `hint` already exist on the site. The off-screen record has `pointer-events:none` so it cannot block taps on the crate.
-- Do not put `filter` on `.obk`: it flattens the 3D turn.
+- "Off the clock" (books shelf, record crate, lamp) was built on About and removed the same day at Praise's request: she wanted the real book spines and album covers, which cannot be copied. Do not bring it back with drawn covers.
