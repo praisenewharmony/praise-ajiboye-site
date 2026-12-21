@@ -337,6 +337,10 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
 
 /* ============ Certification logos: grey, no white boxes, sitting straight on the wall ============ */
 .known7 .mqlogo{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;border-radius:0!important}
-.known7 .mqlogo img{filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply;opacity:.78;transition:opacity .25s ease}
+.known7 .mqlogo img{filter:none;mix-blend-mode:normal;background:none!important;opacity:.82;transition:opacity .25s ease}
 .known7 .mqi:hover .mqlogo img{opacity:1}
 .known7 .mqi b{color:#4A443A!important}
+
+/* Home entrance: every line on the left starts on the same vertical line, buttons included */
+.p-home .hero7 .hcta{left:0!important;right:auto!important;justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;transform:none!important}
+.p-home .hero7>.eb,.p-home .hero7 h1,.p-home .hero7 .h7tag,.p-home .hero7 .h7sub{margin-left:0!important;padding-left:0!important}
