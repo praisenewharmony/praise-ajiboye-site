@@ -41,7 +41,8 @@ floor and a bench. Praise chose this on 20 Dec 2026.
   italic (accents and room numerals).
 - Section headings are "room signs": the big italic numeral comes from a CSS
   counter, so do not type numbers into headings.
-- Images in cards and on the About photo wall are framed by CSS. Captions are
+- Images in cards and on the About photo wall are framed by CSS. Photo captions are
+  simple place labels (Praise found written captions corny; add a year only if she gives it). Captions are
   the placards.
 - Home opens on the entrance wall (portrait in a frame). Blog is "The reading
   room". Contact is the "Visitor desk" with a guest book form.

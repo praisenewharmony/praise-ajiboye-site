@@ -171,3 +171,4 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
   .hero7>*{order:0!important}.hero7>.h7row{order:1!important}.hero7>.h7note{order:2!important}
   .h7note{display:block!important}
 }
+.pc figcaption .pst:only-child{margin:0!important}
