@@ -307,3 +307,9 @@
   function paint(){var u=img.currentSrc||img.src;if(u)w.style.setProperty('--mos','url("'+u.replace(/"/g,'%22')+'")')}
   paint();img.addEventListener('load',paint);new MutationObserver(paint).observe(img,{attributes:true,attributeFilter:['src','srcset']});
   me.insertBefore(w,img);me.classList.add('mosaic')})();
+// home name: line up the first letter of each word exactly, whatever font the browser ends up using
+(function(){var d=document,h=d.querySelector('.hero7 h1');if(!h||window.__CMS_EDIT||h.children.length)return;var words=h.textContent.trim().split(/\s+/);if(words.length<2)return;
+  h.textContent='';var spans=words.map(function(w,i){var s=d.createElement('span');s.className='h1w';s.textContent=w;if(i)h.appendChild(d.createTextNode(' '));h.appendChild(s);return s});
+  function fit(){try{var cs=getComputedStyle(h),fs=parseFloat(cs.fontSize),c=d.createElement('canvas').getContext('2d');c.font=cs.fontStyle+' '+cs.fontWeight+' '+fs+'px '+cs.fontFamily;
+    spans.forEach(function(s){var m=c.measureText(s.textContent.charAt(0)),bear=-(m.actualBoundingBoxLeft||0);s.style.marginLeft=(-bear/fs).toFixed(4)+'em'})}catch(e){}}
+  fit();if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);addEventListener('load',fit)})();

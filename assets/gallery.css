@@ -333,3 +333,10 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
 /* Home name: room between its two lines and above the tagline, so the j never touches the line below */
 .p-home .hero7 h1{line-height:.98!important;padding-bottom:.12em!important;margin-bottom:0!important}
 .p-home .hero7 .h7tag{margin-top:.55em!important}
+.h1w{display:inline-block}
+
+/* ============ Certification logos: grey, no white boxes, sitting straight on the wall ============ */
+.known7 .mqlogo{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;border-radius:0!important}
+.known7 .mqlogo img{filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply;opacity:.78;transition:opacity .25s ease}
+.known7 .mqi:hover .mqlogo img{opacity:1}
+.known7 .mqi b{color:#4A443A!important}
