@@ -249,3 +249,5 @@ main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
 @media (max-width:350px){.nav #menu::after{display:none}.nav #menu{grid-template-columns:16px;padding:0 13px!important}.nav .brand .bn{font-size:20px!important}}
 @media (prefers-reduced-motion:reduce){.nav,.nav .brand .pa,.nav .brand .bn{transition:none!important}}
 @media print{.prog{display:none!important}}
+/* the graduation photo was removed; the degrees take the full width */
+.eduwrap{display:block!important}
