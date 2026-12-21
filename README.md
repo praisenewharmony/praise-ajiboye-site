@@ -155,3 +155,6 @@ Site-wide header: gold "PA" seal, name in the italic serif, round gold-outlined 
 
 ### Case studies page (December 2026)
 `pages/case-studies.html` has a framed index of the six studies at the top, a headline result (`.csbig`) and a placard (`.chips`) on each, and three tap-through views per study (the problem, the approach, the result, plus "Show everything"). Elements carry `data-part="problem|approach|result"`; `assets/js/cases.js` builds the tabs and sets `data-view` on the article, and without the script everything is shown. Diagrams (`.csviz`) and before-and-after panels (`.csba`) only restate what the study text already says. Styles are in `assets/cases.css`. Every figure on this page must already exist in the study text: do not add new numbers.
+
+### Approach page (December 2026)
+`assets/js/approach.js` and `assets/approach.css` turn the plain lists on `pages/approach.html` into counters (computed from the page), a skill finder, icon cards and a playable eight-step route. All text comes from the lists in the HTML, so edit the lists and the page follows. Without the script the plain lists show.

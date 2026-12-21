@@ -1,0 +1,71 @@
+/* Approach page: a findable toolbox and a playable route. Loaded after gallery.css on /approach only. */
+:root{--gilt:#C9A15A;--gilt-d:#8E6C3A}
+/* ----- counters ----- */
+.apnums{display:flex;flex-wrap:wrap;gap:14px 44px;margin:26px 0 30px}
+.apnums div{display:flex;align-items:baseline;gap:12px}
+.apnums b{font:400 clamp(60px,8vw,112px)/.85 var(--serif);color:#16130F;border-bottom:5px solid var(--gilt);padding-bottom:6px;font-variant-numeric:tabular-nums}
+.apnums span{font-size:17px;color:#3D382F;max-width:9em;line-height:1.3}
+/* ----- finder ----- */
+.apfind{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 26px;padding:16px 18px;background:#FBFAF7;border-top:5px solid var(--gilt);box-shadow:0 14px 28px -22px rgba(40,30,15,.5)}
+.apfind label{font:400 24px/1.1 var(--serif);color:#16130F}
+.apfind input{flex:1 1 200px;min-width:0;font:400 17px/1.2 var(--body);padding:12px 16px;border:1.5px solid #16130F;border-radius:99px;background:#fff;color:#16130F}
+.apfind input:focus-visible,.aptry button:focus-visible,.apboard button:focus-visible{outline:3px solid var(--gilt);outline-offset:2px}
+.aptry{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+.aptry button{font:500 14px/1 var(--body);padding:9px 14px;border:1.5px solid var(--gilt);border-radius:99px;background:transparent;color:#16130F;cursor:pointer}
+.aptry button:hover{background:var(--gilt)}
+.apmsg{flex:1 1 100%;margin:0;font-size:14.5px;color:#6A6357;min-height:1.4em}
+/* ----- capability cards ----- */
+.p-approach #stack .rows{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);list-style:none;margin:0;padding:0;counter-reset:none}
+.p-approach #stack .rows>li{display:flex!important;flex-direction:column;gap:14px;background:#FBFAF7!important;border:0!important;border-radius:0!important;padding:24px 22px 22px!important;box-shadow:0 18px 34px -24px rgba(40,30,15,.55);position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.p-approach #stack .rows>li::before{display:none!important}
+.p-approach #stack .rows>li:hover{transform:translateY(-5px)}
+.apico{width:64px;height:64px;border-radius:50%;background:#16130F;display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.rows>li:hover .apico{transform:rotate(-10deg) scale(1.08)}
+.rows>li:nth-child(even) .apico{background:var(--gilt)}
+.apico svg{width:34px;height:34px;fill:none;stroke:#FBFAF7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rows>li:nth-child(even) .apico svg{stroke:#16130F}
+.p-approach #stack .rows h3{font:400 30px/1.05 var(--serif)!important;margin:0 0 6px!important;letter-spacing:0!important}
+.p-approach #stack .rows .mono{font:400 15.5px/1.45 var(--body)!important;color:#3D382F!important;text-transform:none!important;letter-spacing:0!important;margin:0!important}
+.apcount{position:absolute;right:18px;top:22px;font:500 13px/1 var(--body);color:var(--gilt-d);border:1px solid var(--gilt);border-radius:99px;padding:6px 10px}
+.p-approach #stack .tags{display:flex;flex-wrap:wrap;gap:7px;margin:auto 0 0!important}
+.p-approach #stack .tags span{background:#EFE9DD!important;color:#16130F!important;border:0!important;border-radius:99px!important;padding:7px 12px!important;font:500 13.5px/1 var(--body)!important;opacity:0;transform:scale(.6);transition:opacity .4s,transform .45s cubic-bezier(.3,1.6,.5,1),background-color .25s,color .25s}
+.p-approach #stack .rows>li.in .tags span{opacity:1;transform:none}
+.tags span:nth-child(2){transition-delay:.05s}.tags span:nth-child(3){transition-delay:.1s}.tags span:nth-child(4){transition-delay:.15s}.tags span:nth-child(5){transition-delay:.2s}.tags span:nth-child(6){transition-delay:.25s}.tags span:nth-child(7){transition-delay:.3s}.tags span:nth-child(8){transition-delay:.35s}.tags span:nth-child(9){transition-delay:.4s}.tags span:nth-child(10){transition-delay:.45s}.tags span:nth-child(11){transition-delay:.5s}
+.p-approach #stack .tags span:hover{background:#16130F!important;color:#FBFAF7!important}
+.p-approach #stack .tags span.hit{background:var(--gilt)!important;color:#16130F!important;transform:scale(1.12)!important;box-shadow:0 0 0 3px rgba(201,161,90,.35)}
+.rows.finding>li:not(.has){opacity:.32}
+.rows.finding>li.has{box-shadow:0 0 0 2px var(--gilt),0 18px 34px -24px rgba(40,30,15,.55)}
+/* ----- the route ----- */
+.apboard{margin:26px 0 0;padding:clamp(20px,3vw,38px);background:#16130F;color:#FBFAF7;position:relative;overflow:hidden}
+.aplanes{display:grid;gap:26px}
+.aplane>p{margin:0 0 12px;font:400 26px/1 var(--serif);color:var(--gilt)}
+.apstops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.apstops::before{content:"";position:absolute;left:12.5%;right:12.5%;top:25px;border-top:2px dashed rgba(251,250,247,.35)}
+.apstops button{position:relative;background:none;border:0;color:#FBFAF7;cursor:pointer;font:500 15.5px/1.2 var(--body);display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 4px}
+.apstops button i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#16130F;border:2px solid rgba(251,250,247,.6);font:italic 400 25px/1 var(--serif);font-style:italic;transition:background-color .35s,border-color .35s,transform .45s cubic-bezier(.3,1.6,.5,1),color .35s}
+.apstops button.done i{background:rgba(201,161,90,.25);border-color:var(--gilt);color:var(--gilt)}
+.apstops button[aria-current=step] i{background:var(--gilt);border-color:var(--gilt);color:#16130F;transform:scale(1.2);box-shadow:0 0 0 7px rgba(201,161,90,.22)}
+.appanel{margin:28px 0 0;padding:20px 22px;background:#FBFAF7;color:#16130F;min-height:118px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center}
+.appanel b{font:400 clamp(40px,5vw,64px)/1 var(--serif);animation:apin .45s both}
+.appanel span{font-size:18px;line-height:1.45;animation:apin .45s .08s both}
+@keyframes apin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.apctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.apctl button{font:500 15px/1 var(--body);padding:13px 20px;border-radius:99px;border:1.5px solid #FBFAF7;background:transparent;color:#FBFAF7;cursor:pointer}
+.apctl button.apnext{background:var(--gilt);border-color:var(--gilt);color:#16130F}
+.apctl button:disabled{opacity:.35;cursor:default}
+.apctl .approg{margin-left:auto;font-size:14.5px;opacity:.8}
+.apdone{margin:18px 0 0;padding:18px 22px;border:2px solid var(--gilt);font:italic 400 clamp(24px,2.6vw,32px)/1.2 var(--serif);color:var(--gilt);animation:apin .6s both;position:relative}
+.apdone[hidden]{display:none}
+.apspark{position:absolute;inset:0;pointer-events:none}
+.apspark i{position:absolute;left:50%;top:60%;width:9px;height:9px;background:var(--gilt);border-radius:50%;animation:spark 1.1s ease-out both}
+@keyframes spark{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.p-approach.apjs .approach .agroup,.p-approach.apjs .approach .approach-steps{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:1000px){.p-approach #stack .rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .p-approach #stack .rows{grid-template-columns:minmax(0,1fr)}
+  .apstops button{font-size:13px}.apstops button i{width:44px;height:44px;font-size:21px}.apstops::before{top:21px}
+  .appanel{grid-template-columns:minmax(0,1fr);min-height:170px;align-content:start}
+  .apctl .approg{margin-left:0;flex-basis:100%}
+  .apnums{gap:14px 26px}.apnums span{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.p-approach *{animation:none!important;transition:none!important}.p-approach #stack .tags span{opacity:1!important;transform:none!important}}
