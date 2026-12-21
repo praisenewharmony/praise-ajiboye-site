@@ -509,3 +509,13 @@ html[data-theme=dark] .subnav a.on{background:var(--ink);color:var(--bg);border-
 @media (max-width:900px){.cam{left:calc(50% + 34px);top:-17px;width:52px;height:38px}.cam svg{width:52px;height:38px}.cam .cpop{left:37px;top:4px}}
 @media (prefers-reduced-motion:reduce){.cam,.cam:hover{transition:none;transform:rotate(-3deg)}.cam .cpop{animation:none!important}}
 html[data-theme=dark] .cam .cbody{fill:#0F0E0C}
+
+/* the camera on the bench, redrawn: chrome top plate, leather body, a proper lens and a strap */
+.cam{top:-36px!important;width:104px!important;height:73px!important;transform:rotate(-2deg)!important;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.cam svg{width:104px!important;height:73px!important}
+.cam .cpop{left:74px!important;top:18px!important;width:16px!important;height:16px!important}
+.cam:hover,.cam.snap{transform:rotate(-2deg) translateY(-3px) scale(1.05)!important}
+@media (max-width:900px){.cam{left:calc(50% + 14px)!important;top:-35px!important;width:80px!important;height:56px!important}.cam svg{width:80px!important;height:56px!important}.cam .cpop{left:57px!important;top:13px!important}}
+@media (prefers-reduced-motion:reduce){.cam,.cam:hover,.cam.snap{transform:rotate(-2deg)!important}}
+/* the scale line gets room to breathe before the dark band ends */
+.p-home main>section.impact{padding-bottom:clamp(40px,4.4vw,64px)!important}
