@@ -41,7 +41,7 @@
       draws.push([c,function(){[].forEach.call(g.querySelectorAll('i'),function(b){b.style.width=b.getAttribute('data-w')+'%'})}]);
     }else{c.classList.add('kx-plain');draws.push([c,function(){}])}
   });
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);draws.forEach(function(p){if(p[0]===x.target)p[1]()})})},{threshold:.35});draws.forEach(function(p){io.observe(p[0])})}
+  if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(max-width:700px)').matches)){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);draws.forEach(function(p){if(p[0]===x.target)p[1]()})})},{threshold:.35});draws.forEach(function(p){io.observe(p[0])})}
   else draws.forEach(function(p){p[1]()});
 
   // ---------- career bars, read from the journey list ----------
@@ -301,7 +301,7 @@
   if(!parts.length)parts=[img.alt||'Praise Ajiboye'];
   var txt=parts.join('  \u2726  ')+'  \u2726  ',NS='http://www.w3.org/2000/svg';
   var s=d.createElementNS(NS,'svg');s.setAttribute('class','cring');s.setAttribute('viewBox','0 0 400 400');s.setAttribute('aria-hidden','true');
-  s.innerHTML='<defs><path id="crp" d="M200 200m-181 0a181 181 0 1 1 362 0a181 181 0 1 1-362 0"/></defs><circle class="crl" cx="200" cy="200" r="166"/><g class="crt"><text><textPath href="#crp" textLength="1128" lengthAdjust="spacing"></textPath></text></g>';
+  s.innerHTML='<defs><path id="crp" fill="none" d="M200 200m-181 0a181 181 0 1 1 362 0a181 181 0 1 1-362 0"/></defs><text fill="#16130F" font-size="14.5" font-weight="600"><textPath href="#crp" textLength="1128" lengthAdjust="spacing"></textPath></text>';
   s.querySelector('textPath').textContent=txt.toUpperCase();
   me.appendChild(s);me.classList.add('cameo')})();
 // home name: line up the first letter of each word exactly, whatever font the browser ends up using

@@ -540,12 +540,46 @@ html[data-theme=dark] .cam .cbody{fill:#0F0E0C}
 .h7me.cameo{display:block!important;border:0!important;background:none!important;box-shadow:none!important;padding:0 0 100%!important;height:0!important;overflow:visible!important;animation:none!important;transform:none!important;width:100%}
 .h7me.cameo>img{position:absolute!important;left:10.5%!important;top:10.5%!important;width:79%!important;height:79%!important;aspect-ratio:1!important;object-fit:cover;object-position:50% 12%;border-radius:50%!important;box-shadow:0 30px 40px -22px rgba(40,30,15,.55);animation:cameoin 1s .25s cubic-bezier(.2,.8,.2,1) both}
 .h7me.cameo .cring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.h7me.cameo .crl{fill:none;stroke:var(--gilt,#C9A15A);stroke-width:1.6}
-.h7me.cameo .crt{transform-origin:200px 200px;animation:turn 70s linear infinite}
-.h7me.cameo .crt text{font:600 14.5px var(--body);fill:var(--ink,#16130F)}
-.h7me.cameo:hover .crt{animation-play-state:paused}
+.h7me.cameo::after{content:"";position:absolute;left:8.5%;top:8.5%;width:83%;height:83%;border:1.6px solid var(--gilt,#C9A15A);border-radius:50%;box-sizing:border-box;pointer-events:none}
+.h7me.cameo .cring{transform-origin:50% 50%;animation:turn 70s linear infinite}
+.h7me.cameo .cring text{font-family:var(--body)}
+.h7me.cameo:hover .cring{animation-play-state:paused}
 .h7me.cameo .plq{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0);box-shadow:none!important}
 @keyframes cameoin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @media (min-width:901px){.h7row:has(.cameo){width:min(100%,500px)!important}}
 @media (max-width:900px){.h7row:has(.cameo){padding-bottom:0}}
-@media (prefers-reduced-motion:reduce){.h7me.cameo>img,.h7me.cameo .crt{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.h7me.cameo>img,.h7me.cameo .cring{animation:none!important}}
+
+/* Bench and camera removed at Praise's request (home floor strip and every footer). Do not bring them back. */
+.h7note::before,.h7note::after,.foot::before{display:none!important;content:none!important}
+.h7note{height:auto!important;min-height:0!important;padding-top:26px!important;padding-bottom:26px!important}
+.foot{padding-top:clamp(34px,4vw,56px)!important}
+@media (max-width:900px){.h7note{padding-top:20px!important;padding-bottom:20px!important;margin-top:28px!important}}
+
+/* Phone alignment pass: one left edge for everything, and matching positions inside paired cards */
+@media (max-width:700px){
+  /* section headings: number on the left, title beside it, note underneath, the same way in every section */
+  .shead{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;column-gap:14px!important;row-gap:10px!important;align-items:end!important}
+  .shead::before{grid-column:1;grid-row:1;font-size:64px!important;line-height:.82!important;align-self:start;padding-top:2px}
+  .shead h1,.shead h2{grid-column:2;grid-row:1;font-size:clamp(30px,8.6vw,38px)!important;line-height:1.08!important;margin:0!important}
+  .shead .hint,.shead .eb{grid-column:1/-1!important;grid-row:2;margin:0!important;max-width:none!important;text-align:left!important}
+  /* stat cards: picture area the same height in every card, number starts at the same line */
+  .impact .chart{justify-content:flex-start!important}
+  .impact .chart .cg{height:72px!important;min-height:72px!important;display:flex!important;align-items:center!important}
+  .impact .chart .kx-cmp{align-self:center}
+  .impact .chart figcaption{margin-top:0!important}
+  /* lab projects and footer small print share the page's left edge */
+  #labs .ldoc{padding-left:0!important;padding-right:0!important}
+  .foot .fbase{padding-left:0!important;padding-right:0!important}
+}
+
+/* Phones: nothing waits for a scroll to appear, and no faded edges on the logo strip. A long (full-page) iPhone screenshot showed blank sections and black patches where content was still hidden or masked. */
+@media (max-width:700px){
+  .rv,.rv.rv-x,.rv.rv-s{opacity:1!important;transform:none!important;transition:none!important}
+  .shead.rv::before{opacity:1!important;transform:none!important}
+  .wsplit .w>span{animation:none!important;transform:none!important;opacity:1!important}
+  .mq.run{-webkit-mask-image:none!important;mask-image:none!important}
+  .h7me.cameo>img{animation:none!important}
+  .seeallrow{justify-content:flex-start!important;text-align:left!important}
+}
+.foot .fbase{padding-left:0!important;padding-right:0!important}
