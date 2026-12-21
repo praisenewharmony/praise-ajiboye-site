@@ -186,3 +186,4 @@ The home entrance has no small label above the name (Praise removed "Now on view
 - A small camera (`.cam`) sits on the home bench and flashes on hover or tap. `og.png` now shows the collage; pages reference `og.png?v=3`.
 
 - "Off the clock" (books shelf, record crate, lamp) was built on About and removed the same day at Praise's request: she wanted the real book spines and album covers, which cannot be copied. Do not bring it back with drawn covers.
+- Each page's og:url must equal its canonical URL, and twitter:title must equal og:title (eight pages once pointed their preview at the home page). The blog generator keys off blog.html's "Blog | Praise Ajiboye" titles.
