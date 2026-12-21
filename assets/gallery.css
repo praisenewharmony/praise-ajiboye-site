@@ -1,0 +1,173 @@
+/* The Gallery theme. Loaded after site.css on every page: the site as an exhibition.
+   Walls, framed work, museum placards, a floor and a bench. Tokens first, then the pieces. */
+:root{
+  --stone:#F1EEE8;--bg:#F1EEE8;--card:#FBFAF7;--ink:#16130F;--ink2:#3D382F;--muted:#5A5347;--line:#DDD7CC;--lav:#E7E1D6;
+  --forest:#16130F;--champ:#D8C4A6;--champ-ink:#6B4A22;--tint:#E7E1D6;--silver:#DDD7CC;--sage:#E7E1D6;--sage2:#CFC8BA;
+  --cobalt:#16130F;--cobalt2:#000;--navy:#16130F;--peach:#D8C4A6;--peach2:#E7DCC8;--glow:#D8C4A6;--gold:#A9824F;--golddeep:#6B4A22;--cream:#FBFAF7;
+  --disp:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  --shadow:0 6px 10px -6px rgba(60,45,25,.45);--sheet:none;--navbg:rgba(251,250,247,.96);--r:0px;
+  --oak:#D8C4A6;--frame:0 30px 40px -22px rgba(60,45,25,.5);--plq:#FFFFFF;--wall2:#ECE8E0;
+}
+html[data-theme=dark]{--stone:#1A1815;--bg:#1A1815;--card:#24211D;--ink:#F1EEE8;--ink2:#D5CFC4;--muted:#B4AD9F;--line:#3A352E;--lav:#2B2823;--forest:#0F0E0C;--champ:#6B5637;--champ-ink:#E7DCC8;--oak:#4A3B27;--plq:#2B2823;--wall2:#211F1B;--navbg:rgba(26,24,21,.96);--frame:0 30px 40px -22px rgba(0,0,0,.8)}
+html,body{background:var(--bg)!important;background-image:none!important}
+body{padding:0!important;font-family:var(--body)}
+main{max-width:none!important;counter-reset:room}
+main>section,.foot{background-image:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+main>section.sec,main>section.ov{background-color:var(--bg)!important}
+main>section:nth-of-type(even):not(.impact):not(.voices):not(.known7):not(.cta7){background-color:var(--wall2)!important}
+main>section .wrap{max-width:1248px}
+h1,h2,h3,.shead h2,h2.big{font-family:var(--disp)!important;font-weight:300;letter-spacing:-.03em}
+h3{font-weight:500;letter-spacing:-.01em}
+h1 em,h2 em,.hi,h1 em.hlw,h2 em.hlw{background:none!important;color:inherit!important;padding:0!important;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.eb,.shead .hint{text-transform:none!important;letter-spacing:0!important;font:400 17px/1.4 var(--body)!important;color:var(--ink2)}
+.mono{font-family:var(--body)!important;letter-spacing:0!important;text-transform:none!important}
+.btn{border-radius:0!important;font-weight:500}
+.btn.line,.btn.ghost,.btn.glass{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.tags span{border-radius:0!important;background:transparent!important;border:1px solid var(--line)}
+
+/* header: the museum's top bar, with numbered rooms */
+.nav{max-width:none!important;border-radius:0!important;padding:16px clamp(16px,5vw,96px)!important;background:var(--navbg)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+.nav .brand .pa{display:none}
+.nav .brand .bn{font:600 17px var(--body)!important;letter-spacing:.02em}
+.nav .links{counter-reset:nv;gap:22px!important}
+.nav .links a{background:none!important;border-radius:0!important;padding:4px 0!important;font:400 16px var(--body)!important;border-bottom:2px solid transparent}
+.nav .links a::before{counter-increment:nv;content:counter(nv);font:italic 400 21px var(--serif);margin-right:6px}
+.nav .links a.on,.nav .links a:hover{border-bottom-color:var(--ink)}
+.nav .icon{border-radius:0!important}
+
+/* room signs: a big italic numeral, the room name, a rule */
+.shead{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;text-align:left!important;gap:8px 26px!important;margin:0 0 48px!important;padding-bottom:14px!important;border-bottom:1px solid var(--ink)!important;max-width:none!important}
+.shead::before{counter-increment:room;content:counter(room);font:italic 400 clamp(84px,10vw,150px)/.8 var(--serif);order:1}
+.shead h1,.shead h2{order:2!important;font-size:clamp(40px,5.6vw,84px)!important;max-width:none!important;text-align:left}
+.shead .hint,.shead .eb{order:3!important;margin-left:auto!important;max-width:420px;text-align:right}
+.sec.impact .shead{border-bottom-color:#F1EEE8!important}
+.sec.impact .shead h2,.sec.impact .shead h1,.sec.impact .shead::before{color:#F1EEE8}
+.sec.impact .shead .hint,.sec.impact .shead .eb{color:#D5CFC4}
+.lede2{text-align:left!important;margin-left:0!important;font:300 clamp(20px,2.2vw,30px)/1.35 var(--body)!important;max-width:30em!important;color:var(--ink)}
+
+/* framed work with a placard */
+.ldoc,.rdoc{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important}
+.lmedia:has(>img){background:#fff!important;padding:14px!important;border:10px solid #16130F;box-shadow:var(--frame);border-radius:0!important}
+.lmedia:has(>img)::before{display:none!important}
+.lmedia:has(>img) .shot{inset:14px!important;width:calc(100% - 28px)!important;height:calc(100% - 28px)!important}
+.llib>.ldoc:nth-child(3n+2) .lmedia:has(>img){border-color:#A9824F}
+.llib>.ldoc:nth-child(3n) .lmedia:has(>img){border:8px solid #fff;outline:1px solid var(--sage2);padding:0!important}
+.llib>.ldoc:nth-child(3n) .lmedia:has(>img) .shot{inset:0!important;width:100%!important;height:100%!important}
+.lbody{background:var(--plq);padding:16px 18px!important;margin:20px 0 0;box-shadow:var(--shadow);max-width:440px}
+.lbody h3{font-size:22px!important}
+.lstat{font-size:14px!important;color:var(--muted)!important}
+.lstat::before{display:none!important}
+.rlink{border-radius:0!important}
+
+/* home: the entrance wall */
+.hero7{text-align:left!important;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);align-items:start;padding-top:clamp(70px,8vw,120px)!important;padding-bottom:0!important;position:relative;overflow:hidden}
+.hero7::before{content:"";position:absolute;left:0;right:0;top:34px;height:4px;background:var(--ink)}
+.hero7>.eb,.hero7>h1,.hero7>.h7tag,.hero7>.h7sub,.hero7>.hcta{grid-column:1;margin-left:0!important;margin-right:0!important;position:relative;z-index:1}
+.hero7>.eb{font-weight:500!important;color:var(--ink)}
+.hero7 h1{font-size:clamp(56px,9vw,132px)!important;line-height:.94!important;max-width:none!important;margin-top:16px!important}
+.h7tag{margin:22px 0 0;font:italic 400 clamp(28px,3.4vw,46px)/1.1 var(--serif)}
+.h7sub{font-size:20px!important;max-width:26em!important;margin-top:18px!important}
+.hero7 .hcta{justify-content:flex-start!important}
+.h7row{grid-column:2;grid-row:1/span 6;display:block!important;margin:0!important;max-width:none!important;position:relative;justify-self:center;width:min(100%,430px)}
+.h7row .h7c:not(.h7me){display:none!important}
+.h7row::before{content:"";position:absolute;left:50%;top:-86px;width:26px;height:44px;margin-left:-13px;background:var(--ink);border-radius:0 0 6px 6px}
+.h7row::after{content:"";position:absolute;left:50%;top:-44px;width:150%;height:130%;margin-left:-75%;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.5) 38%,rgba(255,255,255,0) 70%);z-index:0;pointer-events:none}
+html[data-theme=dark] .h7row::after{background:radial-gradient(ellipse at 50% 0%,rgba(255,240,210,.22) 0%,rgba(255,240,210,.08) 40%,rgba(255,240,210,0) 70%)}
+.h7row .h7me{display:block!important;position:relative!important;z-index:1;border:14px solid #16130F;background:#fff!important;padding:clamp(16px,2.4vw,32px)!important;border-radius:0!important;box-shadow:0 34px 44px -20px rgba(60,45,25,.5)!important;overflow:visible!important;transform:none!important;aspect-ratio:auto!important;height:auto!important}
+.h7row .h7me::before{display:none!important}
+.h7row .h7me img{aspect-ratio:4/5;height:auto!important;border-radius:0!important}
+.plq{display:block;background:var(--plq);color:var(--ink);padding:12px 14px;font:400 13px/1.45 var(--body);box-shadow:var(--shadow);text-align:left}
+.plq b{display:block;font-size:15px;font-weight:600}
+.h7me .plq{position:absolute;right:-28px;bottom:-34px;width:170px;z-index:2}
+.h7note{grid-column:1/-1;margin:clamp(40px,6vw,80px) calc(-1 * clamp(16px,5.5vw,86px)) 0!important;padding:0 clamp(16px,5.5vw,86px)!important;height:132px;display:flex;align-items:center;justify-content:flex-end;background:var(--oak);border-top:12px solid var(--lav);position:relative;font-size:16px!important;color:var(--ink)!important;text-align:right}
+.h7note::before{content:"";position:absolute;left:clamp(16px,10vw,150px);top:36px;width:min(380px,40vw);height:26px;background:#2A2620;border-radius:4px;box-shadow:30px 26px 0 -8px #2A2620}
+.h7note::after{content:"";position:absolute;left:calc(clamp(16px,10vw,150px) + 30px);top:62px;width:10px;height:38px;background:#2A2620;box-shadow:calc(min(380px,40vw) - 70px) 0 0 #2A2620}
+.h7note::before{box-shadow:none}
+
+/* footer: the floor, then the credits */
+.foot{background:var(--card)!important;padding-top:0!important;border-top:12px solid var(--lav)}
+.foot::before{content:"";display:block;height:96px;margin:0 calc(-1 * clamp(20px,5.5vw,86px)) 44px;background:var(--oak) linear-gradient(#2A2620,#2A2620) 50% 34px/min(400px,60%) 26px no-repeat}
+.cta7{background-color:var(--bg)!important}
+.cta7 h2{font-size:clamp(44px,6vw,92px)!important}
+.nav .links{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+.foot{max-width:none!important}
+.foot .fgrid,.foot .fbase{max-width:1248px;margin-left:auto;margin-right:auto}
+
+/* square corners and placard cards everywhere */
+.tile,.vq,.bento>*,.nb,.jr,.cert,.cs,.stage,.lt,.lc,.meetr,.mqlogo,.rdoc,.rmedia,.gal7 img,.gshot,.agroup,.acard,.rz,.traits li,.facts li,.mottos7,.cform,.cform input,.cform textarea,.bfilt button,.kk,.cskey,.csstat,.jd,.gantt,.palbox,.lb img{border-radius:0!important}
+.bfilt button[aria-pressed="true"]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+
+/* About: the travelling collection, framed and labelled */
+.pcards{column-gap:34px!important}
+.pc{background:none!important;box-shadow:none!important;padding:0!important;transform:none!important;border-radius:0!important;margin:0 0 38px!important}
+.pc img{box-sizing:border-box;border:10px solid #16130F;background:#fff!important;padding:12px;border-radius:0!important;box-shadow:var(--frame)}
+.pc:nth-child(3n+2) img{border-color:#A9824F}
+.pc:nth-child(4n) img{border:8px solid #fff;padding:0;outline:1px solid var(--sage2)}
+.pc figcaption{background:var(--plq);margin:16px 0 0!important;padding:10px 12px;font:400 13px/1.45 var(--body)!important;box-shadow:var(--shadow);width:fit-content;max-width:88%}
+.pst{display:block!important;border:0!important;padding:0!important;margin:0 0 2px!important;font:600 15px/1.3 var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;transform:none!important}
+.gradpic img{box-sizing:border-box;border:10px solid #16130F;background:#fff;padding:12px;box-shadow:var(--frame);border-radius:0!important}
+
+/* Work: Praise Labs, each piece on a wall painted in its own colour */
+.p-work #labs .wrap{position:relative}
+.touch{position:absolute;right:0;top:178px;z-index:2;width:150px;height:150px;border-radius:50%;background:#B3261E;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:600 21px/1.1 var(--body);transform:rotate(10deg);box-shadow:0 16px 24px -12px rgba(60,45,25,.6);margin:0;padding:0 22px;box-sizing:border-box}
+.p-work #labs .ldoc{padding:34px 30px 30px}
+.p-work #labs .ldoc:nth-child(1){background:#0B0E19!important}.p-work #labs .ldoc:nth-child(2){background:#19745C!important}.p-work #labs .ldoc:nth-child(3){background:#078B94!important}.p-work #labs .ldoc:nth-child(4){background:#161915!important}
+.p-work #labs .ldoc .lmedia:has(>img){border:10px solid #16130F!important;padding:10px!important;outline:0!important}
+.p-work #labs .ldoc:nth-child(1) .lmedia:has(>img){border-color:#A3A1FF!important}.p-work #labs .ldoc:nth-child(4) .lmedia:has(>img){border-color:#C6ED79!important}
+
+/* Blog: the reading room. Posts are sheets on a long oak table */
+.notebook .ngrid{background:#C9AE86;border-top:14px solid #B8996D;border-bottom:14px solid #A98A5E;padding:clamp(28px,4vw,56px) clamp(16px,4vw,56px);margin:0 calc(-1 * clamp(16px,5.5vw,86px));gap:34px!important}
+.nb{background:#fff!important;border:0!important;box-shadow:0 18px 26px -14px rgba(60,45,25,.55)!important;color:#16130F}
+.nb:nth-child(odd){transform:rotate(-.7deg)}.nb:nth-child(even){transform:rotate(.6deg)}
+.nb h3{font:italic 400 clamp(30px,3.2vw,44px)/1.04 var(--serif)!important;letter-spacing:0!important;color:#16130F}
+.nb p:not(.nk){color:#3D382F!important}
+.nk{font:600 14px var(--body)!important;color:#8A5A2B!important;letter-spacing:0!important;text-transform:none!important}
+@media (prefers-reduced-motion:reduce){.nb{transform:none!important}}
+
+/* Contact: the visitor desk. A guest book to sign and an admission ticket */
+main>section.contact{background:var(--bg)!important;color:var(--ink)!important}
+.contact .wrap{max-width:1248px!important;counter-reset:none}
+.contact h1.big{font:300 clamp(44px,6vw,84px)/1 var(--disp)!important;color:var(--ink)!important;letter-spacing:-.03em;border-bottom:1px solid var(--ink);padding-bottom:16px;margin:0 0 20px}
+.contact h1.big::before{content:"\2192";font:400 .9em var(--body);margin-right:.35em}
+.contact .cgrid>p.mono{font:300 clamp(20px,2.2vw,28px)/1.35 var(--body)!important;color:var(--ink)!important;max-width:24em}
+.contact .cgrid>div{background:var(--card);box-shadow:0 24px 34px -18px rgba(60,45,25,.55);transform:rotate(1.5deg);padding:0 0 22px;max-width:420px;color:var(--ink)}
+.admit{margin:0;padding:26px 28px 0;font:500 15px var(--body)}
+.tkt{margin:6px 0 0;padding:0 28px 22px;font:italic 400 clamp(32px,3.4vw,44px)/1.02 var(--serif);border-bottom:3px dashed var(--ink)}
+.contact .email,.contact .phone{display:block;margin:0!important;padding:14px 28px 10px!important;font:400 18px var(--body)!important;color:var(--ink)!important;border-bottom:1px solid var(--line);text-decoration:none}
+.contact .ctas{padding:16px 28px 0;margin:0!important}
+.contact .ctas .btn{background:transparent!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important}
+.contact .ctas .btn.peach{background:var(--ink)!important;color:var(--bg)!important}
+.contact .cform{background:#fff repeating-linear-gradient(#fff 0 47px,#EFEAE0 47px 48px)!important;border:12px solid #2A2620!important;box-shadow:0 34px 44px -22px rgba(60,45,25,.55)!important;padding:30px 32px!important;color:#16130F!important}
+.contact .cfh{font:italic 400 44px/1 var(--serif)!important;color:#16130F!important;margin:0 0 6px}
+.contact .cform label{color:#16130F!important;font:500 14px var(--body)!important}
+.contact .cform input,.contact .cform textarea{background:transparent!important;border:0!important;border-bottom:1.5px solid #16130F!important;color:#16130F!important;font:italic 400 24px var(--serif)!important;padding:6px 0!important}
+.contact .cform textarea{line-height:48px!important;border-bottom:0!important}
+.contact .cform ::placeholder{color:#6B645A!important}
+.contact .cform input:focus,.contact .cform textarea:focus{outline:2px solid #8A5A2B!important;outline-offset:2px}
+.contact .cform .btn{background:#16130F!important;color:#FBFAF7!important;border-color:#16130F!important}
+.contact .cfn{color:#3D382F!important}
+@media (prefers-reduced-motion:reduce){.contact .cgrid>div,.touch{transform:none}}
+
+/* the bench in the footer gets its legs */
+.foot::before{background:linear-gradient(#2A2620,#2A2620) 50% 30px/min(400px,60%) 24px no-repeat,linear-gradient(#2A2620,#2A2620) calc(50% - min(170px,26%)) 54px/10px 30px no-repeat,linear-gradient(#2A2620,#2A2620) calc(50% + min(170px,26%)) 54px/10px 30px no-repeat,var(--oak)!important}
+
+@media (max-width:900px){
+  .hero7{grid-template-columns:minmax(0,1fr)!important}
+  .h7row{grid-column:1;grid-row:auto;margin:44px auto 0!important;width:min(86%,360px)}
+  .h7row::before{top:-44px}
+  .h7me .plq{right:-10px}
+  .hero7::before{top:0}
+  .h7note{justify-content:center;text-align:center;height:auto;min-height:120px;padding-top:70px!important;padding-bottom:16px!important}
+  .h7note::before{left:50%;margin-left:-110px;width:220px;top:20px;height:18px}
+  .h7note::after{display:none}
+  .shead .hint,.shead .eb{margin-left:0!important;text-align:left;flex-basis:100%}
+  .touch{position:static;transform:rotate(6deg);width:120px;height:120px;font-size:17px;margin:0 0 18px}
+  .pcards{columns:2!important;column-gap:16px!important}
+  .pc img{border-width:6px;padding:6px}
+  .contact .cgrid>div{transform:none}
+}
+@media (max-width:900px){
+  .nav .brand .bn{display:inline!important}
+  .hero7>*{order:0!important}.hero7>.h7row{order:1!important}.hero7>.h7note{order:2!important}
+  .h7note{display:block!important}
+}

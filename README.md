@@ -30,6 +30,24 @@ commit that lands on `main` goes live within about a minute.
    Praise's own and changes only with her approval. The demo maths in `labs.js`
    is copied from each project's `domain.mjs`; do not alter it.
 
+## The Gallery theme (current look)
+
+The whole site is styled as an exhibition: walls, framed work, museum placards, a
+floor and a bench. Praise chose this on 20 Dec 2026.
+
+- `assets/gallery.css` loads after `site.css` on every page and holds the whole
+  theme. Change the look there, not in `site.css`.
+- Fonts: Hanken Grotesk (text and headings, light weight) and Instrument Serif
+  italic (accents and room numerals).
+- Section headings are "room signs": the big italic numeral comes from a CSS
+  counter, so do not type numbers into headings.
+- Images in cards and on the About photo wall are framed by CSS. Captions are
+  the placards.
+- Home opens on the entrance wall (portrait in a frame). Blog is "The reading
+  room". Contact is the "Visitor desk" with a guest book form.
+- The four Praise Labs pages keep their own colours on purpose.
+- The desk progression section was removed at Praise's request.
+
 ## Layout
 
 | Path | What it is |
