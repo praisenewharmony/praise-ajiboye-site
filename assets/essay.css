@@ -193,3 +193,43 @@
 
 .emore .ngrid.essays>.ess{grid-column:auto!important}
 @media (max-width:900px){.emore .ngrid.essays{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ----- photographs ----- */
+img.cv{object-fit:cover;aspect-ratio:4/3;height:auto}
+.ecov{overflow:hidden}.ecov img.cv{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ess:hover .ecov img.cv{transform:scale(1.05)}
+.eframe{position:relative}
+.eframe .eclip{display:block;overflow:hidden}
+.eframe img.cv{animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.ecredit{position:absolute;right:14px;bottom:14px;margin:0;padding:3px 8px;background:rgba(22,19,15,.72);color:#fff;font:400 11.5px/1.3 "Hanken Grotesk",sans-serif}
+.eph{margin:2.4em -14vw!important;background:#fff;padding:12px;border:10px solid #16130F;box-shadow:0 30px 44px -26px rgba(40,30,15,.6)}
+.eph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.eph figcaption{padding:14px 6px 4px;font:italic 400 22px/1.2 "Instrument Serif",Georgia,serif;color:#16130F;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline}
+.eph figcaption span{font:400 12.5px/1.3 "Hanken Grotesk",sans-serif;color:#6A6357}
+/* ----- numbers from published research ----- */
+.fig.num{background:var(--ec);color:var(--ei);border-top:0;padding:clamp(24px,3.4vw,44px)}
+.num .fk{color:var(--ei);font-size:clamp(28px,3vw,38px)}
+.ntag{margin:0!important;font-size:12.5px;border:1px solid currentColor;padding:4px 10px;border-radius:99px;opacity:.9}
+.num figcaption{color:var(--ei);opacity:.85}.num figcaption a{color:inherit}
+.nlede{margin:0 0 18px!important;font-size:17px;max-width:40em}
+.nbig{margin:18px 0!important;display:flex;gap:18px 26px;align-items:center;flex-wrap:wrap}
+.nbig b{font:400 clamp(64px,9vw,128px)/.85 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nbig span{flex:1 1 220px;font-size:18px;line-height:1.4}
+.hbars{display:grid;gap:12px;margin:6px 0 10px}
+.hbr{display:grid;grid-template-columns:110px 1fr 70px;gap:14px;align-items:center;font-size:15px}
+.hbr i{display:block;height:26px;background:var(--ei);width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.fig.on .hbr i{width:var(--v)}
+.hbr:nth-child(2) i{transition-delay:.15s}.hbr:nth-child(3) i{transition-delay:.3s}
+.hbr b{font:400 30px/1 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;max-width:520px}
+.dots i{display:block;aspect-ratio:1;border-radius:50%;border:2px solid var(--ei);transform:scale(.4);opacity:.3;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .5s,background .5s}
+.fig.on .dots i{transform:none;opacity:1}.fig.on .dots i.h{background:var(--ei)}
+.dots i:nth-child(2){transition-delay:.08s}.dots i:nth-child(3){transition-delay:.16s}.dots i:nth-child(4){transition-delay:.24s}.dots i:nth-child(5){transition-delay:.32s}.dots i:nth-child(6){transition-delay:.4s}.dots i:nth-child(7){transition-delay:.48s}.dots i:nth-child(8){transition-delay:.56s}.dots i:nth-child(9){transition-delay:.64s}.dots i:nth-child(10){transition-delay:.72s}
+.split{display:flex;height:64px;gap:4px}
+.split i{flex:0 0 0;overflow:hidden;background:var(--ei);color:var(--ec);font:500 14px/1.1 "Hanken Grotesk",sans-serif;font-style:normal;display:flex;flex-direction:column;justify-content:center;padding:0;white-space:nowrap;transition:flex-basis 1.3s cubic-bezier(.2,.7,.2,1),padding 1.3s}
+.split i b{font:400 26px/1 "Instrument Serif",Georgia,serif}
+.split i:nth-child(2){opacity:.82}.split i:nth-child(3){opacity:.64}
+.fig.on .split i{flex:0 1 var(--v);padding:0 10px}
+@media (max-width:900px){.eph{margin-left:0!important;margin-right:0!important;border-width:8px;padding:8px}.eph figcaption{font-size:19px}.hbr{grid-template-columns:86px 1fr 54px;gap:8px}.split i{font-size:11.5px}.split i b{font-size:19px}.fig.on .split i{padding:0 6px}.nbig b{font-size:clamp(56px,18vw,90px)}}
+@media (prefers-reduced-motion:reduce){.hbr i{width:var(--v)!important}.dots i{transform:none!important;opacity:1!important}.dots i.h{background:var(--ei)}.split i{flex:0 1 var(--v)!important;padding:0 8px!important}}
