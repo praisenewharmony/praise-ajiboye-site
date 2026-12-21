@@ -233,3 +233,11 @@ img.cv{object-fit:cover;aspect-ratio:4/3;height:auto}
 .fig.on .split i{flex:0 1 var(--v);padding:0 10px}
 @media (max-width:900px){.eph{margin-left:0!important;margin-right:0!important;border-width:8px;padding:8px}.eph figcaption{font-size:19px}.hbr{grid-template-columns:86px 1fr 54px;gap:8px}.split i{font-size:11.5px}.split i b{font-size:19px}.fig.on .split i{padding:0 6px}.nbig b{font-size:clamp(56px,18vw,90px)}}
 @media (prefers-reduced-motion:reduce){.hbr i{width:var(--v)!important}.dots i{transform:none!important;opacity:1!important}.dots i.h{background:var(--ei)}.split i{flex:0 1 var(--v)!important;padding:0 8px!important}}
+
+/* ============ Blog index header: a museum photograph with a floating card ============ */
+.p-blog:not(.p-post) #notebook .shead{position:relative;display:block!important;border:0!important;padding:clamp(60px,9vw,150px) clamp(16px,4vw,60px)!important;margin:0 calc(-1 * clamp(16px,5.5vw,86px)) 40px!important;background:linear-gradient(rgba(38,26,12,.42),rgba(38,26,12,.5)),url(/img/blog/reading-room.jpg) 50% 38%/cover;filter:none}
+.p-blog:not(.p-post) #notebook .shead::before{display:none!important}
+.p-blog:not(.p-post) #notebook .shead h1{display:block;background:#FBFAF7;margin:0 auto!important;padding:34px 40px 8px!important;width:min(620px,100%)!important;max-width:none!important;box-sizing:border-box;text-align:center;font:400 clamp(44px,6vw,84px)/1 "Instrument Serif",serif!important;letter-spacing:0!important;box-shadow:0 -1px 0 #FBFAF7}
+.p-blog:not(.p-post) #notebook .shead .hint{display:block;background:#FBFAF7;margin:0 auto!important;padding:10px 40px 34px!important;width:min(620px,100%)!important;max-width:none!important;box-sizing:border-box;flex:none!important;text-align:center!important;font-size:17px!important;color:#3D382F!important;box-shadow:0 34px 50px -24px rgba(0,0,0,.6)}
+.p-blog:not(.p-post) #notebook{padding-top:0!important}
+.rrcredit{position:absolute;right:10px;bottom:8px;margin:0;padding:3px 8px;background:rgba(22,19,15,.72);color:#fff;font:400 11.5px/1.3 "Hanken Grotesk",sans-serif}

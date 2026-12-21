@@ -299,3 +299,11 @@
 // the condensed menu: Work also lights up for its sub-pages, Blog for essays
 (function(){var d=document,p=location.pathname.replace(/\/$/,''),g=/^\/(work|case-studies|approach|presentations)(\/|$)/.test(p)?'work':/^\/blog(\/|$)/.test(p)?'blog':'';
   if(!g)return;[].forEach.call(d.querySelectorAll('.links a[data-g="'+g+'"]'),function(a){a.classList.add('on');a.setAttribute('aria-current',p==='/'+g?'page':'true')})})();
+// home portrait as a collage of tiles; the plain image stays in the page for search engines, the admin page and no-script visitors
+(function(){var d=document,me=d.querySelector('.h7me'),img=me&&me.querySelector('img');if(!me||!img||window.__CMS_EDIT)return;
+  var W=460,H=503,T=[[34,46,118,96],[0,150,152,132],[22,290,130,84],[40,382,112,112],[160,0,140,92],[160,100,140,196],[160,304,140,199],[308,26,152,110],[308,144,138,128],[308,280,152,124],[308,412,70,64],[386,412,74,84]];
+  var w=d.createElement('span');w.className='mos';w.setAttribute('role','img');w.setAttribute('aria-label',img.alt||'Praise Ajiboye');
+  T.forEach(function(t,i){var el=d.createElement('i');el.style.cssText='left:'+(t[0]/W*100)+'%;top:'+(t[1]/H*100)+'%;width:'+(t[2]/W*100)+'%;height:'+(t[3]/H*100)+'%;background-size:'+(W/t[2]*100)+'% '+(H/t[3]*100)+'%;background-position:'+(t[0]/(W-t[2])*100)+'% '+(t[1]/(H-t[3])*100)+'%;animation-delay:'+(120+i*70)+'ms';w.appendChild(el)});
+  function paint(){var u=img.currentSrc||img.src;if(u)w.style.setProperty('--mos','url("'+u.replace(/"/g,'%22')+'")')}
+  paint();img.addEventListener('load',paint);new MutationObserver(paint).observe(img,{attributes:true,attributeFilter:['src','srcset']});
+  me.insertBefore(w,img);me.classList.add('mosaic')})();
