@@ -49,6 +49,10 @@
       "destination": "/api/page?p=post-invisible"
     },
     {
+      "source": "/blog/are-we-becoming-too-comfortable-with-cyberattacks",
+      "destination": "/api/page?p=post-attacks"
+    },
+    {
       "source": "/blog/when-the-internet-forgot-where-to-go",
       "destination": "/api/page?p=post-internet"
     },

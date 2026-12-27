@@ -248,7 +248,7 @@ img.cv{object-fit:cover;aspect-ratio:4/3;height:auto}
 .day.ghost li{background:transparent!important;border:1.5px dashed #9A9284!important;border-left:5px solid #C9A15A!important;color:#4A443A}
 
 /* six essays: the newest hangs large, then a row of three and a row of two */
-@media (min-width:1100px){.p-blog:not(.p-post) .notebook .ngrid.essays{grid-template-columns:repeat(6,minmax(0,1fr))!important}.p-blog:not(.p-post) .notebook .ngrid.essays>.ess:not(:first-child){grid-column:span 2}.p-blog:not(.p-post) .notebook .ngrid.essays>.ess:nth-child(n+5){grid-column:span 3}}
+@media (min-width:1100px){.p-blog:not(.p-post) .notebook .ngrid.essays{grid-template-columns:repeat(6,minmax(0,1fr))!important}.p-blog:not(.p-post) .notebook .ngrid.essays>.ess:not(:first-child){grid-column:span 2}/* seven essays: featured, then two rows of three. For eight, give the last two span 3 again. */}
 
 /* no accent stripes: figures, quotes and lists stand on their own surfaces */
 .pull{border-left:0!important;padding-left:0!important}
