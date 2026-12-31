@@ -596,3 +596,10 @@ html[data-theme=dark] .cam .cbody{fill:#0F0E0C}
 /* Phones: a gentle settle as items scroll in. Nothing is ever hidden (opacity stays at 1), so long screenshots and slow loads cannot show blank sections. */
 @keyframes mset{from{transform:translateY(22px)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){html .rv.in{animation:none!important}}
+
+/* Menu drawer: grouped, with a line under each page saying what is on it */
+.mnav nav{gap:0}
+.mnav nav a{display:block!important;min-height:0!important;padding:11px 14px;border-radius:12px}
+.mnav nav a b{display:block;font:500 18px/1.25 var(--body);color:var(--ink)}
+.mnav nav a small{display:block;margin-top:2px;font:400 14.5px/1.35 var(--body);color:var(--muted)}
+.mnav .mgrp{margin:14px 14px 4px;padding-top:14px;border-top:1px solid var(--line);font:italic 400 19px/1.2 var(--serif);color:var(--muted)}
