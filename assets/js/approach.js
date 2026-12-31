@@ -47,3 +47,10 @@
   pl.addEventListener('click',function(){if(timer){stopPlay();return}if(cur===stops.length-1)go(0);pl.textContent='Pause';timer=setInterval(function(){if(cur>=stops.length-1){stopPlay();return}go(cur+1)},2400)});
   go(0);
 })();
+
+// Operating rhythm: filter the year view by how often a routine runs
+(function(){var d=document,box=d.getElementById('opsyear');if(!box)return;var t=box.querySelector('.yc-t'),bs=box.querySelectorAll('.yc-f button');
+  [].forEach.call(bs,function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-c');
+    [].forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    t.classList.toggle('filt',c!=='all');
+    [].forEach.call(t.querySelectorAll('tbody tr'),function(r){r.classList.toggle('hit',c!=='all'&&r.getAttribute('data-c')===c)})})})})();
