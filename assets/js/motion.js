@@ -33,7 +33,9 @@
       else if(e.matches('.fig,.eph,.rmedia,.cform'))e.classList.add('rv-s');
       pend.push(e)});
     var rt=false;
-    function show(){rt=false;var h=vh();pend=pend.filter(function(e){if(e.getBoundingClientRect().top<h*.94){e.classList.add('in');return false}return true})}
+    // phones: content is never hidden, so the cue fires just before an item scrolls in and it settles into place
+    var small=window.matchMedia&&matchMedia('(max-width:700px)').matches;
+    function show(){rt=false;var h=vh(),lim=small?h+140:h*.94;pend=pend.filter(function(e){if(e.getBoundingClientRect().top<lim){e.classList.add('in');return false}return true})}
     function ask(){if(!rt){rt=true;requestAnimationFrame(show)}}
     if(pend.length){addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);
       d.addEventListener('click',function(){setTimeout(ask,60)});ask();

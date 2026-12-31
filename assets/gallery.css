@@ -575,9 +575,9 @@ html[data-theme=dark] .cam .cbody{fill:#0F0E0C}
 
 /* Phones: nothing waits for a scroll to appear, and no faded edges on the logo strip. A long (full-page) iPhone screenshot showed blank sections and black patches where content was still hidden or masked. */
 @media (max-width:700px){
-  .rv,.rv.rv-x,.rv.rv-s{opacity:1!important;transform:none!important;transition:none!important}
+  html .rv,html .rv.rv-x,html .rv.rv-s{opacity:1!important;transform:none;transition:none!important}
+  html .rv.in{animation:mset .7s cubic-bezier(.2,.7,.2,1) both}
   .shead.rv::before{opacity:1!important;transform:none!important}
-  .wsplit .w>span{animation:none!important;transform:none!important;opacity:1!important}
   .mq.run{-webkit-mask-image:none!important;mask-image:none!important}
   .h7me.cameo>img{animation:none!important}
   .seeallrow{justify-content:flex-start!important;text-align:left!important}
@@ -592,3 +592,7 @@ html[data-theme=dark] .cam .cbody{fill:#0F0E0C}
 
 /* Contact form bot trap: a field real visitors never see or reach. Belt and braces on top of the .hp rule in site.css, so a later style change cannot make it visible. */
 .cform input[name="website"],input.hp{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+
+/* Phones: a gentle settle as items scroll in. Nothing is ever hidden (opacity stays at 1), so long screenshots and slow loads cannot show blank sections. */
+@keyframes mset{from{transform:translateY(22px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){html .rv.in{animation:none!important}}
