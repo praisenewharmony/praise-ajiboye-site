@@ -206,3 +206,5 @@ The home entrance has no small label above the name (Praise removed "Now on view
 - Portrait replaced (Dec 30, 2026): new photo in img/praise-portrait.jpg and .webp (pages load it with ?v=2), link preview og.png redrawn and bumped to ?v=5.
 
 - Debug pass (Dec 30, 2026): reveal-on-scroll has a 250ms fallback so sections cannot stay hidden after a fast jump; favicon.ico added.
+
+- Menu drawer (Dec 30, 2026): pages are grouped (My work, My writing, Reach me) and each has a one-line description. The markup is the same nav block in every page and 404.html; styles are at the end of assets/gallery.css.
