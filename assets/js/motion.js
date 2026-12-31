@@ -36,7 +36,7 @@
     // phones: content is never hidden, so the cue fires just before an item scrolls in and it settles into place
     var small=window.matchMedia&&matchMedia('(max-width:700px)').matches;
     function show(){rt=false;var h=vh(),lim=small?h+140:h*.94;pend=pend.filter(function(e){if(e.getBoundingClientRect().top<lim){e.classList.add('in');return false}return true})}
-    function ask(){if(!rt){rt=true;requestAnimationFrame(show)}}
+    function ask(){if(!rt){rt=true;requestAnimationFrame(show);setTimeout(function(){if(rt)show()},250)}}
     if(pend.length){addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);
       d.addEventListener('click',function(){setTimeout(ask,60)});ask();
       addEventListener('beforeprint',function(){pend.forEach(function(e){e.classList.add('in')});pend=[]})}

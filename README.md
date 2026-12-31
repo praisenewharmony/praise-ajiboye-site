@@ -204,3 +204,5 @@ The home entrance has no small label above the name (Praise removed "Now on view
 - Approach, Operating rhythm (Dec 30, 2026): year view on a dark panel with a routines-per-month row and a how-to-read line. The monthly IT report is an executive document (verdict, 12-month chart, scorecard table, causes and fixes, projects, decisions) with a steady month and a hard month, a plain explanation under each section, and a two-page PDF at /samples/monthly-it-report-sample.pdf. All report figures are sample data; the two results under "What this report has led to" are real. The report block is generated, so edit its text in pages/approach.html directly.
 
 - Portrait replaced (Dec 30, 2026): new photo in img/praise-portrait.jpg and .webp (pages load it with ?v=2), link preview og.png redrawn and bumped to ?v=5.
+
+- Debug pass (Dec 30, 2026): reveal-on-scroll has a 250ms fallback so sections cannot stay hidden after a fast jump; favicon.ico added.
