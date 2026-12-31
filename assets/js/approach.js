@@ -54,3 +54,9 @@
     [].forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     t.classList.toggle('filt',c!=='all');
     [].forEach.call(t.querySelectorAll('tbody tr'),function(r){r.classList.toggle('hit',c!=='all'&&r.getAttribute('data-c')===c)})})})})();
+
+// Monthly report: switch between the steady month and the hard month
+(function(){var d=document,box=d.getElementById('opsreport');if(!box)return;var bs=box.querySelectorAll('.rp-sw button');
+  [].forEach.call(bs,function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-m');
+    [].forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    [].forEach.call(box.querySelectorAll('.rp-doc'),function(a){a.hidden=a.id!==id})})})})();
