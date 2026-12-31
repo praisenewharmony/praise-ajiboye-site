@@ -251,6 +251,7 @@
 @media (prefers-reduced-motion:reduce){.rp-bar i{animation:none}}
 .rp-k{flex-wrap:nowrap;align-items:flex-start;gap:10px;min-height:2.6em}.rp-fl{white-space:nowrap;flex:none}
 
+.yc-key{margin:14px 0 16px;max-width:76ch;font:400 15.5px/1.5 var(--body);color:var(--muted)}
 /* Operating rhythm, fourth pass: the report as an executive document. Verdict first, one real chart, a scorecard table, causes and fixes, decisions last. */
 .rq{padding:0!important;background:#FBFAF7;box-shadow:0 44px 60px -34px rgba(40,30,15,.6);font-family:var(--body);color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
 .rq h4{margin:0 0 18px;font:500 15px/1.2 var(--body);color:var(--muted);letter-spacing:0}
@@ -269,7 +270,7 @@
 .rq-tag{grid-column:1/-1;margin:22px 0 0;padding-top:14px;border-top:1px solid #322D26;font:400 13.5px/1.3 var(--body);color:#D9B877}
 .rq-hero{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
 .rq-hero h4{margin-bottom:4px;font:500 clamp(20px,1.9vw,26px)/1.2 var(--disp);color:var(--ink);letter-spacing:-.015em}
-.rq-cs{margin:0 0 10px;font:400 15px/1.3 var(--body);color:var(--muted)}
+.rq h4:has(+.rq-ex){margin-bottom:6px}.rq-ex{margin:0 0 20px;max-width:68ch;font:400 15px/1.5 var(--body);color:var(--muted)}.rq-hero .rq-ex{margin-bottom:12px}.rq-d .rq-ex{color:#B9B1A2}
 .rq-ch{display:block;width:100%;height:auto;overflow:visible}
 .rq-ch.slim{display:none}
 .rq-gl{stroke:var(--line);stroke-width:1}
