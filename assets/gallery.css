@@ -603,3 +603,8 @@ html[data-theme=dark] .cam .cbody{fill:#0F0E0C}
 .mnav nav a b{display:block;font:500 18px/1.25 var(--body);color:var(--ink)}
 .mnav nav a small{display:block;margin-top:2px;font:400 14.5px/1.35 var(--body);color:var(--muted)}
 .mnav .mgrp{margin:14px 14px 4px;padding-top:14px;border-top:1px solid var(--line);font:italic 400 19px/1.2 var(--serif);color:var(--muted)}
+.mnav .mdiv{border:0;border-top:1px solid var(--line);margin:8px 14px}
+.mnav .msub{margin:0 0 6px 14px;padding-left:10px;border-left:1px solid var(--line)}
+.mnav .msub a{padding-top:8px;padding-bottom:8px}
+.mnav .msub a b{font-size:16.5px}
+.mnav .msub a small{font-size:14px}

@@ -207,4 +207,4 @@ The home entrance has no small label above the name (Praise removed "Now on view
 
 - Debug pass (Dec 30, 2026): reveal-on-scroll has a 250ms fallback so sections cannot stay hidden after a fast jump; favicon.ico added.
 
-- Menu drawer (Dec 30, 2026): pages are grouped (My work, My writing, Reach me) and each has a one-line description. The markup is the same nav block in every page and 404.html; styles are at the end of assets/gallery.css.
+- Menu drawer (Dec 30, 2026): Case studies, Approach and Presentations sit indented under Work, two thin lines separate the clusters, and each page except Contact has a one-line description. The markup is the same nav block in every page and 404.html; styles are at the end of assets/gallery.css.
